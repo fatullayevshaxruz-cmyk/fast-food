@@ -891,6 +891,21 @@ async def api_payment_config(request):
     return add_cors_headers(web.json_response(get_payment_config()))
 
 
+async def api_promo_stories(request):
+    """
+    GET /api/promo-stories
+    Bosh sahifa uchun avto-aylanuvchi bannerlar va
+    @darxan_burger Instagram Stories / Reels ro'yxatini qaytaradi.
+    """
+    try:
+        from utils.instagram_sync import get_cached_promo_stories
+        data = get_cached_promo_stories()
+        return add_cors_headers(web.json_response(data))
+    except Exception as e:
+        logging.error(f"/api/promo-stories xatosi: {e}")
+        return add_cors_headers(web.json_response({"success": False, "error": str(e)}, status=500))
+
+
 async def api_order_payment_status(request):
     """
     GET /api/order/payment-status?order_id=123
@@ -943,6 +958,9 @@ def register_webapp_api(app: web.Application):
 
     app.router.add_options('/api/branches', options_handler)
     app.router.add_get('/api/branches', api_branches_list)
+
+    app.router.add_options('/api/promo-stories', options_handler)
+    app.router.add_get('/api/promo-stories', api_promo_stories)
 
     app.router.add_options('/api/payment-config', options_handler)
     app.router.add_get('/api/payment-config', api_payment_config)
