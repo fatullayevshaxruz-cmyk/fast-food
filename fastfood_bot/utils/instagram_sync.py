@@ -35,8 +35,17 @@ FALLBACK_BANNERS = [
         "tag": "HOT DEAL",
         "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80",
         "button_text": "Buyurtma berish",
-        "link_tab": "home",
-        "target_cat_id": 1
+        "link_tab": "cart",
+        "price": 57000,
+        "old_price": 76000,
+        "product": {
+            "id": 901,
+            "name": "Katta Aksiya: 2 ta Chizburger (50% chegirma)",
+            "price": 57000,
+            "old_price": 76000,
+            "image_url": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
+            "description": "2 dona shirali go'shtli Darxan Chizburgeri. Ikkinchisi uchun maxsus 50% chegirma hisoblangan!"
+        }
     },
     {
         "id": 2,
@@ -45,9 +54,18 @@ FALLBACK_BANNERS = [
         "badge": "Top Taklif ✨",
         "tag": "COMBO SET",
         "image": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1200&q=80",
-        "button_text": "Menyuni ko'rish",
-        "link_tab": "home",
-        "target_cat_id": 1
+        "button_text": "Buyurtma berish",
+        "link_tab": "cart",
+        "price": 45000,
+        "old_price": 60000,
+        "product": {
+            "id": 902,
+            "name": "Maxsus Darxan Kombo (Burger + Fri + Cola)",
+            "price": 45000,
+            "old_price": 60000,
+            "image_url": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80",
+            "description": "Klassik mazali burger, oltinrang karsildoq fri va muzdek Coca-Cola 0.5l kombo to'plami."
+        }
     },
     {
         "id": 3,
@@ -56,9 +74,18 @@ FALLBACK_BANNERS = [
         "badge": "Dostavka ⚡",
         "tag": "30 MIN FAST",
         "image": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80",
-        "button_text": "Hoziroq tatib ko'ring",
-        "link_tab": "home",
-        "target_cat_id": 1
+        "button_text": "Buyurtma berish",
+        "link_tab": "cart",
+        "price": 38000,
+        "old_price": 45000,
+        "product": {
+            "id": 101,
+            "name": "Darxan Cheese Burger",
+            "price": 38000,
+            "old_price": 45000,
+            "image_url": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
+            "description": "Сочная говяжья котлета, двойной чеддер, фирменный соус и свежие овощи"
+        }
     }
 ]
 

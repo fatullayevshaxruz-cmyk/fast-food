@@ -342,7 +342,7 @@
     }
 
     // ─── Promo Carousel Component (A: Auto-play Promo Carousel) ──────
-    function PromoCarousel({ banners, onBannerClick }) {
+    function PromoCarousel({ banners, onOrderDirect, onViewProduct }) {
       const [currentIndex, setCurrentIndex] = useState(0);
       const timerRef = useRef(null);
       const touchStartX = useRef(0);
@@ -402,7 +402,7 @@
             {items.map((b, idx) => (
               <div
                 key={b.id || idx}
-                onClick={() => onBannerClick && onBannerClick(b)}
+                onClick={() => onViewProduct && onViewProduct(b)}
                 className="w-[88%] shrink-0 pr-3 cursor-pointer"
               >
                 <div className="relative h-[155px] rounded-[20px] overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.12)] border border-black/5 bg-neutral-900 group active:scale-[0.99] transition-transform">
@@ -433,17 +433,29 @@
                     <p className="text-[11.5px] font-medium text-neutral-200 mt-0.5 line-clamp-1 drop-shadow-sm opacity-90">
                       {b.subtitle}
                     </p>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onBannerClick && onBannerClick(b);
-                      }}
-                      className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-black text-[#E50914] bg-white px-3 py-1.5 rounded-full shadow-md active:scale-95 transition-all hover:bg-neutral-100 cursor-pointer"
-                    >
-                      <span>{b.button_text || 'Buyurtma berish'}</span>
-                      <span>→</span>
-                    </button>
+                    <div className="mt-2.5 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOrderDirect && onOrderDirect(b);
+                        }}
+                        className="inline-flex items-center gap-1.5 text-[11px] font-black text-white bg-[#E50914] px-3.5 py-1.5 rounded-full shadow-md active:scale-95 transition-all hover:bg-[#c40811] cursor-pointer"
+                      >
+                        <span>🛒 Buyurtma berish</span>
+                        <span>→</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onViewProduct && onViewProduct(b);
+                        }}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-neutral-900 bg-white/95 px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition-all hover:bg-white cursor-pointer"
+                      >
+                        <span>👁 Mahsulotni ko'rish</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -473,6 +485,133 @@
               })}
             </div>
           )}
+        </div>
+      );
+    }
+
+    // ─── Promo Product Detail & Order Modal ───────────────────────────
+    function PromoProductModal({ banner, onClose, onOrderDirect }) {
+      if (!banner) return null;
+
+      const [qty, setQty] = useState(1);
+      const product = banner.product || {
+        id: banner.product_id || (900 + (banner.id || 1)),
+        name: banner.product_name || banner.title,
+        price: banner.price || (banner.id === 1 ? 57000 : banner.id === 2 ? 45000 : 38000),
+        image_url: banner.image,
+        description: banner.subtitle || '',
+        old_price: banner.old_price || (banner.id === 1 ? 76000 : banner.id === 2 ? 60000 : 45000),
+      };
+
+      const handleConfirmOrder = () => {
+        hapticImpact('heavy');
+        onOrderDirect(product, qty);
+        onClose();
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-ios-in select-none">
+          <div className="bg-white w-full max-w-md rounded-t-[32px] sm:rounded-[32px] overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+            {/* Image Header with Close Button & Badge */}
+            <div className="relative h-56 bg-neutral-900 shrink-0">
+              <img
+                src={product.image_url || banner.image}
+                alt={product.name}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80';
+                }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
+              
+              {banner.badge && (
+                <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#E50914] text-white text-xs font-black uppercase tracking-wide shadow-md">
+                  {banner.badge}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={onClose}
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/70 active:scale-90 transition-all"
+              >
+                ✕
+              </button>
+
+              <div className="absolute bottom-3 left-4 right-4 text-white">
+                <span className="text-[11px] font-bold text-amber-300 uppercase tracking-wider">
+                  {banner.tag || 'MAXSUS TAKLIF'}
+                </span>
+                <h3 className="text-xl font-black leading-tight drop-shadow-sm mt-0.5">
+                  {product.name}
+                </h3>
+              </div>
+            </div>
+
+            {/* Content Body */}
+            <div className="p-5 overflow-y-auto space-y-4">
+              <p className="text-sm font-medium text-neutral-600 leading-relaxed">
+                {product.description || banner.subtitle}
+              </p>
+
+              {/* Price & Quantity Box */}
+              <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-100 flex items-center justify-between">
+                <div>
+                  <span className="text-xs text-neutral-400 font-semibold block">Narxi</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="text-xl font-black text-[#E50914]">
+                      {formatPrice(product.price * qty)} сум
+                    </span>
+                    {product.old_price && (
+                      <span className="text-xs text-neutral-400 line-through font-semibold">
+                        {formatPrice(product.old_price * qty)} сум
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Qty Selector */}
+                <div className="flex items-center gap-2.5 bg-white rounded-xl p-1 shadow-sm border border-neutral-200">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      hapticImpact('light');
+                      setQty((q) => Math.max(1, q - 1));
+                    }}
+                    className="w-8 h-8 rounded-lg bg-neutral-100 font-black text-neutral-800 flex items-center justify-center hover:bg-neutral-200 active:scale-95 transition-all"
+                  >
+                    −
+                  </button>
+                  <span className="text-sm font-black w-6 text-center text-neutral-900">
+                    {qty}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      hapticImpact('light');
+                      setQty((q) => q + 1);
+                    }}
+                    className="w-8 h-8 rounded-lg bg-[#E50914] font-black text-white flex items-center justify-center hover:bg-[#c40811] active:scale-95 transition-all shadow-sm"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Actions */}
+            <div className="p-4 border-t border-neutral-100 bg-white">
+              <button
+                type="button"
+                onClick={handleConfirmOrder}
+                className="w-full py-4 rounded-2xl bg-[#E50914] text-white font-black text-sm active:scale-[0.98] transition-all shadow-lg shadow-[#E50914]/25 flex items-center justify-center gap-2"
+              >
+                <span>🛒 Buyurtmaga kiritish ({formatPrice(product.price * qty)} сум)</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
         </div>
       );
     }
@@ -1110,6 +1249,7 @@
       const [promoBanners, setPromoBanners] = useState([]);
       const [instagramStories, setInstagramStories] = useState([]);
       const [activeStoryIndex, setActiveStoryIndex] = useState(null);
+      const [selectedPromoProduct, setSelectedPromoProduct] = useState(null);
 
       // Catalog, Cart, User & Orders State
       const [categories, setCategories] = useState(FALLBACK_CATEGORIES);
@@ -1527,6 +1667,36 @@
           };
         });
       };
+
+      // Aksiya / Mahsulotni to'g'ridan-to'g'ri Savatchaga (Buyurtma oynasiga) kiritish
+      const handleOrderPromo = useCallback((banner, quantity = 1) => {
+        hapticImpact('heavy');
+        const p = banner?.product || {
+          id: banner?.product_id || (900 + (banner?.id || 1)),
+          name: banner?.product_name || banner?.title || 'Aksiya Burger',
+          price: banner?.price || (banner?.id === 1 ? 57000 : banner?.id === 2 ? 45000 : 38000),
+          image_url: banner?.image,
+          description: banner?.subtitle || '',
+        };
+
+        setCart((prev) => {
+          const existing = prev[p.id];
+          const curQty = existing ? existing.qty : 0;
+          return {
+            ...prev,
+            [p.id]: {
+              id: p.id,
+              name: p.name_ru || p.name,
+              price: p.price,
+              image_url: p.image_url,
+              qty: curQty + quantity,
+            },
+          };
+        });
+
+        // Darhol menyuga emas, to'g'ri buyurtma/savat oynasiga o'tkazish
+        setActiveTab('cart');
+      }, []);
 
       // Promo Code Check
       const handleCheckPromo = async () => {
@@ -2225,20 +2395,10 @@
                   <div className="pt-0.5">
                     <PromoCarousel
                       banners={promoBanners}
-                      onBannerClick={(b) => {
-                        hapticImpact('medium');
-                        if (b.link_tab) {
-                          setActiveTab(b.link_tab);
-                        }
-                        setSearchQuery('');
-                        const catId = b.target_cat_id || 1;
-                        setSelectedCatId(catId);
-                        setTimeout(() => {
-                          const targetSection = document.getElementById('menu-products-section');
-                          if (targetSection) {
-                            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                          }
-                        }, 50);
+                      onOrderDirect={(b) => handleOrderPromo(b, 1)}
+                      onViewProduct={(b) => {
+                        hapticImpact('light');
+                        setSelectedPromoProduct(b);
                       }}
                     />
                   </div>
@@ -3149,6 +3309,17 @@
                 </button>
               </div>
             </div>
+          )}
+
+          {/* ─── Promo Product Detail & Order Modal ─── */}
+          {selectedPromoProduct && (
+            <PromoProductModal
+              banner={selectedPromoProduct}
+              onClose={() => setSelectedPromoProduct(null)}
+              onOrderDirect={(product, qty) => {
+                handleOrderPromo({ product }, qty);
+              }}
+            />
           )}
 
           {/* ─── Story Viewer Full-screen Modal ─── */}

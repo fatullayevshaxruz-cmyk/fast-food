@@ -85,7 +85,7 @@ async def on_startup(dp):
                     "menu_button": {
                         "type": "web_app",
                         "text": "Меню",
-                        "web_app": {"url": f"{RENDER_URL}/webapp/app.html?v=18"},
+                        "web_app": {"url": f"{RENDER_URL}/webapp/app.html?v=19"},
                     }
                 },
                 timeout=aiohttp.ClientTimeout(total=8),
