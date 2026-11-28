@@ -65,3 +65,25 @@ class PromoCodeStates(StatesGroup):
 
 class FeedbackStates(StatesGroup):
     waiting_comment         = State()   # Past baho (1-3 ⭐) dan keyin sabab so'rash
+
+
+class AdminStoryStates(StatesGroup):
+    choosing_type        = State()   # 'image' yoki 'video'
+    waiting_media        = State()   # rasm / video / url
+    waiting_title        = State()   # Sarlavha
+    waiting_badge        = State()   # Nishon (Xit, Aksiya...)
+    waiting_caption      = State()   # Tavsif
+    waiting_product_id   = State()   # Mahsulot ID (ixtiyoriy)
+    # Tahrirlash bosqichlari
+    waiting_edit_title   = State()
+    waiting_edit_badge   = State()
+    waiting_edit_caption = State()
+    waiting_edit_media   = State()
+
+
+class AdminBannerStates(StatesGroup):
+    waiting_image    = State()
+    waiting_title    = State()
+    waiting_subtitle = State()
+    waiting_badge    = State()
+    waiting_price    = State()

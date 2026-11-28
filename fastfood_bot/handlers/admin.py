@@ -4,6 +4,8 @@ import io
 import logging
 import random
 import time
+import os
+from typing import Any
 from datetime import datetime, date, timedelta
 from aiogram import types, Dispatcher
 from aiogram.dispatcher import FSMContext
@@ -12,9 +14,20 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 from config import ADMIN_ID, WORKING_HOURS_START, WORKING_HOURS_END, COURIER_PHONE
 from keyboards.admin_keyboard import (
     get_admin_keyboard, get_order_status_keyboard,
-    STATUS_LABELS, get_status_label
+    STATUS_LABELS, get_status_label,
+    get_stories_admin_menu_keyboard, get_stories_list_keyboard,
+    get_story_detail_keyboard, get_story_type_keyboard,
+    get_banners_admin_menu_keyboard
 )
-from utils.states import AdminStates, AddProductStates, AdminProductStates, PromoCodeStates
+from utils.states import (
+    AdminStates, AddProductStates, AdminProductStates, PromoCodeStates,
+    AdminStoryStates, AdminBannerStates
+)
+from utils.instagram_sync import (
+    get_all_stories, get_story_by_id, add_story, update_story,
+    delete_story, get_all_banners, get_banner_by_id, add_banner,
+    delete_banner, reset_stories_data, MEDIA_STORIES_DIR
+)
 from database.connection import get_db_pool
 from database.crud import (
     get_categories, add_product, get_all_orders, get_order_by_id,
@@ -96,7 +109,10 @@ def _get_admin_dashboard_inline() -> InlineKeyboardMarkup:
         InlineKeyboardButton("📊 Tezkor statistika", callback_data="adm_stats_refresh"),
     )
     markup.add(
-        InlineKeyboardButton("🎲 Tezkor VIP Promo yaratish", callback_data="promo_random"),
+        InlineKeyboardButton("🎬 Stories & Reels boshqaruvi", callback_data="adm_stories_menu"),
+        InlineKeyboardButton("🎲 Tezkor VIP Promo", callback_data="promo_random"),
+    )
+    markup.add(
         InlineKeyboardButton("🔄 Panelni yangilash", callback_data="adm_dash_refresh"),
     )
     return markup
@@ -1897,6 +1913,579 @@ async def delivery_finish_callback(call: types.CallbackQuery):
 
 
 # ══════════════════════════════════════════════════════════════════════
+# 7. 🎬 STORIES & REELS BOSHQARUV MARKAZI (YANGI, TAHRIRLASH, O'CHIRISH)
+# ══════════════════════════════════════════════════════════════════════
+
+async def admin_stories_menu_handler(event: Any, state: FSMContext = None):
+    """Stories va Reels boshqaruv bosh menyusi (xabar yoki callback)."""
+    user_id = event.from_user.id
+    if not _is_admin(user_id):
+        return
+    if state:
+        await state.finish()
+
+    stories = get_all_stories()
+    banners = get_all_banners()
+    lang = await get_user_language(user_id)
+
+    text = (
+        "🎬 <b>Stories & Reels Boshqaruv Markazi</b>\n\n"
+        "Ushbu bo'lim orqali Telegram WebApp bosh sahifasidagi <b>Stories & Reels</b> "
+        "videolari hamda <b>Aksiya karuseli</b> bannerlarini to'liq boshqarishingiz mumkin:\n\n"
+        f"• 📹 Faol Stories & Reels soni: <b>{len(stories)} ta</b>\n"
+        f"• 🎠 Aksiya bannerlari: <b>{len(banners)} ta</b>\n\n"
+        "👇 <i>Quyidagi amallardan birini tanlang:</i>"
+    )
+    markup = get_stories_admin_menu_keyboard(lang)
+
+    if isinstance(event, types.CallbackQuery):
+        try:
+            await event.message.edit_text(text, reply_markup=markup, parse_mode="HTML")
+        except Exception:
+            await event.message.answer(text, reply_markup=markup, parse_mode="HTML")
+        await event.answer()
+    else:
+        await event.answer(text, reply_markup=markup, parse_mode="HTML")
+
+
+async def admin_stories_list_cb(call: types.CallbackQuery):
+    """Stories ro'yxatini sahifalab ko'rsatish."""
+    if not _is_admin(call.from_user.id):
+        return
+    page = int(call.data.split("_")[-1]) if call.data.split("_")[-1].isdigit() else 0
+    stories = get_all_stories()
+    lang = await get_user_language(call.from_user.id)
+
+    text = (
+        f"📋 <b>Barcha Stories & Reels ro'yxati ({len(stories)} ta)</b>\n\n"
+        f"Kerakli Story yoki Videoni ko'rish, tahrirlash yoki o'chirish uchun pastdagi tugmani bosing:\n"
+        f"<i>(Sahifa {page + 1}/{(len(stories) + 4) // 5 or 1})</i>"
+    )
+    markup = get_stories_list_keyboard(stories, page=page, lang=lang)
+    try:
+        await call.message.edit_text(text, reply_markup=markup, parse_mode="HTML")
+    except Exception:
+        await call.message.answer(text, reply_markup=markup, parse_mode="HTML")
+    await call.answer()
+
+
+async def admin_story_view_cb(call: types.CallbackQuery):
+    """Bitta Story batafsil ko'rinishi."""
+    if not _is_admin(call.from_user.id):
+        return
+    story_id = call.data.replace("adm_st_view_", "")
+    story = get_story_by_id(story_id)
+    if not story:
+        await call.answer("❌ Bu story topilmadi!", show_alert=True)
+        return
+
+    lang = await get_user_language(call.from_user.id)
+    st_type = "🎥 Video (Reels)" if story.get("type") == "video" else "📷 Rasm (Story)"
+    text = (
+        f"🎬 <b>Story Tafsilotlari:</b>\n\n"
+        f"🆔 ID: <code>{story.get('id')}</code>\n"
+        f"📌 Turi: <b>{st_type}</b>\n"
+        f"🏷 Nishon (Badge): <b>{story.get('badge', '-')}</b>\n"
+        f"📝 Sarlavha: <b>{story.get('title', '-')}</b>\n"
+        f"📄 Tavsif: <i>{story.get('caption', '-')}</i>\n"
+        f"🔗 Media havola: <a href='{story.get('media_url')}'>Ko'rish ↗</a>\n\n"
+        f"👇 <i>Amalni tanlang:</i>"
+    )
+    markup = get_story_detail_keyboard(story_id, lang=lang)
+    try:
+        await call.message.edit_text(text, reply_markup=markup, parse_mode="HTML", disable_web_page_preview=False)
+    except Exception:
+        await call.message.answer(text, reply_markup=markup, parse_mode="HTML")
+    await call.answer()
+
+
+# ── Yangi Story qo'shish jarayoni ──
+
+async def admin_story_add_start_cb(call: types.CallbackQuery, state: FSMContext):
+    """Yangi Story/Video qo'shishni boshlash (turi so'raladi)."""
+    if not _is_admin(call.from_user.id):
+        return
+    await state.finish()
+    lang = await get_user_language(call.from_user.id)
+    text = (
+        "➕ <b>Yangi Story yoki Video (Reels) qo'shish</b>\n\n"
+        "Qaysi turdagi kontent qo'shmoqchisiz?\n"
+        "• <b>📷 Rasm (Story)</b> — 5 soniyalik chiroyli suratli story\n"
+        "• <b>🎥 Video (Reels)</b> — Avtomatik aylanuvchi qisqa video reels"
+    )
+    await AdminStoryStates.choosing_type.set()
+    await call.message.edit_text(text, reply_markup=get_story_type_keyboard(lang), parse_mode="HTML")
+    await call.answer()
+
+
+async def admin_story_type_chosen_cb(call: types.CallbackQuery, state: FSMContext):
+    """Turi tanlangandan so'ng media so'rash."""
+    if not _is_admin(call.from_user.id):
+        return
+    st_type = "video" if "video" in call.data else "image"
+    await state.update_data(st_type=st_type)
+    await AdminStoryStates.waiting_media.set()
+
+    type_name = "🎥 Video" if st_type == "video" else "📷 Rasm"
+    text = (
+        f"✅ Tanlandi: <b>{type_name}</b>\n\n"
+        f"Endi botga ushbu {type_name.lower()} faylini yuboring (Telegram orqali to'g'ridan-to'g'ri rasm/video jo'nating) "
+        f"yoki internetdagi to'g'ridan-to'g'ri havolasini (URL) yozing:\n\n"
+        f"<i>Bekor qilish uchun: /cancel yoki 'Bekor qilish' deb yozing.</i>"
+    )
+    markup = InlineKeyboardMarkup().add(InlineKeyboardButton("❌ Bekor qilish", callback_data="adm_stories_menu"))
+    await call.message.edit_text(text, reply_markup=markup, parse_mode="HTML")
+    await call.answer()
+
+
+async def admin_story_media_receive(message: types.Message, state: FSMContext):
+    """Telegram photo/video yoki URL qabul qilish."""
+    if not _is_admin(message.from_user.id):
+        return
+    if message.text and message.text.strip().lower() in ["/cancel", "bekor qilish", "cancel"]:
+        await state.finish()
+        await message.answer("❌ Bekor qilindi.", reply_markup=get_admin_keyboard())
+        return
+
+    media_url = ""
+    thumbnail_url = ""
+
+    if message.video:
+        try:
+            fn = f"story_{int(time.time())}.mp4"
+            dest = os.path.join(MEDIA_STORIES_DIR, fn)
+            await message.video.download(destination_file=dest)
+            media_url = f"/media/stories/{fn}"
+            thumbnail_url = media_url
+        except Exception as e:
+            logging.error(f"Video download error: {e}")
+            await message.answer(f"⚠️ Videoni yuklab olishda xatolik: {e}. Iltimos qaytadan yuboring:")
+            return
+
+    elif message.photo:
+        try:
+            fn = f"story_{int(time.time())}.jpg"
+            dest = os.path.join(MEDIA_STORIES_DIR, fn)
+            await message.photo[-1].download(destination_file=dest)
+            media_url = f"/media/stories/{fn}"
+            thumbnail_url = media_url
+        except Exception as e:
+            logging.error(f"Photo download error: {e}")
+            await message.answer(f"⚠️ Rasmni yuklab olishda xatolik: {e}. Iltimos qaytadan yuboring:")
+            return
+
+    elif message.text and (message.text.startswith("http://") or message.text.startswith("https://") or message.text.startswith("/media/")):
+        media_url = message.text.strip()
+        thumbnail_url = media_url
+    else:
+        await message.answer("⚠️ Iltimos, rasm/video faylini yuboring yoki to'g'ri internet havolasini (URL) kiriting:")
+        return
+
+    await state.update_data(media_url=media_url, thumbnail_url=thumbnail_url)
+    await AdminStoryStates.waiting_title.set()
+
+    markup = InlineKeyboardMarkup().add(InlineKeyboardButton("❌ Bekor qilish", callback_data="adm_stories_menu"))
+    await message.answer(
+        "✅ Media qabul qilindi!\n\n"
+        "Endi Story/Reels uchun <b>Sarlavha (Title)</b> kiriting:\n"
+        "<i>Masalan: 🍔 Shirali Darxan Burger yoki 🌯 Issiq Tandir Lavash</i>",
+        reply_markup=markup,
+        parse_mode="HTML"
+    )
+
+
+async def admin_story_title_receive(message: types.Message, state: FSMContext):
+    """Sarlavha qabul qilinadi, Badge (nishon) so'raladi."""
+    if not _is_admin(message.from_user.id):
+        return
+    title = message.text.strip()
+    if not title:
+        await message.answer("⚠️ Iltimos, bo'sh bo'lmagan sarlavha kiriting:")
+        return
+
+    await state.update_data(title=title)
+    await AdminStoryStates.waiting_badge.set()
+
+    markup = InlineKeyboardMarkup(row_width=3)
+    markup.add(
+        InlineKeyboardButton("🔥 Xit", callback_data="adm_st_quickbadge_🔥 Xit"),
+        InlineKeyboardButton("🍔 Burgerlar", callback_data="adm_st_quickbadge_🍔 Burgerlar"),
+        InlineKeyboardButton("✨ Tandir", callback_data="adm_st_quickbadge_✨ Tandir"),
+    )
+    markup.add(
+        InlineKeyboardButton("🍟 Karsildoq", callback_data="adm_st_quickbadge_🍟 Karsildoq"),
+        InlineKeyboardButton("🥤 Ichimliklar", callback_data="adm_st_quickbadge_🥤 Ichimliklar"),
+        InlineKeyboardButton("⚡ Aksiya", callback_data="adm_st_quickbadge_⚡ Aksiya"),
+    )
+    markup.add(InlineKeyboardButton("❌ Bekor qilish", callback_data="adm_stories_menu"))
+
+    await message.answer(
+        f"✅ Sarlavha: <b>{title}</b>\n\n"
+        "Endi burchakda turadigan <b>Nishon (Badge)</b> matnini kiriting yoki pastdagi tayyor variantlardan birini bosing:\n"
+        "<i>(Masalan: 🔥 Xit, ⚡ Yangi, 🍔 Burgerlar)</i>",
+        reply_markup=markup,
+        parse_mode="HTML"
+    )
+
+
+async def admin_story_quickbadge_cb(call: types.CallbackQuery, state: FSMContext):
+    """Tayyor nishon bosilganda."""
+    badge = call.data.replace("adm_st_quickbadge_", "")
+    await state.update_data(badge=badge)
+    await AdminStoryStates.waiting_caption.set()
+    await call.message.edit_text(
+        f"✅ Nishon: <b>{badge}</b>\n\n"
+        f"Endi Story/Reels ochilganda pastda chiqadigan <b>Tavsif (Caption)</b> matnini kiriting:\n"
+        f"<i>(Masalan: Olovda pishgan ikki qavatli mol go'shti va maxsus Darxan sousi!)</i>",
+        parse_mode="HTML"
+    )
+    await call.answer()
+
+
+async def admin_story_badge_receive(message: types.Message, state: FSMContext):
+    """Nishon matn ko'rinishida yozilganda."""
+    if not _is_admin(message.from_user.id):
+        return
+    badge = message.text.strip()
+    await state.update_data(badge=badge)
+    await AdminStoryStates.waiting_caption.set()
+
+    await message.answer(
+        f"✅ Nishon: <b>{badge}</b>\n\n"
+        f"Endi Story/Reels ochilganda pastda chiqadigan <b>Tavsif (Caption)</b> matnini kiriting:\n"
+        f"<i>(Masalan: Olovda pishgan ikki qavatli mol go'shti va maxsus Darxan sousi!)</i>",
+        parse_mode="HTML"
+    )
+
+
+async def admin_story_caption_receive(message: types.Message, state: FSMContext):
+    """Tavsif qabul qilinadi va Story to'liq saqlanadi!"""
+    if not _is_admin(message.from_user.id):
+        return
+    caption = message.text.strip()
+    data = await state.get_data()
+    await state.finish()
+
+    new_story = {
+        "id": f"st_{int(time.time())}",
+        "type": data.get("st_type", "image"),
+        "title": data.get("title", "Darxan Burger"),
+        "title_ru": data.get("title", "Darxan Burger"),
+        "title_en": data.get("title", "Darxan Burger"),
+        "badge": data.get("badge", "🔥 Xit"),
+        "badge_ru": data.get("badge", "🔥 Хит"),
+        "badge_en": data.get("badge", "🔥 Hit"),
+        "author": "darxan_burger",
+        "avatar": "/webapp/logo.jpg",
+        "thumbnail": data.get("thumbnail_url", ""),
+        "media_url": data.get("media_url", ""),
+        "duration": 5 if data.get("st_type") == "image" else 7,
+        "caption": caption,
+        "caption_ru": caption,
+        "caption_en": caption,
+    }
+
+    add_story(new_story)
+
+    markup = InlineKeyboardMarkup(row_width=2)
+    markup.add(
+        InlineKeyboardButton("📋 Barcha Stories", callback_data="adm_st_list_0"),
+        InlineKeyboardButton("➕ Yana qo'shish", callback_data="adm_st_add_start"),
+    )
+    markup.add(InlineKeyboardButton("⬅️ Asosiy Stories menyusi", callback_data="adm_stories_menu"))
+
+    await message.answer(
+        f"🎉 <b>Yangi Story/Reels muvaffaqiyatli saqlandi va WebApp'ga qo'shildi!</b>\n\n"
+        f"🆔 ID: <code>{new_story['id']}</code>\n"
+        f"📌 Turi: <b>{'🎥 Video' if new_story['type'] == 'video' else '📷 Rasm'}</b>\n"
+        f"🏷 Nishon: <b>{new_story['badge']}</b>\n"
+        f"📝 Sarlavha: <b>{new_story['title']}</b>\n"
+        f"📄 Tavsif: <i>{new_story['caption']}</i>\n\n"
+        f"🚀 <i>Mijozlar Telegram WebApp'ni ochganda bu kontent darhol bosh sahifada ko'rinadi!</i>",
+        reply_markup=markup,
+        parse_mode="HTML"
+    )
+
+
+# ── Story o'chirish ──
+
+async def admin_story_del_ask_cb(call: types.CallbackQuery):
+    """Story o'chirishni tasdiqlashni so'rash."""
+    if not _is_admin(call.from_user.id):
+        return
+    story_id = call.data.replace("adm_st_delask_", "")
+    story = get_story_by_id(story_id)
+    if not story:
+        await call.answer("❌ Bu story topilmadi!", show_alert=True)
+        return
+
+    text = (
+        f"⚠️ <b>Haqiqatan ham ushbu Story/Reelsni o'chirmoqchimisiz?</b>\n\n"
+        f"📝 Sarlavha: <b>{story.get('title')}</b>\n"
+        f"🆔 ID: <code>{story_id}</code>\n\n"
+        f"<i>O'chirilgandan so'ng u darhol WebApp bosh sahifasidan ham g'oyib bo'ladi.</i>"
+    )
+    markup = InlineKeyboardMarkup(row_width=2)
+    markup.add(
+        InlineKeyboardButton("🗑 Ha, o'chirish", callback_data=f"adm_st_delok_{story_id}"),
+        InlineKeyboardButton("❌ Yo'q, bekor qilish", callback_data=f"adm_st_view_{story_id}"),
+    )
+    await call.message.edit_text(text, reply_markup=markup, parse_mode="HTML")
+    await call.answer()
+
+
+async def admin_story_del_confirm_cb(call: types.CallbackQuery):
+    """O'chirishni amalga oshirish."""
+    if not _is_admin(call.from_user.id):
+        return
+    story_id = call.data.replace("adm_st_delok_", "")
+    ok = delete_story(story_id)
+    if ok:
+        await call.answer("✅ Story muvaffaqiyatli o'chirildi!", show_alert=True)
+    else:
+        await call.answer("❌ Story topilmadi yoki allaqachon o'chirilgan.", show_alert=True)
+
+    stories = get_all_stories()
+    lang = await get_user_language(call.from_user.id)
+    markup = get_stories_list_keyboard(stories, page=0, lang=lang)
+    await call.message.edit_text(
+        f"✅ <b>Story o'chirildi!</b>\n\nQolgan Stories ro'yxati ({len(stories)} ta):",
+        reply_markup=markup,
+        parse_mode="HTML"
+    )
+
+
+# ── Story tahrirlash (Sarlavha, Nishon, Tavsif, Media) ──
+
+async def admin_story_edtitle_start(call: types.CallbackQuery, state: FSMContext):
+    if not _is_admin(call.from_user.id):
+        return
+    story_id = call.data.replace("adm_st_edtitle_", "")
+    await state.update_data(ed_story_id=story_id)
+    await AdminStoryStates.waiting_edit_title.set()
+
+    markup = InlineKeyboardMarkup().add(InlineKeyboardButton("❌ Bekor qilish", callback_data=f"adm_st_view_{story_id}"))
+    await call.message.edit_text(
+        "📝 Ushbu Story/Reels uchun <b>yangi Sarlavha (Title)</b> yozing:",
+        reply_markup=markup,
+        parse_mode="HTML"
+    )
+    await call.answer()
+
+
+async def admin_story_edtitle_receive(message: types.Message, state: FSMContext):
+    if not _is_admin(message.from_user.id):
+        return
+    data = await state.get_data()
+    story_id = data.get("ed_story_id")
+    await state.finish()
+
+    new_title = message.text.strip()
+    update_story(story_id, {"title": new_title, "title_ru": new_title, "title_en": new_title})
+
+    markup = InlineKeyboardMarkup().add(InlineKeyboardButton("👁 Storyni ko'rish", callback_data=f"adm_st_view_{story_id}"))
+    await message.answer(f"✅ Sarlavha <b>{new_title}</b> ga o'zgartirildi!", reply_markup=markup, parse_mode="HTML")
+
+
+async def admin_story_edbadge_start(call: types.CallbackQuery, state: FSMContext):
+    if not _is_admin(call.from_user.id):
+        return
+    story_id = call.data.replace("adm_st_edbadge_", "")
+    await state.update_data(ed_story_id=story_id)
+    await AdminStoryStates.waiting_edit_badge.set()
+
+    markup = InlineKeyboardMarkup().add(InlineKeyboardButton("❌ Bekor qilish", callback_data=f"adm_st_view_{story_id}"))
+    await call.message.edit_text(
+        "🏷 Ushbu Story/Reels uchun <b>yangi Nishon (Badge)</b> kiriting (masalan: 🔥 Xit, 🍔 Burgerlar):",
+        reply_markup=markup,
+        parse_mode="HTML"
+    )
+    await call.answer()
+
+
+async def admin_story_edbadge_receive(message: types.Message, state: FSMContext):
+    if not _is_admin(message.from_user.id):
+        return
+    data = await state.get_data()
+    story_id = data.get("ed_story_id")
+    await state.finish()
+
+    new_badge = message.text.strip()
+    update_story(story_id, {"badge": new_badge, "badge_ru": new_badge, "badge_en": new_badge})
+
+    markup = InlineKeyboardMarkup().add(InlineKeyboardButton("👁 Storyni ko'rish", callback_data=f"adm_st_view_{story_id}"))
+    await message.answer(f"✅ Nishon <b>{new_badge}</b> ga o'zgartirildi!", reply_markup=markup, parse_mode="HTML")
+
+
+async def admin_story_edcap_start(call: types.CallbackQuery, state: FSMContext):
+    if not _is_admin(call.from_user.id):
+        return
+    story_id = call.data.replace("adm_st_edcap_", "")
+    await state.update_data(ed_story_id=story_id)
+    await AdminStoryStates.waiting_edit_caption.set()
+
+    markup = InlineKeyboardMarkup().add(InlineKeyboardButton("❌ Bekor qilish", callback_data=f"adm_st_view_{story_id}"))
+    await call.message.edit_text(
+        "📄 Ushbu Story/Reels uchun <b>yangi Tavsif (Caption)</b> yozing:",
+        reply_markup=markup,
+        parse_mode="HTML"
+    )
+    await call.answer()
+
+
+async def admin_story_edcap_receive(message: types.Message, state: FSMContext):
+    if not _is_admin(message.from_user.id):
+        return
+    data = await state.get_data()
+    story_id = data.get("ed_story_id")
+    await state.finish()
+
+    new_caption = message.text.strip()
+    update_story(story_id, {"caption": new_caption, "caption_ru": new_caption, "caption_en": new_caption})
+
+    markup = InlineKeyboardMarkup().add(InlineKeyboardButton("👁 Storyni ko'rish", callback_data=f"adm_st_view_{story_id}"))
+    await message.answer(f"✅ Tavsif muvaffaqiyatli yangilandi!", reply_markup=markup, parse_mode="HTML")
+
+
+async def admin_story_edmedia_start(call: types.CallbackQuery, state: FSMContext):
+    if not _is_admin(call.from_user.id):
+        return
+    story_id = call.data.replace("adm_st_edmedia_", "")
+    await state.update_data(ed_story_id=story_id)
+    await AdminStoryStates.waiting_edit_media.set()
+
+    markup = InlineKeyboardMarkup().add(InlineKeyboardButton("❌ Bekor qilish", callback_data=f"adm_st_view_{story_id}"))
+    await call.message.edit_text(
+        "🖼 <b>Yangi rasm yoki video yuboring</b> (yoki to'g'ridan-to'g'ri URL havolasini yozing):",
+        reply_markup=markup,
+        parse_mode="HTML"
+    )
+    await call.answer()
+
+
+async def admin_story_edmedia_receive(message: types.Message, state: FSMContext):
+    if not _is_admin(message.from_user.id):
+        return
+    data = await state.get_data()
+    story_id = data.get("ed_story_id")
+
+    media_url = ""
+    st_type = None
+
+    if message.video:
+        try:
+            fn = f"story_{int(time.time())}.mp4"
+            dest = os.path.join(MEDIA_STORIES_DIR, fn)
+            await message.video.download(destination_file=dest)
+            media_url = f"/media/stories/{fn}"
+            st_type = "video"
+        except Exception as e:
+            await message.answer(f"⚠️ Xatolik: {e}. Qaytadan yuboring:")
+            return
+    elif message.photo:
+        try:
+            fn = f"story_{int(time.time())}.jpg"
+            dest = os.path.join(MEDIA_STORIES_DIR, fn)
+            await message.photo[-1].download(destination_file=dest)
+            media_url = f"/media/stories/{fn}"
+            st_type = "image"
+        except Exception as e:
+            await message.answer(f"⚠️ Xatolik: {e}. Qaytadan yuboring:")
+            return
+    elif message.text and (message.text.startswith("http://") or message.text.startswith("https://") or message.text.startswith("/media/")):
+        media_url = message.text.strip()
+    else:
+        await message.answer("⚠️ Iltimos, rasm/video faylini yuboring yoki URL kiriting:")
+        return
+
+    await state.finish()
+    updates = {"media_url": media_url, "thumbnail": media_url}
+    if st_type:
+        updates["type"] = st_type
+    update_story(story_id, updates)
+
+    markup = InlineKeyboardMarkup().add(InlineKeyboardButton("👁 Storyni ko'rish", callback_data=f"adm_st_view_{story_id}"))
+    await message.answer("✅ Story media fayli muvaffaqiyatli yangilandi!", reply_markup=markup, parse_mode="HTML")
+
+
+# ── Standartga qaytarish (Reset) ──
+
+async def admin_stories_reset_ask_cb(call: types.CallbackQuery):
+    if not _is_admin(call.from_user.id):
+        return
+    text = (
+        "🔄 <b>Barcha Stories va Bannerlarni standart holatiga qaytarish</b>\n\n"
+        "Diqqat! Bu amal siz qo'shgan barcha qo'shimcha stories va bannerlarni tozalab, "
+        "boshlang'ich 11 ta Stories & Reels va 3 ta standart Aksiya bannerlarini qaytaradi.\n\n"
+        "Davom ettirasizmi?"
+    )
+    markup = InlineKeyboardMarkup(row_width=2)
+    markup.add(
+        InlineKeyboardButton("✅ Ha, qaytarish", callback_data="adm_st_reset_ok"),
+        InlineKeyboardButton("❌ Bekor qilish", callback_data="adm_stories_menu"),
+    )
+    await call.message.edit_text(text, reply_markup=markup, parse_mode="HTML")
+    await call.answer()
+
+
+async def admin_stories_reset_confirm_cb(call: types.CallbackQuery):
+    if not _is_admin(call.from_user.id):
+        return
+    reset_stories_data()
+    await call.answer("✅ Standart Stories & Reels qaytarildi!", show_alert=True)
+    await admin_stories_menu_handler(call)
+
+
+# ── Aksiya Bannerlari Boshqaruvi ──
+
+async def admin_banners_menu_cb(call: types.CallbackQuery):
+    if not _is_admin(call.from_user.id):
+        return
+    banners = get_all_banners()
+    lang = await get_user_language(call.from_user.id)
+    text = (
+        f"🎠 <b>Aksiya Karuseli Bannerlari ({len(banners)} ta)</b>\n\n"
+        f"Bu bannerlar WebApp bosh sahifasining eng yuqori qismida aylanib turadi.\n"
+        f"Keraksizini o'chirish uchun ustiga bosing yoki yangi banner qo'shing:"
+    )
+    markup = get_banners_admin_menu_keyboard(banners, lang=lang)
+    await call.message.edit_text(text, reply_markup=markup, parse_mode="HTML")
+    await call.answer()
+
+
+async def admin_banner_del_ask_cb(call: types.CallbackQuery):
+    if not _is_admin(call.from_user.id):
+        return
+    b_id = int(call.data.replace("adm_bn_delask_", ""))
+    banner = get_banner_by_id(b_id)
+    if not banner:
+        await call.answer("❌ Banner topilmadi!", show_alert=True)
+        return
+
+    text = (
+        f"⚠️ <b>Ushbu Aksiya bannerini o'chirmoqchimisiz?</b>\n\n"
+        f"🔥 Sarlavha: <b>{banner.get('title')}</b>\n"
+        f"💰 Narxi: <b>{banner.get('price', 0):,} so'm</b>\n"
+    )
+    markup = InlineKeyboardMarkup(row_width=2)
+    markup.add(
+        InlineKeyboardButton("🗑 O'chirish", callback_data=f"adm_bn_delok_{b_id}"),
+        InlineKeyboardButton("❌ Bekor qilish", callback_data="adm_bn_menu"),
+    )
+    await call.message.edit_text(text, reply_markup=markup, parse_mode="HTML")
+    await call.answer()
+
+
+async def admin_banner_del_confirm_cb(call: types.CallbackQuery):
+    if not _is_admin(call.from_user.id):
+        return
+    b_id = int(call.data.replace("adm_bn_delok_", ""))
+    delete_banner(b_id)
+    await call.answer("✅ Banner o'chirildi!", show_alert=True)
+    await admin_banners_menu_cb(call)
+
+
+# ══════════════════════════════════════════════════════════════════════
 # HANDLERLARNI RO'YXATDAN O'TKAZISH
 # ══════════════════════════════════════════════════════════════════════
 
@@ -1908,6 +2497,7 @@ def register_admin_handlers(dp: Dispatcher):
     _ADDPROD_TEXTS = ["➕ Mahsulot qo'shish", "➕ Добавить продукт", "➕ Add Product"]
     _PROMO_TEXTS   = ["🎟 Promo kodlar", "🎟 Промо-коды", "🎟 Promo Codes"]
     _CSV_TEXTS     = ["📥 Hisobot (CSV)", "📥 Отчёт (CSV)", "📥 Report (CSV)"]
+    _STORIES_TEXTS = ["🎬 Stories & Reels", "🎬 Stories & Reels boshqaruvi", "🎬 Управление Stories & Reels", "🎬 Stories & Reels Management"]
 
     # Kafe kanalidagi (-1003885234768) Qabul qilish / Bekor qilish inline tugmalari
     dp.register_callback_query_handler(
@@ -2002,3 +2592,46 @@ def register_admin_handlers(dp: Dispatcher):
     # CSV eksport
     dp.register_message_handler(admin_csv_export, lambda m: m.text in _CSV_TEXTS, state="*")
     dp.register_callback_query_handler(admin_csv_export_cb, lambda c: c.data and c.data.startswith("csv_exp_"), state="*")
+
+    # 🎬 Stories & Reels va Aksiya bannerlari boshqaruvi
+    dp.register_message_handler(admin_stories_menu_handler, lambda m: m.text in _STORIES_TEXTS, state="*")
+    dp.register_message_handler(admin_stories_menu_handler, commands=["stories_admin"], state="*")
+    dp.register_callback_query_handler(admin_stories_menu_handler, text="adm_stories_menu", state="*")
+
+    dp.register_callback_query_handler(admin_stories_list_cb, lambda c: c.data and c.data.startswith("adm_st_list_"), state="*")
+    dp.register_callback_query_handler(admin_story_view_cb, lambda c: c.data and c.data.startswith("adm_st_view_"), state="*")
+
+    # Story qo'shish
+    dp.register_callback_query_handler(admin_story_add_start_cb, text="adm_st_add_start", state="*")
+    dp.register_callback_query_handler(admin_story_type_chosen_cb, lambda c: c.data and c.data.startswith("adm_st_type_"), state=AdminStoryStates.choosing_type)
+    dp.register_message_handler(admin_story_media_receive, content_types=[types.ContentType.PHOTO, types.ContentType.VIDEO, types.ContentType.TEXT], state=AdminStoryStates.waiting_media)
+    dp.register_message_handler(admin_story_title_receive, state=AdminStoryStates.waiting_title)
+    dp.register_callback_query_handler(admin_story_quickbadge_cb, lambda c: c.data and c.data.startswith("adm_st_quickbadge_"), state=AdminStoryStates.waiting_badge)
+    dp.register_message_handler(admin_story_badge_receive, state=AdminStoryStates.waiting_badge)
+    dp.register_message_handler(admin_story_caption_receive, state=AdminStoryStates.waiting_caption)
+
+    # Story o'chirish
+    dp.register_callback_query_handler(admin_story_del_ask_cb, lambda c: c.data and c.data.startswith("adm_st_delask_"), state="*")
+    dp.register_callback_query_handler(admin_story_del_confirm_cb, lambda c: c.data and c.data.startswith("adm_st_delok_"), state="*")
+
+    # Story tahrirlash
+    dp.register_callback_query_handler(admin_story_edtitle_start, lambda c: c.data and c.data.startswith("adm_st_edtitle_"), state="*")
+    dp.register_message_handler(admin_story_edtitle_receive, state=AdminStoryStates.waiting_edit_title)
+
+    dp.register_callback_query_handler(admin_story_edbadge_start, lambda c: c.data and c.data.startswith("adm_st_edbadge_"), state="*")
+    dp.register_message_handler(admin_story_edbadge_receive, state=AdminStoryStates.waiting_edit_badge)
+
+    dp.register_callback_query_handler(admin_story_edcap_start, lambda c: c.data and c.data.startswith("adm_st_edcap_"), state="*")
+    dp.register_message_handler(admin_story_edcap_receive, state=AdminStoryStates.waiting_edit_caption)
+
+    dp.register_callback_query_handler(admin_story_edmedia_start, lambda c: c.data and c.data.startswith("adm_st_edmedia_"), state="*")
+    dp.register_message_handler(admin_story_edmedia_receive, content_types=[types.ContentType.PHOTO, types.ContentType.VIDEO, types.ContentType.TEXT], state=AdminStoryStates.waiting_edit_media)
+
+    # Standartga qaytarish (Reset)
+    dp.register_callback_query_handler(admin_stories_reset_ask_cb, text="adm_st_reset_ask", state="*")
+    dp.register_callback_query_handler(admin_stories_reset_confirm_cb, text="adm_st_reset_ok", state="*")
+
+    # Aksiya bannerlari
+    dp.register_callback_query_handler(admin_banners_menu_cb, text="adm_bn_menu", state="*")
+    dp.register_callback_query_handler(admin_banner_del_ask_cb, lambda c: c.data and c.data.startswith("adm_bn_delask_"), state="*")
+    dp.register_callback_query_handler(admin_banner_del_confirm_cb, lambda c: c.data and c.data.startswith("adm_bn_delok_"), state="*")

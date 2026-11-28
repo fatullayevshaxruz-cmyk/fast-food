@@ -636,12 +636,156 @@ CUSTOMER_REVIEWS = [
     }
 ]
 
+STORIES_DATA_PATH = os.path.join(BASE_DIR, "data", "stories_data.json")
+
 _CACHE: Dict[str, Any] = {
     "banners": FALLBACK_BANNERS,
     "stories": FALLBACK_STORIES,
     "reviews": CUSTOMER_REVIEWS,
     "last_sync": 0
 }
+
+
+def _save_to_file():
+    """Admin kiritgan yoki yangilangan Stories va Bannerlarni JSON faylga saqlash."""
+    try:
+        os.makedirs(os.path.dirname(STORIES_DATA_PATH), exist_ok=True)
+        with open(STORIES_DATA_PATH, "w", encoding="utf-8") as f:
+            json.dump({
+                "banners": _CACHE.get("banners") or FALLBACK_BANNERS,
+                "stories": _CACHE.get("stories") or FALLBACK_STORIES,
+                "reviews": _CACHE.get("reviews") or CUSTOMER_REVIEWS,
+                "last_sync": int(time.time())
+            }, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        log.error(f"stories_data.json saqlashda xato: {e}")
+
+
+def _init_stories_data():
+    """Dastur ishga tushganda JSON fayldagi Stories va Bannerlarni keshga yuklash."""
+    global _CACHE
+    if os.path.exists(STORIES_DATA_PATH):
+        try:
+            with open(STORIES_DATA_PATH, "r", encoding="utf-8") as f:
+                d = json.load(f)
+                _CACHE["banners"] = d.get("banners") or list(FALLBACK_BANNERS)
+                _CACHE["stories"] = d.get("stories") or list(FALLBACK_STORIES)
+                _CACHE["reviews"] = d.get("reviews") or list(CUSTOMER_REVIEWS)
+                _CACHE["last_sync"] = d.get("last_sync") or int(time.time())
+                return
+        except Exception as e:
+            log.warning(f"stories_data.json o'qishda ogohlantirish: {e}")
+    # Agar fayl hali yo'q bo'lsa, zaxiradagini saqlaymiz
+    _save_to_file()
+
+
+def get_all_stories() -> List[Dict[str, Any]]:
+    """Barcha Stories va Reels ro'yxatini qaytaradi."""
+    return list(_CACHE.get("stories") or FALLBACK_STORIES)
+
+
+def get_story_by_id(story_id: str) -> Any:
+    """ID bo'yicha bitta Story/Reels topadi."""
+    for s in _CACHE.get("stories") or []:
+        if str(s.get("id")) == str(story_id):
+            return dict(s)
+    return None
+
+
+def add_story(story_data: Dict[str, Any]) -> Dict[str, Any]:
+    """Yangi Story yoki Video (Reels) qo'shadi va saqlaydi."""
+    stories = list(_CACHE.get("stories") or FALLBACK_STORIES)
+    if not story_data.get("id"):
+        story_data["id"] = f"st_{int(time.time())}"
+    if not story_data.get("author"):
+        story_data["author"] = INSTAGRAM_USERNAME
+    if not story_data.get("avatar"):
+        story_data["avatar"] = "/webapp/logo.jpg"
+    stories.insert(0, story_data)
+    _CACHE["stories"] = stories
+    _CACHE["last_sync"] = int(time.time())
+    _save_to_file()
+    return story_data
+
+
+def update_story(story_id: str, updates: Dict[str, Any]) -> Any:
+    """Mavjud Story yoki Video ma'lumotlarini tahrirlaydi."""
+    stories = list(_CACHE.get("stories") or FALLBACK_STORIES)
+    found = None
+    for i, s in enumerate(stories):
+        if str(s.get("id")) == str(story_id):
+            stories[i].update(updates)
+            found = stories[i]
+            break
+    if found:
+        _CACHE["stories"] = stories
+        _CACHE["last_sync"] = int(time.time())
+        _save_to_file()
+    return found
+
+
+def delete_story(story_id: str) -> bool:
+    """Story yoki Videoni o'chiradi."""
+    stories = list(_CACHE.get("stories") or FALLBACK_STORIES)
+    initial_len = len(stories)
+    stories = [s for s in stories if str(s.get("id")) != str(story_id)]
+    if len(stories) < initial_len:
+        _CACHE["stories"] = stories
+        _CACHE["last_sync"] = int(time.time())
+        _save_to_file()
+        return True
+    return False
+
+
+def get_all_banners() -> List[Dict[str, Any]]:
+    """Barcha Aksiya bannerlarini qaytaradi."""
+    return list(_CACHE.get("banners") or FALLBACK_BANNERS)
+
+
+def get_banner_by_id(banner_id: int) -> Any:
+    """ID bo'yicha Aksiya bannerini topadi."""
+    for b in _CACHE.get("banners") or []:
+        if str(b.get("id")) == str(banner_id):
+            return dict(b)
+    return None
+
+
+def add_banner(banner_data: Dict[str, Any]) -> Dict[str, Any]:
+    """Yangi Aksiya banneri qo'shadi."""
+    banners = list(_CACHE.get("banners") or FALLBACK_BANNERS)
+    if not banner_data.get("id"):
+        banner_data["id"] = int(time.time())
+    banners.insert(0, banner_data)
+    _CACHE["banners"] = banners
+    _CACHE["last_sync"] = int(time.time())
+    _save_to_file()
+    return banner_data
+
+
+def delete_banner(banner_id: int) -> bool:
+    """Aksiya bannerini o'chiradi."""
+    banners = list(_CACHE.get("banners") or FALLBACK_BANNERS)
+    initial_len = len(banners)
+    banners = [b for b in banners if str(b.get("id")) != str(banner_id)]
+    if len(banners) < initial_len:
+        _CACHE["banners"] = banners
+        _CACHE["last_sync"] = int(time.time())
+        _save_to_file()
+        return True
+    return False
+
+
+def reset_stories_data() -> None:
+    """Barcha Stories va Bannerlarni standart (default) holatiga qaytaradi."""
+    _CACHE["banners"] = list(FALLBACK_BANNERS)
+    _CACHE["stories"] = list(FALLBACK_STORIES)
+    _CACHE["reviews"] = list(CUSTOMER_REVIEWS)
+    _CACHE["last_sync"] = int(time.time())
+    _save_to_file()
+
+
+# Dastlabki ma'lumotlarni yuklash
+_init_stories_data()
 
 
 async def _fetch_instagram_data_scraper() -> Dict[str, Any]:
@@ -705,11 +849,13 @@ async def sync_instagram_loop():
     await asyncio.sleep(5)  # Dastur ishga tushishini kutish
     while True:
         try:
-            res = await _fetch_instagram_data_scraper()
-            _CACHE["banners"] = res.get("banners") or FALLBACK_BANNERS
-            _CACHE["stories"] = res.get("stories") or FALLBACK_STORIES
-            _CACHE["last_sync"] = int(time.time())
-            log.info("📸 Instagram va Aksiya Stories/Bannerlari keshlandi.")
+            token = os.getenv("INSTAGRAM_ACCESS_TOKEN", "").strip()
+            if token:
+                res = await _fetch_instagram_data_scraper()
+                if res.get("stories") and res.get("stories") != FALLBACK_STORIES:
+                    _CACHE["stories"] = res["stories"]
+                    _save_to_file()
+                    log.info("📸 Instagram Stories muvaffaqiyatli yangilandi.")
         except Exception as e:
             log.warning(f"sync_instagram_loop xatosi: {e}")
 

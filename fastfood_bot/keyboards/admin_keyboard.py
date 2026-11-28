@@ -21,6 +21,9 @@ def get_admin_keyboard(lang: str = "uz"):
         KeyboardButton(get_text("btn_admin_menu", lang)),
         KeyboardButton(get_text("btn_menu_management", lang)),
     )
+    markup.add(
+        KeyboardButton(get_text("btn_stories_admin", lang)),
+    )
     markup.add(KeyboardButton(get_text("btn_back_main", lang)))
     return markup
 
@@ -93,4 +96,99 @@ def get_order_status_keyboard(order_id: int, current_status: str, lang: str = "u
             callback_data=f"adm_ordstatus_{order_id}_{s}"
         ))
     markup.add(InlineKeyboardButton(get_text("btn_orders_back", lang), callback_data="adm_orders_back"))
+    return markup
+
+
+# ── Stories & Reels boshqaruv klaviaturalari ─────────────────────────────
+
+def get_stories_admin_menu_keyboard(lang: str = "uz") -> InlineKeyboardMarkup:
+    """Stories & Reels boshqaruv bosh menyusi inline tugmalari."""
+    markup = InlineKeyboardMarkup(row_width=2)
+    markup.add(
+        InlineKeyboardButton("📋 Barcha Stories ro'yxati", callback_data="adm_st_list_0"),
+        InlineKeyboardButton("➕ Yangi qo'shish", callback_data="adm_st_add_start"),
+    )
+    markup.add(
+        InlineKeyboardButton("🎠 Aksiya Bannerlari", callback_data="adm_bn_menu"),
+        InlineKeyboardButton("🔄 Standartga qaytarish", callback_data="adm_st_reset_ask"),
+    )
+    markup.add(
+        InlineKeyboardButton("⬅️ Admin Dashboard", callback_data="adm_dash_refresh"),
+    )
+    return markup
+
+
+def get_stories_list_keyboard(stories: list, page: int = 0, lang: str = "uz") -> InlineKeyboardMarkup:
+    """Stories ro'yxati (har sahifada 5 tadan)."""
+    markup = InlineKeyboardMarkup(row_width=1)
+    page_size = 5
+    total = len(stories)
+    start = page * page_size
+    end = start + page_size
+    current_slice = stories[start:end]
+
+    for st in current_slice:
+        st_id = st.get("id")
+        title = st.get("title") or "Nomsiz Story"
+        st_type = "🎥" if st.get("type") == "video" else "📷"
+        badge = st.get("badge") or ""
+        lbl = f"{st_type} {title[:25]} [{badge}]"
+        markup.add(InlineKeyboardButton(lbl, callback_data=f"adm_st_view_{st_id}"))
+
+    nav_btns = []
+    if page > 0:
+        nav_btns.append(InlineKeyboardButton("⬅️ Oldingi", callback_data=f"adm_st_list_{page - 1}"))
+    if end < total:
+        nav_btns.append(InlineKeyboardButton("Keyingi ➡️", callback_data=f"adm_st_list_{page + 1}"))
+    if nav_btns:
+        markup.row(*nav_btns)
+
+    markup.add(
+        InlineKeyboardButton("➕ Yangi Story/Video", callback_data="adm_st_add_start"),
+        InlineKeyboardButton("🔙 Stories menyusiga", callback_data="adm_stories_menu"),
+    )
+    return markup
+
+
+def get_story_detail_keyboard(story_id: str, lang: str = "uz") -> InlineKeyboardMarkup:
+    """Bitta Story uchun harakatlar."""
+    markup = InlineKeyboardMarkup(row_width=2)
+    markup.add(
+        InlineKeyboardButton("📝 Sarlavhani o'zgartirish", callback_data=f"adm_st_edtitle_{story_id}"),
+        InlineKeyboardButton("🏷 Nishonni o'zgartirish", callback_data=f"adm_st_edbadge_{story_id}"),
+    )
+    markup.add(
+        InlineKeyboardButton("📄 Tavsifni o'zgartirish", callback_data=f"adm_st_edcap_{story_id}"),
+        InlineKeyboardButton("🖼 Mediani almashtirish", callback_data=f"adm_st_edmedia_{story_id}"),
+    )
+    markup.add(
+        InlineKeyboardButton("🗑 O'chirish", callback_data=f"adm_st_delask_{story_id}"),
+        InlineKeyboardButton("🔙 Ro'yxatga qaytish", callback_data="adm_st_list_0"),
+    )
+    return markup
+
+
+def get_story_type_keyboard(lang: str = "uz") -> InlineKeyboardMarkup:
+    """Story turi: Rasm yoki Video."""
+    markup = InlineKeyboardMarkup(row_width=2)
+    markup.add(
+        InlineKeyboardButton("📷 Rasm (Story)", callback_data="adm_st_type_image"),
+        InlineKeyboardButton("🎥 Video (Reels)", callback_data="adm_st_type_video"),
+    )
+    markup.add(InlineKeyboardButton("❌ Bekor qilish", callback_data="adm_stories_menu"))
+    return markup
+
+
+def get_banners_admin_menu_keyboard(banners: list, lang: str = "uz") -> InlineKeyboardMarkup:
+    """Aksiya bannerlari menyusi va ro'yxati."""
+    markup = InlineKeyboardMarkup(row_width=1)
+    for b in banners:
+        b_id = b.get("id")
+        title = b.get("title") or "Aksiya"
+        price = b.get("price") or 0
+        markup.add(InlineKeyboardButton(f"🔥 {title[:30]} ({price:,} so'm) 🗑", callback_data=f"adm_bn_delask_{b_id}"))
+    markup.add(
+        InlineKeyboardButton("➕ Yangi Aksiya Banneri", callback_data="adm_bn_add_start"),
+        InlineKeyboardButton("🔙 Stories menyusiga", callback_data="adm_stories_menu"),
+    )
     return markup

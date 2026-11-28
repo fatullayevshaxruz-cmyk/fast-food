@@ -1118,6 +1118,11 @@ TRANSLATIONS = {
         "ru": "📥 Отчёт (CSV)",
         "en": "📥 Report (CSV)",
     },
+    "btn_stories_admin": {
+        "uz": "🎬 Stories & Reels",
+        "ru": "🎬 Stories & Reels",
+        "en": "🎬 Stories & Reels",
+    },
     "btn_back_main": {
         "uz": "⬅️ Asosiy menu",
         "ru": "⬅️ Главное меню",
