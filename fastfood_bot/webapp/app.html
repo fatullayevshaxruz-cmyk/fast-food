@@ -405,45 +405,53 @@
                 onClick={() => onViewProduct && onViewProduct(b)}
                 className="w-[88%] shrink-0 pr-3 cursor-pointer"
               >
-                <div className="relative h-[155px] rounded-[20px] overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.12)] border border-black/5 bg-neutral-900 group active:scale-[0.99] transition-transform">
+                <div className="relative h-[155px] rounded-[20px] overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.22)] border border-white/10 bg-gradient-to-r from-[#3b0206] via-[#63040c] to-[#1a0002] group active:scale-[0.99] transition-transform">
+                  {/* Hero Studio Food Image positioned on the right */}
                   <img
                     src={b.image}
                     alt={b.title}
-                    className="absolute inset-0 w-full h-full object-cover brightness-[0.92] group-hover:scale-105 transition-transform duration-700"
+                    className="absolute right-0 top-0 bottom-0 w-[58%] sm:w-[52%] h-full object-cover object-center brightness-[0.98] group-hover:scale-105 transition-transform duration-700"
                     loading="lazy"
                     onError={(e) => {
                       e.target.onerror = null;
-                      e.target.src = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85';
+                      e.target.src = 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=1200&q=85';
                     }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+                  {/* Smooth horizontal gradient to blend burger into left crimson red area */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#3b0206] via-[#3b0206]/95 via-40% to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1a0002]/85 via-transparent to-transparent pointer-events-none" />
                   
-                  {/* Badge */}
-                  {b.badge && (
-                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#E50914] text-white text-[10px] font-black tracking-wide uppercase shadow-md flex items-center gap-1">
-                      <span>{b.badge}</span>
+                  {/* Left Content Area (Badge, Title, Subtitle, Direct Order Button) */}
+                  <div className="relative z-10 w-[64%] sm:w-[66%] h-full p-3.5 flex flex-col justify-between select-none">
+                    {/* Top: Badge */}
+                    <div>
+                      {b.badge && (
+                        <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E50914] text-white text-[10px] font-black tracking-wide uppercase shadow-md">
+                          <span>{b.badge}</span>
+                        </div>
+                      )}
                     </div>
-                  )}
 
-                  {/* Text Content */}
-                  <div className="absolute bottom-3 left-3 right-3 text-white">
-                    <h3 className="text-[15px] font-black leading-tight line-clamp-1 drop-shadow-sm">
-                      {b.title}
-                    </h3>
-                    <p className="text-[11.5px] font-medium text-neutral-200 mt-0.5 line-clamp-1 drop-shadow-sm opacity-90">
-                      {b.subtitle}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOrderDirect && onOrderDirect(b);
-                      }}
-                      className="mt-2 inline-flex items-center gap-1 text-[10px] font-extrabold text-[#E50914] bg-white px-2.5 py-1 rounded-full shadow-sm active:scale-95 transition-transform hover:bg-neutral-50 cursor-pointer"
-                    >
-                      <span>{b.button_text || 'Buyurtma berish'}</span>
-                      <span>→</span>
-                    </button>
+                    {/* Bottom: Title, Subtitle & White Pill Button */}
+                    <div>
+                      <h3 className="text-[14.5px] sm:text-[15.5px] font-black text-white leading-tight drop-shadow-md line-clamp-2">
+                        {b.title}
+                      </h3>
+                      <p className="text-[11px] font-medium text-neutral-200 mt-0.5 line-clamp-1 drop-shadow opacity-90">
+                        {b.subtitle}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOrderDirect && onOrderDirect(b);
+                        }}
+                        className="mt-2 inline-flex items-center gap-1 text-[10px] font-extrabold text-[#E50914] bg-white px-2.5 py-1 rounded-full shadow-sm active:scale-95 transition-transform hover:bg-neutral-50 cursor-pointer"
+                      >
+                        <span>{b.button_text || 'Buyurtma berish'}</span>
+                        <span>→</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -606,6 +614,7 @@
 
     // ─── Stories & Reels Cards Component (B: Vertical 3/4 Cards) ──────
     function StoriesCardsSection({ stories, onStorySelect }) {
+      const [filterTab, setFilterTab] = useState('all'); // 'all' | 'stories' | 'reels'
       if (!stories || stories.length === 0) return null;
 
       const handleOpenInstagram = (e) => {
@@ -622,12 +631,20 @@
         }
       };
 
+      const filteredStories = stories.filter((st) => {
+        if (filterTab === 'stories') return st.type !== 'video';
+        if (filterTab === 'reels') return st.type === 'video';
+        return true;
+      });
+
       return (
         <div className="w-full">
-          <div className="flex items-center justify-between mb-2 px-0.5">
-            <div className="flex items-center gap-1.5">
-              <span className="text-[13px] font-black text-neutral-900 tracking-tight">
-                Stories & Reels
+          {/* Header with Title, Instagram link and Filter Tabs */}
+          <div className="flex items-center justify-between mb-2.5 px-0.5 gap-2">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="text-[13px] font-black text-neutral-900 tracking-tight shrink-0 flex items-center gap-1">
+                <span>📸</span>
+                <span>Stories & Reels</span>
               </span>
               <a
                 href="https://instagram.com/darxan_burger"
@@ -635,7 +652,7 @@
                 rel="noopener noreferrer"
                 onClick={handleOpenInstagram}
                 title="Instagram sahifasiga o'tish"
-                className="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-[9.5px] font-black uppercase tracking-wider inline-flex items-center gap-1 active:scale-95 transition-transform shadow-sm cursor-pointer hover:opacity-90"
+                className="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-[9px] font-black uppercase tracking-wider inline-flex items-center gap-1 active:scale-95 transition-transform shadow-sm cursor-pointer hover:opacity-90 shrink-0"
               >
                 <span>@darxan_burger</span>
                 <svg className="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24">
@@ -643,57 +660,112 @@
                 </svg>
               </a>
             </div>
-            <span className="text-[11px] font-semibold text-neutral-400">
-              Ko'rish uchun bosing
-            </span>
+
+            {/* Filter Pills (Barchasi, Stories, Reels) matching reference */}
+            <div className="flex items-center gap-1 bg-neutral-100 p-0.5 rounded-full border border-neutral-200/60 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  hapticImpact('light');
+                  setFilterTab('all');
+                }}
+                className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
+                  filterTab === 'all'
+                    ? 'bg-white text-neutral-900 shadow-xs'
+                    : 'text-neutral-500 hover:text-neutral-800'
+                }`}
+              >
+                Barchasi
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  hapticImpact('light');
+                  setFilterTab('stories');
+                }}
+                className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
+                  filterTab === 'stories'
+                    ? 'bg-white text-neutral-900 shadow-xs'
+                    : 'text-neutral-500 hover:text-neutral-800'
+                }`}
+              >
+                Stories
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  hapticImpact('light');
+                  setFilterTab('reels');
+                }}
+                className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
+                  filterTab === 'reels'
+                    ? 'bg-white text-neutral-900 shadow-xs'
+                    : 'text-neutral-500 hover:text-neutral-800'
+                }`}
+              >
+                Reels
+              </button>
+            </div>
           </div>
 
           <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-1 pt-0.5 -mx-1 px-1">
-            {stories.map((st, idx) => (
-              <div
-                key={st.id || idx}
-                onClick={() => onStorySelect(idx)}
-                className="shrink-0 cursor-pointer active:scale-95 transition-transform"
-              >
-                <div className="relative w-[88px] aspect-[3/4] rounded-[18px] overflow-hidden p-1 shadow-[0_6px_18px_rgba(0,0,0,0.08)] bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888]">
-                  {/* Outer Instagram Gradient Frame & Inner Card */}
-                  <div className="relative w-full h-full rounded-[14px] overflow-hidden bg-neutral-950">
-                    <img
-                      src={st.thumbnail || st.media_url}
-                      alt={st.title}
-                      className="w-full h-full object-cover brightness-[0.88]"
-                      loading="lazy"
-                      onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80';
-                      }}
-                    />
+            {filteredStories.map((st, idx) => {
+              const origIdx = stories.findIndex((s) => (s.id && s.id === st.id) || s === st);
+              const targetIdx = origIdx !== -1 ? origIdx : idx;
 
-                    {/* Inner 4px Translucent White Border */}
-                    <div className="absolute inset-[3px] rounded-[11px] border border-white/50 pointer-events-none" />
+              return (
+                <div
+                  key={st.id || idx}
+                  onClick={() => onStorySelect(targetIdx)}
+                  className="shrink-0 cursor-pointer active:scale-95 transition-transform"
+                >
+                  <div className="relative w-[96px] sm:w-[104px] aspect-[9/14] rounded-[18px] overflow-hidden p-[2px] shadow-[0_6px_18px_rgba(0,0,0,0.12)] bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888]">
+                    {/* Outer Instagram Gradient Frame & Inner Card */}
+                    <div className="relative w-full h-full rounded-[16px] overflow-hidden bg-neutral-950">
+                      <img
+                        src={st.thumbnail || st.media_url}
+                        alt={st.title}
+                        className="w-full h-full object-cover brightness-[0.92]"
+                        loading="lazy"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80';
+                        }}
+                      />
 
-                    {/* Gradient Overlay for Text Readability */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20" />
+                      {/* Inner 3px Translucent White Border */}
+                      <div className="absolute inset-[3px] rounded-[13px] border border-white/40 pointer-events-none" />
 
-                    {/* Video Badge */}
-                    {st.type === 'video' && (
-                      <div className="absolute top-2 right-2 w-4 h-4 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center">
-                        <svg className="w-2.5 h-2.5 text-white fill-current ml-0.5" viewBox="0 0 24 24">
-                          <path d="M8 5v14l11-7z"/>
-                        </svg>
+                      {/* Gradient Overlay for Text Readability */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 via-45% to-transparent pointer-events-none" />
+
+                      {/* Top-left Badge (🔥 Xit, ✨ Tandir, 🍔 Burgerlar, etc.) */}
+                      {st.badge && (
+                        <div className="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white text-[8.5px] font-black tracking-tight flex items-center gap-0.5">
+                          <span>{st.badge}</span>
+                        </div>
+                      )}
+
+                      {/* Video Badge / Play Icon */}
+                      {st.type === 'video' && (
+                        <div className="absolute top-2 right-2 z-10 w-4 h-4 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center">
+                          <svg className="w-2.5 h-2.5 text-white fill-current ml-0.5" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                          </svg>
+                        </div>
+                      )}
+
+                      {/* Title / Caption snippet */}
+                      <div className="absolute bottom-1.5 left-1.5 right-1.5 z-10 text-white">
+                        <p className="text-[10px] font-black leading-tight line-clamp-2 drop-shadow-md">
+                          {st.title || 'Darxan Burger'}
+                        </p>
                       </div>
-                    )}
-
-                    {/* Title / Caption snippet */}
-                    <div className="absolute bottom-1.5 left-1.5 right-1.5 text-white">
-                      <p className="text-[10px] font-black leading-tight line-clamp-2 drop-shadow-sm">
-                        {st.title || 'Darxan Burger'}
-                      </p>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       );
