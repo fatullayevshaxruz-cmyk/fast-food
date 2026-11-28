@@ -6,7 +6,7 @@ from utils.i18n import get_text
 _RENDER_URL = os.getenv("RENDER_URL", "https://fast-food-1-p4bx.onrender.com")
 
 def get_webapp_url(lang: str = "uz", user_id: str = "") -> str:
-    url = f"{_RENDER_URL}/webapp/app.html?v=27&lang={lang}"
+    url = f"{_RENDER_URL}/webapp/app.html?v=28&lang={lang}"
     if user_id:
         url += f"&user_id={user_id}"
     return url
