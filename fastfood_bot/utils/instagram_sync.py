@@ -73,7 +73,7 @@ FALLBACK_BANNERS = [
         "subtitle": "Buxoro bo'ylab 30 daqiqada eshigingiz oldida",
         "badge": "Dostavka ⚡",
         "tag": "30 MIN FAST",
-        "image": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=1200&q=85",
         "button_text": "Buyurtma berish",
         "link_tab": "cart",
         "price": 38000,
@@ -83,7 +83,7 @@ FALLBACK_BANNERS = [
             "name": "Darxan Cheese Burger",
             "price": 38000,
             "old_price": 45000,
-            "image_url": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80",
+            "image_url": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=85",
             "description": "Сочная говяжья котлета, двойной чеддер, фирменный соус и свежие овощи"
         }
     }
