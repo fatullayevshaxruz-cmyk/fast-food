@@ -411,6 +411,10 @@
                     alt={b.title}
                     className="absolute inset-0 w-full h-full object-cover brightness-[0.78] group-hover:scale-105 transition-transform duration-700"
                     loading="lazy"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80';
+                    }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
                   
@@ -429,10 +433,17 @@
                     <p className="text-[11.5px] font-medium text-neutral-200 mt-0.5 line-clamp-1 drop-shadow-sm opacity-90">
                       {b.subtitle}
                     </p>
-                    <div className="mt-2 inline-flex items-center gap-1 text-[10px] font-extrabold text-[#E50914] bg-white px-2.5 py-1 rounded-full shadow-sm">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onBannerClick && onBannerClick(b);
+                      }}
+                      className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-black text-[#E50914] bg-white px-3 py-1.5 rounded-full shadow-md active:scale-95 transition-all hover:bg-neutral-100 cursor-pointer"
+                    >
                       <span>{b.button_text || 'Buyurtma berish'}</span>
                       <span>→</span>
-                    </div>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -470,6 +481,20 @@
     function StoriesCardsSection({ stories, onStorySelect }) {
       if (!stories || stories.length === 0) return null;
 
+      const handleOpenInstagram = (e) => {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        hapticImpact('medium');
+        const igUrl = 'https://instagram.com/darxan_burger';
+        if (window.Telegram?.WebApp?.openLink) {
+          window.Telegram.WebApp.openLink(igUrl);
+        } else {
+          window.open(igUrl, '_blank', 'noopener,noreferrer');
+        }
+      };
+
       return (
         <div className="w-full">
           <div className="flex items-center justify-between mb-2 px-0.5">
@@ -477,9 +502,19 @@
               <span className="text-[13px] font-black text-neutral-900 tracking-tight">
                 Stories & Reels
               </span>
-              <span className="px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-[9px] font-black uppercase tracking-wider">
-                @darxan_burger
-              </span>
+              <a
+                href="https://instagram.com/darxan_burger"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleOpenInstagram}
+                title="Instagram sahifasiga o'tish"
+                className="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-[9.5px] font-black uppercase tracking-wider inline-flex items-center gap-1 active:scale-95 transition-transform shadow-sm cursor-pointer hover:opacity-90"
+              >
+                <span>@darxan_burger</span>
+                <svg className="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6h-2v6H5V5z" />
+                </svg>
+              </a>
             </div>
             <span className="text-[11px] font-semibold text-neutral-400">
               Ko'rish uchun bosing
@@ -501,6 +536,10 @@
                       alt={st.title}
                       className="w-full h-full object-cover brightness-[0.88]"
                       loading="lazy"
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80';
+                      }}
                     />
 
                     {/* Inner 4px Translucent White Border */}
@@ -602,7 +641,7 @@
           >
             {/* Media Content (Image or Video) */}
             <div className="absolute inset-0 z-0 bg-neutral-950 flex items-center justify-center">
-              {currentStory.type === 'video' ? (
+              {currentStory.type === 'video' && currentStory.media_url ? (
                 <video
                   ref={videoRef}
                   src={currentStory.media_url}
@@ -612,14 +651,25 @@
                   muted={false}
                   className="w-full h-full object-cover"
                   onEnded={handleNext}
+                  onError={(e) => {
+                    console.warn("Video failed, switching to image");
+                    e.currentTarget.style.display = 'none';
+                    const fb = document.getElementById(`story-img-${activeIndex}`);
+                    if (fb) fb.style.display = 'block';
+                  }}
                 />
-              ) : (
-                <img
-                  src={currentStory.media_url || currentStory.thumbnail}
-                  alt={currentStory.title}
-                  className="w-full h-full object-cover"
-                />
-              )}
+              ) : null}
+              <img
+                id={`story-img-${activeIndex}`}
+                src={currentStory.media_url || currentStory.thumbnail}
+                alt={currentStory.title}
+                style={{ display: currentStory.type === 'video' ? 'none' : 'block' }}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85';
+                }}
+              />
               <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80" />
             </div>
 
@@ -655,7 +705,19 @@
 
               {/* Account Info & Close Button */}
               <div className="flex items-center justify-between text-white pt-1">
-                <div className="flex items-center gap-2.5">
+                <div
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    hapticImpact('light');
+                    const igUrl = `https://instagram.com/${currentStory.author || 'darxan_burger'}`;
+                    if (window.Telegram?.WebApp?.openLink) {
+                      window.Telegram.WebApp.openLink(igUrl);
+                    } else {
+                      window.open(igUrl, '_blank', 'noopener,noreferrer');
+                    }
+                  }}
+                  className="flex items-center gap-2.5 cursor-pointer active:scale-95 transition-transform"
+                >
                   <img
                     src={currentStory.avatar || '/webapp/logo.jpg'}
                     alt="Darxan Burger"
@@ -663,14 +725,14 @@
                   />
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-black tracking-tight">
+                      <span className="text-xs font-black tracking-tight underline decoration-white/30">
                         @{currentStory.author || 'darxan_burger'}
                       </span>
                       <span className="w-3.5 h-3.5 rounded-full bg-[#0095f6] text-white flex items-center justify-center text-[8px] font-bold">
                         ✓
                       </span>
                     </div>
-                    <span className="text-[10px] text-white/70">Instagram Story / Reels</span>
+                    <span className="text-[10px] text-white/70">Instagram profiliga o'tish ↗</span>
                   </div>
                 </div>
 
@@ -2164,10 +2226,19 @@
                     <PromoCarousel
                       banners={promoBanners}
                       onBannerClick={(b) => {
-                        hapticImpact('light');
-                        if (b.link_tab === 'home') {
-                          setSelectedCatId(1);
+                        hapticImpact('medium');
+                        if (b.link_tab) {
+                          setActiveTab(b.link_tab);
                         }
+                        setSearchQuery('');
+                        const catId = b.target_cat_id || 1;
+                        setSelectedCatId(catId);
+                        setTimeout(() => {
+                          const targetSection = document.getElementById('menu-products-section');
+                          if (targetSection) {
+                            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                          }
+                        }, 50);
                       }}
                     />
                   </div>
@@ -2187,7 +2258,7 @@
                 )}
 
                 {/* Category Pills */}
-                <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                <div id="menu-products-section" className="flex gap-2 overflow-x-auto no-scrollbar pb-1 scroll-mt-3">
                   {categories.map((cat) => {
                     const active = selectedCatId === cat.id && !searchQuery;
                     return (

@@ -35,7 +35,8 @@ FALLBACK_BANNERS = [
         "tag": "HOT DEAL",
         "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80",
         "button_text": "Buyurtma berish",
-        "link_tab": "home"
+        "link_tab": "home",
+        "target_cat_id": 1
     },
     {
         "id": 2,
@@ -45,7 +46,8 @@ FALLBACK_BANNERS = [
         "tag": "COMBO SET",
         "image": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1200&q=80",
         "button_text": "Menyuni ko'rish",
-        "link_tab": "home"
+        "link_tab": "home",
+        "target_cat_id": 1
     },
     {
         "id": 3,
@@ -55,7 +57,8 @@ FALLBACK_BANNERS = [
         "tag": "30 MIN FAST",
         "image": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80",
         "button_text": "Hoziroq tatib ko'ring",
-        "link_tab": "home"
+        "link_tab": "home",
+        "target_cat_id": 1
     }
 ]
 
@@ -63,13 +66,13 @@ FALLBACK_BANNERS = [
 FALLBACK_STORIES = [
     {
         "id": "st_1",
-        "type": "video",
+        "type": "image",
         "title": "Oshxonada Yangi Gril 🔥",
         "author": "darxan_burger",
         "avatar": "/webapp/logo.jpg",
         "thumbnail": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://assets.mixkit.co/videos/preview/mixkit-frying-burgers-on-a-grill-42289-large.mp4",
-        "duration": 7,
+        "media_url": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85",
+        "duration": 5,
         "caption": "Har kuni yangi va shirasir go'sht bilan maxsus tayyorlanadi! 🍔"
     },
     {
@@ -78,21 +81,21 @@ FALLBACK_STORIES = [
         "title": "Karsildoq Fri va Souslar",
         "author": "darxan_burger",
         "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&w=900&q=85",
+        "thumbnail": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85",
         "duration": 5,
         "caption": "Oltinrang qovurilgan kartoshka fri va maxsus Darxan pishloqli sousi 🍟🧀"
     },
     {
         "id": "st_3",
-        "type": "video",
+        "type": "image",
         "title": "Pishloqlar Eriydi... 🤤",
         "author": "darxan_burger",
         "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://assets.mixkit.co/videos/preview/mixkit-cheeseburger-with-melted-cheese-in-detail-42288-large.mp4",
-        "duration": 6,
-        "caption": "Ikki qavatli suxiy chizburger sevuvchilar uchun! 🍔🧀"
+        "thumbnail": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=85",
+        "duration": 5,
+        "caption": "Ikki qavatli suvli chizburger sevuvchilar uchun! 🍔🧀"
     },
     {
         "id": "st_4",
