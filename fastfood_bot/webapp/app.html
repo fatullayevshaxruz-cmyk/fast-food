@@ -433,19 +433,17 @@
                     <p className="text-[11.5px] font-medium text-neutral-200 mt-0.5 line-clamp-1 drop-shadow-sm opacity-90">
                       {b.subtitle}
                     </p>
-                    <div className="mt-2.5">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onOrderDirect && onOrderDirect(b);
-                        }}
-                        className="inline-flex items-center gap-1.5 text-[11.5px] font-black text-[#E50914] bg-white px-3.5 py-1.5 rounded-full shadow-md active:scale-95 transition-all hover:bg-neutral-100 cursor-pointer"
-                      >
-                        <span>{b.button_text || 'Buyurtma berish'}</span>
-                        <span>→</span>
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOrderDirect && onOrderDirect(b);
+                      }}
+                      className="mt-2 inline-flex items-center gap-1 text-[10px] font-extrabold text-[#E50914] bg-white px-2.5 py-1 rounded-full shadow-sm active:scale-95 transition-transform hover:bg-neutral-50 cursor-pointer"
+                    >
+                      <span>{b.button_text || 'Buyurtma berish'}</span>
+                      <span>→</span>
+                    </button>
                   </div>
                 </div>
               </div>
