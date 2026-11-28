@@ -700,14 +700,66 @@
     }
 
     // ─── Full-screen Instagram Story Viewer Modal ─────────────────────
-    function StoryViewerModal({ stories, initialIndex, onClose }) {
+    function StoryViewerModal({ stories, initialIndex, onClose, onOrderDirect, onViewProduct }) {
       const [activeIndex, setActiveIndex] = useState(initialIndex || 0);
       const [progress, setProgress] = useState(0);
       const [isPaused, setIsPaused] = useState(false);
       const videoRef = useRef(null);
 
+      // Har gal story viewer ochilganda seed 1 ga oshadi, shu tufayli
+      // tugmalar joylashuvi har safar kirganda 100% teskarisiga aylanadi!
+      const [visitSeed] = useState(() => {
+        try {
+          const cur = Number(localStorage.getItem('darxan_story_seed') || 0);
+          const next = cur + 1;
+          localStorage.setItem('darxan_story_seed', String(next));
+          return next;
+        } catch (e) {
+          return Date.now();
+        }
+      });
+
       const currentStory = stories[activeIndex] || stories[0];
       const storyDurationMs = (currentStory?.duration || 5) * 1000;
+
+      // Har bir storyda faqat 1 ta tugma: bittasida "Buyurtma berish", ikkinchisida "Mahsulotni ko'rish"
+      // Va har gal kirganda seed almashib, tugmalar navbati almashadi!
+      const isOrderButton = (activeIndex + visitSeed) % 2 === 0;
+
+      const storyProduct = currentStory?.product || {
+        id: currentStory?.product_id || (950 + activeIndex),
+        name: currentStory?.title || 'Darxan Maxsus Taom',
+        price: currentStory?.price || (activeIndex === 1 ? 18000 : activeIndex === 3 ? 12000 : 38000),
+        image_url: currentStory?.media_url || currentStory?.thumbnail,
+        description: currentStory?.caption || currentStory?.title,
+      };
+
+      const handleStoryOrder = (e) => {
+        e && e.stopPropagation();
+        hapticImpact('heavy');
+        onClose();
+        if (onOrderDirect) {
+          onOrderDirect(storyProduct);
+        }
+      };
+
+      const handleStoryView = (e) => {
+        e && e.stopPropagation();
+        hapticImpact('medium');
+        onClose();
+        if (onViewProduct) {
+          onViewProduct({
+            id: storyProduct.id,
+            title: storyProduct.name,
+            subtitle: storyProduct.description,
+            badge: 'TOP TAKLIF ✨',
+            tag: 'STORY SPECIAL',
+            image: storyProduct.image_url,
+            price: storyProduct.price,
+            product: storyProduct,
+          });
+        }
+      };
 
       // Avto-o'tish va progress bar hisoblagichi
       useEffect(() => {
@@ -876,14 +928,38 @@
               </div>
             </div>
 
-            {/* Bottom Caption / Description */}
-            <div className="relative z-20 pb-7 px-4 text-white space-y-2">
+            {/* Bottom Caption / Description & Action Button */}
+            <div className="relative z-20 pb-7 px-4 text-white space-y-2.5">
               {currentStory.caption && (
-                <p className="text-[13px] font-semibold leading-relaxed bg-black/40 backdrop-blur-md p-3 rounded-2xl border border-white/10 shadow-lg">
+                <p className="text-[13px] font-semibold leading-relaxed bg-black/50 backdrop-blur-md p-3 rounded-2xl border border-white/10 shadow-lg">
                   {currentStory.caption}
                 </p>
               )}
-              <div className="flex items-center justify-between text-[11px] text-white/80 px-1 font-medium">
+
+              {/* Dynamic Single Action Button (Alternates per story, flips on each visit!) */}
+              <div className="pt-0.5">
+                {isOrderButton ? (
+                  <button
+                    type="button"
+                    onClick={handleStoryOrder}
+                    className="w-full py-3.5 px-4 rounded-2xl bg-[#E50914] text-white font-black text-xs shadow-[0_8px_24px_rgba(229,9,20,0.5)] active:scale-[0.98] transition-all hover:bg-[#c40811] flex items-center justify-center gap-2 cursor-pointer border border-white/20"
+                  >
+                    <span>🛒 Buyurtma berish</span>
+                    <span className="text-sm leading-none">→</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleStoryView}
+                    className="w-full py-3.5 px-4 rounded-2xl bg-white text-neutral-900 font-black text-xs shadow-[0_8px_24px_rgba(255,255,255,0.3)] active:scale-[0.98] transition-all hover:bg-neutral-100 flex items-center justify-center gap-2 cursor-pointer border border-white/40"
+                  >
+                    <span>👁 Mahsulotni ko'rish</span>
+                    <span className="text-sm leading-none">→</span>
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center justify-between text-[10.5px] text-white/70 px-1 font-medium">
                 <span>Ekran chetlariga bosib o'ting</span>
                 <span>Barmoqni bosib tursa pauza ⏸</span>
               </div>
@@ -3316,6 +3392,12 @@
               stories={instagramStories}
               initialIndex={activeStoryIndex}
               onClose={() => setActiveStoryIndex(null)}
+              onOrderDirect={(product) => {
+                handleOrderPromo({ product }, 1);
+              }}
+              onViewProduct={(bannerObj) => {
+                setSelectedPromoProduct(bannerObj);
+              }}
             />
           )}
 

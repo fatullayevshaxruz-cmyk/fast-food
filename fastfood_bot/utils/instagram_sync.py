@@ -33,7 +33,7 @@ FALLBACK_BANNERS = [
         "subtitle": "Ikkinchi Chizburger uchun 50% chegirma!",
         "badge": "Aksiya 🔥",
         "tag": "HOT DEAL",
-        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=1200&q=85",
         "button_text": "Buyurtma berish",
         "link_tab": "cart",
         "price": 57000,
@@ -43,8 +43,8 @@ FALLBACK_BANNERS = [
             "name": "Katta Aksiya: 2 ta Chizburger (50% chegirma)",
             "price": 57000,
             "old_price": 76000,
-            "image_url": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
-            "description": "2 dona shirali go'shtli Darxan Chizburgeri. Ikkinchisi uchun maxsus 50% chegirma hisoblangan!"
+            "image_url": "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=800&q=85",
+            "description": "2 dona sersuv go'shtli, erigan pishloqli Darxan Chizburgeri. Ikkinchisi uchun maxsus 50% chegirma hisoblangan!"
         }
     },
     {
@@ -53,7 +53,7 @@ FALLBACK_BANNERS = [
         "subtitle": "Burger + Kartoshka Fri + Cola bor-yo'g'i 45,000 so'm",
         "badge": "Top Taklif ✨",
         "tag": "COMBO SET",
-        "image": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1200&q=85",
         "button_text": "Buyurtma berish",
         "link_tab": "cart",
         "price": 45000,
@@ -63,7 +63,7 @@ FALLBACK_BANNERS = [
             "name": "Maxsus Darxan Kombo (Burger + Fri + Cola)",
             "price": 45000,
             "old_price": 60000,
-            "image_url": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80",
+            "image_url": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=85",
             "description": "Klassik mazali burger, oltinrang karsildoq fri va muzdek Coca-Cola 0.5l kombo to'plami."
         }
     },
@@ -73,7 +73,7 @@ FALLBACK_BANNERS = [
         "subtitle": "Buxoro bo'ylab 30 daqiqada eshigingiz oldida",
         "badge": "Dostavka ⚡",
         "tag": "30 MIN FAST",
-        "image": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=1200&q=85",
+        "image": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=85",
         "button_text": "Buyurtma berish",
         "link_tab": "cart",
         "price": 38000,
@@ -83,7 +83,7 @@ FALLBACK_BANNERS = [
             "name": "Darxan Cheese Burger",
             "price": 38000,
             "old_price": 45000,
-            "image_url": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=85",
+            "image_url": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=85",
             "description": "Сочная говяжья котлета, двойной чеддер, фирменный соус и свежие овощи"
         }
     }
@@ -97,21 +97,35 @@ FALLBACK_STORIES = [
         "title": "Oshxonada Yangi Gril 🔥",
         "author": "darxan_burger",
         "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85",
+        "thumbnail": "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=900&q=85",
         "duration": 5,
-        "caption": "Har kuni yangi va shirasir go'sht bilan maxsus tayyorlanadi! 🍔"
+        "caption": "Har kuni yangi va shirasir go'sht bilan maxsus tayyorlanadi! 🍔",
+        "product": {
+            "id": 102,
+            "name": "Double Crimson Burger 🔥",
+            "price": 49000,
+            "image_url": "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=800&q=85",
+            "description": "Olovda pishgan ikki qavatli mol go'shti, karamellangan piyoz va maxsus Darxan sousi"
+        }
     },
     {
         "id": "st_2",
         "type": "image",
-        "title": "Karsildoq Fri va Souslar",
+        "title": "Karsildoq Fri va Souslar 🍟",
         "author": "darxan_burger",
         "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85",
+        "thumbnail": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=900&q=85",
         "duration": 5,
-        "caption": "Oltinrang qovurilgan kartoshka fri va maxsus Darxan pishloqli sousi 🍟🧀"
+        "caption": "Oltinrang qovurilgan kartoshka fri va maxsus Darxan pishloqli sousi 🍟🧀",
+        "product": {
+            "id": 202,
+            "name": "Karsildoq Kartoshka Fri 🍟",
+            "price": 18000,
+            "image_url": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=800&q=85",
+            "description": "Oltinrang qovurilgan karsildoq kartoshka fri va mayin pishloqli sous"
+        }
     },
     {
         "id": "st_3",
@@ -122,7 +136,14 @@ FALLBACK_STORIES = [
         "thumbnail": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80",
         "media_url": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=85",
         "duration": 5,
-        "caption": "Ikki qavatli suvli chizburger sevuvchilar uchun! 🍔🧀"
+        "caption": "Ikki qavatli suvli chizburger sevuvchilar uchun! 🍔🧀",
+        "product": {
+            "id": 101,
+            "name": "Darxan Cheese Burger 🧀",
+            "price": 38000,
+            "image_url": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=85",
+            "description": "Erigan ikki qavatli chedder pishlog'i va sersuv go'shtli chizburger"
+        }
     },
     {
         "id": "st_4",
@@ -133,7 +154,14 @@ FALLBACK_STORIES = [
         "thumbnail": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80",
         "media_url": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=900&q=85",
         "duration": 5,
-        "caption": "Burgeringizga muzdek kola yoki yangi siqilgan sharbat qo'shing! 🥤"
+        "caption": "Burgeringizga muzdek kola yoki yaxna sharbat qo'shing! 🥤",
+        "product": {
+            "id": 301,
+            "name": "Muzdek Coca-Cola 0.5l 🥤",
+            "price": 12000,
+            "image_url": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=85",
+            "description": "Muzdek yangi ochilgan Coca-Cola 0.5l"
+        }
     },
     {
         "id": "st_5",
@@ -141,10 +169,17 @@ FALLBACK_STORIES = [
         "title": "Tezkor Yetkazish 🛵",
         "author": "darxan_burger",
         "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=900&q=85",
+        "thumbnail": "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=900&q=85",
         "duration": 5,
-        "caption": "Buxoro bo'ylab eng tezkor kuryerlik xizmati siz bilan! ⚡"
+        "caption": "Buxoro bo'ylab eng tezkor kuryerlik xizmati siz bilan! ⚡",
+        "product": {
+            "id": 104,
+            "name": "Spicy BBQ Bacon Burger 🥓",
+            "price": 44000,
+            "image_url": "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=85",
+            "description": "Issiq va yangi qovurilgan bekonli, BBQ sousli maxsus burger"
+        }
     }
 ]
 
