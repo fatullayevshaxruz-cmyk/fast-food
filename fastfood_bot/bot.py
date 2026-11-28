@@ -85,7 +85,7 @@ async def on_startup(dp):
                     "menu_button": {
                         "type": "web_app",
                         "text": "Меню",
-                        "web_app": {"url": f"{RENDER_URL}/webapp/app.html?v=24"},
+                        "web_app": {"url": f"{RENDER_URL}/webapp/app.html?v=25"},
                     }
                 },
                 timeout=aiohttp.ClientTimeout(total=8),
@@ -222,7 +222,7 @@ if __name__ == '__main__':
         webapp_dir = os.path.join(os.path.dirname(__file__), 'webapp')
         if os.path.isdir(webapp_dir):
             app.router.add_static('/webapp', webapp_dir, show_index=True)
-            webapp_url = f"{RENDER_URL}/webapp/app.html?v=24"
+            webapp_url = f"{RENDER_URL}/webapp/app.html?v=25"
             logging.info(f"🌐 WebApp menyu URL: {webapp_url}")
         else:
             logging.warning("⚠️  webapp/ papkasi topilmadi!")

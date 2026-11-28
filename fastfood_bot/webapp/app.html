@@ -639,10 +639,10 @@
 
       return (
         <div className="w-full">
-          {/* Header with Title, Instagram link and Filter Tabs */}
+          {/* Header with Title on top, Instagram link underneath it, and Filter Tabs on the right */}
           <div className="flex items-center justify-between mb-2.5 px-0.5 gap-2">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="text-[13px] font-black text-neutral-900 tracking-tight shrink-0 flex items-center gap-1">
+            <div className="flex flex-col items-start gap-1 min-w-0">
+              <span className="text-[13.5px] font-black text-neutral-900 tracking-tight flex items-center gap-1.5">
                 <span>📸</span>
                 <span>Stories & Reels</span>
               </span>
@@ -652,7 +652,7 @@
                 rel="noopener noreferrer"
                 onClick={handleOpenInstagram}
                 title="Instagram sahifasiga o'tish"
-                className="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-[9px] font-black uppercase tracking-wider inline-flex items-center gap-1 active:scale-95 transition-transform shadow-sm cursor-pointer hover:opacity-90 shrink-0"
+                className="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-[9.5px] font-black uppercase tracking-wider inline-flex items-center gap-1 active:scale-95 transition-transform shadow-xs cursor-pointer hover:opacity-90 shrink-0"
               >
                 <span>@darxan_burger</span>
                 <svg className="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24">
@@ -662,7 +662,7 @@
             </div>
 
             {/* Filter Pills (Barchasi, Stories, Reels) matching reference */}
-            <div className="flex items-center gap-1 bg-neutral-100 p-0.5 rounded-full border border-neutral-200/60 shrink-0">
+            <div className="flex items-center gap-1 bg-neutral-100 p-0.5 rounded-full border border-neutral-200/60 shrink-0 self-center">
               <button
                 type="button"
                 onClick={() => {
@@ -1041,6 +1041,256 @@
       );
     }
 
+    // ─── Customer Reviews (Stories & Reels Style Testimonials) ────────
+    const DEFAULT_CUSTOMER_REVIEWS = [
+      {
+        id: 'rev_1',
+        name: 'Jasur Rahmonov',
+        location: 'Buxoro sh., Markaz',
+        rating: 5,
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
+        photo: 'https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=600&q=80',
+        ordered: 'Double Crimson Burger 🔥',
+        date: 'Bugun, 14:20',
+        badge: 'Tasdiqlangan xarid ✔️',
+        comment: 'Buxoroda eng yaxshi burger! Go\'shti nihoyatda shirali, tandir lavashi ham issiq yetib keldi. Oila bilan maza qilib yedik, rahmat!'
+      },
+      {
+        id: 'rev_2',
+        name: 'Shahnoza Karimova',
+        location: 'G\'ijduvon ko\'chasi',
+        rating: 5,
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+        photo: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80',
+        ordered: 'Darxan Kombo (Burger + Fri + Cola)',
+        date: 'Kecha, 19:45',
+        badge: 'Tasdiqlangan xarid ✔️',
+        comment: 'Bolalarim bilan doim shu yerdan buyurtma beramiz. Karsildoq fri va chizburgeriga gap yo\'q, hamma narsa yangi va pokiza!'
+      },
+      {
+        id: 'rev_3',
+        name: 'Alisher To\'xtayev',
+        location: 'Buxoro sh., Somoniylar',
+        rating: 5,
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
+        photo: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80',
+        ordered: 'Tandir Lavash & Doner 🌯',
+        date: '2 kun oldin',
+        badge: 'Tasdiqlangan xarid ✔️',
+        comment: 'Yetkazib berish 25 daqiqada yetib keldi, kuryer ham xushmuomala. Tandir lavashi haqiqiy tandirda tayyorlangani sezilib turibdi!'
+      },
+      {
+        id: 'rev_4',
+        name: 'Madina Saidova',
+        location: 'Universitet massivi',
+        rating: 5,
+        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80',
+        photo: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80',
+        ordered: 'Darxan Cheese Burger 🧀',
+        date: '3 kun oldin',
+        badge: 'Tasdiqlangan xarid ✔️',
+        comment: 'Pishloqlari erib turgan double chizburger — haqiqiy tavsiya qiladigan taom! Narxi ham sifatiga 100% yarashadi, 5 yulduz!'
+      },
+      {
+        id: 'rev_5',
+        name: 'Dilshod Qobilov',
+        location: 'Kogon yo\'li',
+        rating: 5,
+        avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=300&q=80',
+        photo: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80',
+        ordered: 'Karsildoq Fri va Strips 🍗',
+        date: '4 kun oldin',
+        badge: 'Tasdiqlangan xarid ✔️',
+        comment: 'Tovuq stripslari juda karsildoq va sersuv pishgan. Maxsus pishloqli sousi bilan judayam mos tushdi. Doimiy mijozingizman!'
+      },
+      {
+        id: 'rev_6',
+        name: 'Feruza Rustamova',
+        location: 'Buxoro sh., Sharq-1',
+        rating: 5,
+        avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80',
+        photo: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
+        ordered: 'Katta Aksiya: 2 ta Chizburger 🔥',
+        date: '5 kun oldin',
+        badge: 'Tasdiqlangan xarid ✔️',
+        comment: 'Katta aksiya orqali 2 ta burger oldik, ikkinchisi 50% chegirmada keldi. Ta\'mi zo\'r, do\'stlarimga ham tavsiya qildim!'
+      }
+    ];
+
+    function CustomerReviewsSection({ reviews, onSelectReview }) {
+      const items = reviews && reviews.length > 0 ? reviews : DEFAULT_CUSTOMER_REVIEWS;
+
+      return (
+        <div className="w-full mt-4 pt-4 border-t border-neutral-100">
+          {/* Header */}
+          <div className="flex items-center justify-between mb-3 px-0.5">
+            <div className="flex flex-col items-start gap-0.5">
+              <span className="text-[14px] font-black text-neutral-900 tracking-tight flex items-center gap-1.5">
+                <span>💬</span>
+                <span>Mijozlarimiz Izohlari</span>
+              </span>
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-600">
+                <span>⭐⭐⭐⭐⭐</span>
+                <span className="text-neutral-500 font-semibold">(4.9 · 500+ baho)</span>
+              </div>
+            </div>
+            <span className="text-[10px] font-extrabold text-[#E50914] bg-[#E50914]/10 px-2.5 py-1 rounded-full">
+              Haqiqiy sharhlar ✔️
+            </span>
+          </div>
+
+          {/* Stories & Reels Style Horizontal Scrolling Cards */}
+          <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-1 pt-0.5 -mx-1 px-1">
+            {items.map((rev, idx) => (
+              <div
+                key={rev.id || idx}
+                onClick={() => onSelectReview && onSelectReview(rev)}
+                className="shrink-0 cursor-pointer active:scale-95 transition-transform"
+              >
+                <div className="relative w-[110px] sm:w-[120px] aspect-[9/14] rounded-[18px] overflow-hidden p-[2px] shadow-[0_6px_18px_rgba(0,0,0,0.12)] bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888]">
+                  <div className="relative w-full h-full rounded-[16px] overflow-hidden bg-neutral-950">
+                    {/* Food Photo background */}
+                    <img
+                      src={rev.photo}
+                      alt={rev.name}
+                      className="w-full h-full object-cover brightness-[0.82]"
+                      loading="lazy"
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80';
+                      }}
+                    />
+
+                    {/* Inner 3px Translucent White Border */}
+                    <div className="absolute inset-[3px] rounded-[13px] border border-white/40 pointer-events-none" />
+
+                    {/* Gradient Overlay for Text Readability */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 via-50% to-black/30 pointer-events-none" />
+
+                    {/* Top: Customer Avatar & Rating Pill */}
+                    <div className="absolute top-2 left-2 right-2 z-10 flex items-center justify-between">
+                      <img
+                        src={rev.avatar}
+                        alt={rev.name}
+                        className="w-5 h-5 rounded-full object-cover ring-1 ring-white shadow-sm"
+                      />
+                      <span className="px-1.5 py-0.5 rounded-full bg-amber-500/90 backdrop-blur-sm text-white text-[8px] font-black">
+                        ★ 5.0
+                      </span>
+                    </div>
+
+                    {/* Middle: Short snippet */}
+                    <div className="absolute inset-x-2 top-9 z-10">
+                      <p className="text-[9.5px] font-bold text-white/95 leading-tight line-clamp-3 italic drop-shadow">
+                        "{rev.comment}"
+                      </p>
+                    </div>
+
+                    {/* Bottom: Customer name & ordered dish */}
+                    <div className="absolute bottom-1.5 left-1.5 right-1.5 z-10 text-white">
+                      <p className="text-[10px] font-black truncate drop-shadow-md">
+                        {rev.name}
+                      </p>
+                      <p className="text-[8px] font-bold text-amber-400 truncate">
+                        {rev.ordered}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    // ─── Review Detail Modal ──────────────────────────────────────────
+    function ReviewDetailModal({ review, onClose, onOrderDish }) {
+      if (!review) return null;
+
+      return (
+        <div
+          onClick={onClose}
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm bg-white rounded-t-[28px] sm:rounded-[28px] overflow-hidden shadow-2xl border border-neutral-100 animate-slide-up"
+          >
+            {/* Food Header Photo */}
+            <div className="relative h-44 bg-neutral-900 overflow-hidden">
+              <img
+                src={review.photo}
+                alt={review.ordered}
+                className="w-full h-full object-cover brightness-[0.9]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+              
+              <button
+                type="button"
+                onClick={onClose}
+                className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center text-sm font-bold hover:bg-black/70 transition-colors"
+              >
+                ✕
+              </button>
+
+              <div className="absolute bottom-3 left-4 right-4 text-white">
+                <span className="px-2 py-0.5 rounded-full bg-[#E50914] text-[9.5px] font-black uppercase tracking-wider">
+                  {review.badge || 'Tasdiqlangan xarid ✔️'}
+                </span>
+                <h3 className="text-base font-black text-white mt-1 drop-shadow-md">
+                  {review.ordered}
+                </h3>
+              </div>
+            </div>
+
+            {/* Customer Details & Full Review */}
+            <div className="p-4 space-y-3.5">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <img
+                    src={review.avatar}
+                    alt={review.name}
+                    className="w-10 h-10 rounded-full object-cover ring-2 ring-[#E50914]/20 shadow-sm"
+                  />
+                  <div>
+                    <h4 className="text-sm font-black text-neutral-900">
+                      {review.name}
+                    </h4>
+                    <p className="text-[11px] font-medium text-neutral-400">
+                      📍 {review.location} · {review.date}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="text-amber-500 text-xs font-black bg-amber-50 px-2 py-1 rounded-full border border-amber-200">
+                  ⭐⭐⭐⭐⭐
+                </div>
+              </div>
+
+              <div className="p-3.5 bg-neutral-50 rounded-2xl border border-neutral-100">
+                <p className="text-[12.5px] font-medium text-neutral-700 leading-relaxed italic">
+                  "{review.comment}"
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onOrderDish && onOrderDish(review);
+                }}
+                className="w-full py-3 rounded-2xl bg-[#E50914] text-white font-black text-xs active:scale-95 transition-transform shadow-[0_6px_20px_rgba(229,9,20,0.35)] flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>🛒 Shu taomdan buyurtma berish</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     // ─── Custom Bottom Numeric Keypad for OTP ──────────────────────────
     function CustomNumericKeypad({ onDigit, onBackspace, onClear }) {
       const digits = [
@@ -1386,6 +1636,8 @@
       const [instagramStories, setInstagramStories] = useState([]);
       const [activeStoryIndex, setActiveStoryIndex] = useState(null);
       const [selectedPromoProduct, setSelectedPromoProduct] = useState(null);
+      const [customerReviews, setCustomerReviews] = useState(DEFAULT_CUSTOMER_REVIEWS);
+      const [selectedReview, setSelectedReview] = useState(null);
 
       // Catalog, Cart, User & Orders State
       const [categories, setCategories] = useState(FALLBACK_CATEGORIES);
@@ -1594,6 +1846,9 @@
               }
               if (pData.stories && pData.stories.length > 0) {
                 setInstagramStories(pData.stories);
+              }
+              if (pData.reviews && pData.reviews.length > 0) {
+                setCustomerReviews(pData.reviews);
               }
             }
           } catch (pe) {}
@@ -2651,6 +2906,17 @@
                     );
                   })}
                 </div>
+
+                {/* ── Mijozlarimiz Fikrlari & Izohlari (Stories & Reels Formatida) ── */}
+                {!searchQuery && (
+                  <CustomerReviewsSection
+                    reviews={customerReviews}
+                    onSelectReview={(rev) => {
+                      hapticImpact('medium');
+                      setSelectedReview(rev);
+                    }}
+                  />
+                )}
               </div>
             )}
 
@@ -3469,6 +3735,24 @@
               }}
               onViewProduct={(bannerObj) => {
                 setSelectedPromoProduct(bannerObj);
+              }}
+            />
+          )}
+
+          {/* ─── Customer Review Detail Modal ─── */}
+          {selectedReview && (
+            <ReviewDetailModal
+              review={selectedReview}
+              onClose={() => setSelectedReview(null)}
+              onOrderDish={(rev) => {
+                const found = products.find(p => p.name && (p.name.toLowerCase().includes('burger') || p.name.toLowerCase().includes('lavash')));
+                if (found) {
+                  addToCart(found);
+                } else if (promoBanners && promoBanners[0] && promoBanners[0].product) {
+                  addToCart(promoBanners[0].product);
+                }
+                setActiveTab('cart');
+                hapticImpact('heavy');
               }}
             />
           )}

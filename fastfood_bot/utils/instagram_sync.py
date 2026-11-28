@@ -185,12 +185,241 @@ FALLBACK_STORIES = [
             "image_url": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=85",
             "description": "Muzdek yangi ochilgan Coca-Cola 0.5l"
         }
+    },
+    {
+        "id": "st_6",
+        "type": "video",
+        "badge": "🔥 BBQ",
+        "title": "🎬 Barbeque Special Burger",
+        "author": "darxan_burger",
+        "avatar": "/webapp/logo.jpg",
+        "thumbnail": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85",
+        "duration": 6,
+        "caption": "Haqiqiy tutunli BBQ sousi bilan tayyorlangan shohona burger! 🍔🔥",
+        "product": {
+            "id": 103,
+            "name": "Barbeque Special Burger 🍔",
+            "price": 46000,
+            "image_url": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=85",
+            "description": "Tutunli BBQ sousi, qovurilgan piyoz va mayin mol go'shti"
+        }
+    },
+    {
+        "id": "st_7",
+        "type": "image",
+        "badge": "👑 Royal",
+        "title": "🍔 Darxan Royal Burger",
+        "author": "darxan_burger",
+        "avatar": "/webapp/logo.jpg",
+        "thumbnail": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",
+        "duration": 5,
+        "caption": "Katta porsiyali, shirali kotletli Royal Burger! 👑🍔",
+        "product": {
+            "id": 104,
+            "name": "Darxan Royal Burger 👑",
+            "price": 52000,
+            "image_url": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85",
+            "description": "Eng katta o'lchamdagi maxsus kotlet, yangi sabzavotlar va oq kunjutli bulochka"
+        }
+    },
+    {
+        "id": "st_8",
+        "type": "video",
+        "badge": "🧀 Pishloqli",
+        "title": "🎬 Double Chedder Chizburger",
+        "author": "darxan_burger",
+        "avatar": "/webapp/logo.jpg",
+        "thumbnail": "https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=900&q=85",
+        "duration": 6,
+        "caption": "Pishloqni sevuvchilar uchun ikki hissa Chedder va erigan mozzarella! 🧀🤤",
+        "product": {
+            "id": 106,
+            "name": "Double Chedder Burger 🧀",
+            "price": 48000,
+            "image_url": "https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=800&q=85",
+            "description": "Erigan qalin Chedder pishlog'i va xushbo'y mol go'shti"
+        }
+    },
+    {
+        "id": "st_9",
+        "type": "image",
+        "badge": "🌶 Olovli",
+        "title": "🍔 Jalapeno Olovli Burger",
+        "author": "darxan_burger",
+        "avatar": "/webapp/logo.jpg",
+        "thumbnail": "https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=900&q=85",
+        "duration": 5,
+        "caption": "Achchiqni xush ko'ruvchilar uchun meksikancha Jalapeno qalampiri bilan! 🌶🔥",
+        "product": {
+            "id": 107,
+            "name": "Jalapeno Olovli Burger 🌶",
+            "price": 47000,
+            "image_url": "https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=800&q=85",
+            "description": "Achchiq Jalapeno bo'laklari, olovli chili sous va mazali kotlet"
+        }
+    },
+    {
+        "id": "st_10",
+        "type": "video",
+        "badge": "🌭 Hot-Dog",
+        "title": "🎬 Amerikancha Maxsus Hotdog",
+        "author": "darxan_burger",
+        "avatar": "/webapp/logo.jpg",
+        "thumbnail": "https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=900&q=85",
+        "duration": 5,
+        "caption": "Katta sosiska, qovurilgan karsildoq piyoz va xantal sousi! 🌭✨",
+        "product": {
+            "id": 201,
+            "name": "Amerikancha Maxsus Hotdog 🌭",
+            "price": 28000,
+            "image_url": "https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=800&q=85",
+            "description": "Grilda pishgan sifatli sosiska, karsildoq piyoz va klassik souslar"
+        }
+    },
+    {
+        "id": "st_11",
+        "type": "image",
+        "badge": "🍗 Strips",
+        "title": "🍗 Karsildoq Tovuq Stripslari",
+        "author": "darxan_burger",
+        "avatar": "/webapp/logo.jpg",
+        "thumbnail": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=900&q=85",
+        "duration": 5,
+        "caption": "Tillarang qarsildoq non uvog'ida qovurilgan tovuq filesi! 🍗💛",
+        "product": {
+            "id": 202,
+            "name": "Karsildoq Tovuq Stripslari (5 dona) 🍗",
+            "price": 32000,
+            "image_url": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=85",
+            "description": "5 dona sersuv qarsildoq stripslar va pishloqli sous"
+        }
+    },
+    {
+        "id": "st_12",
+        "type": "video",
+        "badge": "🍕 Mini Pizza",
+        "title": "🎬 Mini Pepperoni Pizza",
+        "author": "darxan_burger",
+        "avatar": "/webapp/logo.jpg",
+        "thumbnail": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85",
+        "duration": 6,
+        "caption": "Yupqa xamirda cho'ziluvchan mozzarella va achchiq pepperoni! 🍕🔥",
+        "product": {
+            "id": 203,
+            "name": "Mini Pepperoni Pizza 🍕",
+            "price": 39000,
+            "image_url": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=85",
+            "description": "Yupqa italyancha xamir, mozzarella pishlog'i va to'yimli pepperoni kolbasasi"
+        }
+    },
+    {
+        "id": "st_13",
+        "type": "image",
+        "badge": "⚡️ Kombo",
+        "title": "🥤 To'yimli Darxan Kombo",
+        "author": "darxan_burger",
+        "avatar": "/webapp/logo.jpg",
+        "thumbnail": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=85",
+        "duration": 5,
+        "caption": "Burger + Karsildoq Fri + Muzdek Cola — to'yimli va foydali kombo! 🍔🍟🥤",
+        "product": {
+            "id": 902,
+            "name": "Maxsus Darxan Kombo ⚡️",
+            "price": 45000,
+            "image_url": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=85",
+            "description": "Klassik mazali burger, oltinrang karsildoq fri va muzdek Coca-Cola 0.5l kombo to'plami."
+        }
+    }
+]
+
+# ── Standart (Customer Reviews / Testimonials) ──────────────────────
+CUSTOMER_REVIEWS = [
+    {
+        "id": "rev_1",
+        "name": "Jasur Rahmonov",
+        "location": "Buxoro sh., Markaz",
+        "rating": 5,
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+        "photo": "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=600&q=80",
+        "ordered": "Double Crimson Burger 🔥",
+        "date": "Bugun, 14:20",
+        "badge": "Tasdiqlangan xarid ✔️",
+        "comment": "Buxoroda eng yaxshi burger! Go'shti nihoyatda shirali, tandir lavashi ham issiq yetib keldi. Oila bilan maza qilib yedik, rahmat!"
+    },
+    {
+        "id": "rev_2",
+        "name": "Shahnoza Karimova",
+        "location": "G'ijduvon ko'chasi",
+        "rating": 5,
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
+        "photo": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80",
+        "ordered": "Darxan Kombo (Burger + Fri + Cola)",
+        "date": "Kecha, 19:45",
+        "badge": "Tasdiqlangan xarid ✔️",
+        "comment": "Bolalarim bilan doim shu yerdan buyurtma beramiz. Karsildoq fri va chizburgeriga gap yo'q, hamma narsa yangi va pokiza!"
+    },
+    {
+        "id": "rev_3",
+        "name": "Alisher To'xtayev",
+        "location": "Buxoro sh., Somoniylar",
+        "rating": 5,
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
+        "photo": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80",
+        "ordered": "Tandir Lavash & Doner 🌯",
+        "date": "2 kun oldin",
+        "badge": "Tasdiqlangan xarid ✔️",
+        "comment": "Yetkazib berish 25 daqiqada yetib keldi, kuryer ham xushmuomala. Tandir lavashi haqiqiy tandirda tayyorlangani sezilib turibdi!"
+    },
+    {
+        "id": "rev_4",
+        "name": "Madina Saidova",
+        "location": "Universitet massivi",
+        "rating": 5,
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80",
+        "photo": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80",
+        "ordered": "Darxan Cheese Burger 🧀",
+        "date": "3 kun oldin",
+        "badge": "Tasdiqlangan xarid ✔️",
+        "comment": "Pishloqlari erib turgan double chizburger — haqiqiy tavsiya qiladigan taom! Narxi ham sifatiga 100% yarashadi, 5 yulduz!"
+    },
+    {
+        "id": "rev_5",
+        "name": "Dilshod Qobilov",
+        "location": "Kogon yo'li",
+        "rating": 5,
+        "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=300&q=80",
+        "photo": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80",
+        "ordered": "Karsildoq Fri va Strips 🍗",
+        "date": "4 kun oldin",
+        "badge": "Tasdiqlangan xarid ✔️",
+        "comment": "Tovuq stripslari juda karsildoq va sersuv pishgan. Maxsus pishloqli sousi bilan judayam mos tushdi. Doimiy mijozingizman!"
+    },
+    {
+        "id": "rev_6",
+        "name": "Feruza Rustamova",
+        "location": "Buxoro sh., Sharq-1",
+        "rating": 5,
+        "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80",
+        "photo": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+        "ordered": "Katta Aksiya: 2 ta Chizburger 🔥",
+        "date": "5 kun oldin",
+        "badge": "Tasdiqlangan xarid ✔️",
+        "comment": "Katta aksiya orqali 2 ta burger oldik, ikkinchisi 50% chegirmada keldi. Ta'mi zo'r, do'stlarimga ham tavsiya qildim!"
     }
 ]
 
 _CACHE: Dict[str, Any] = {
     "banners": FALLBACK_BANNERS,
     "stories": FALLBACK_STORIES,
+    "reviews": CUSTOMER_REVIEWS,
     "last_sync": 0
 }
 
@@ -274,5 +503,6 @@ def get_cached_promo_stories() -> Dict[str, Any]:
         "account": f"@{INSTAGRAM_USERNAME}",
         "banners": _CACHE.get("banners") or FALLBACK_BANNERS,
         "stories": _CACHE.get("stories") or FALLBACK_STORIES,
+        "reviews": _CACHE.get("reviews") or CUSTOMER_REVIEWS,
         "last_sync": _CACHE.get("last_sync") or int(time.time())
     }
