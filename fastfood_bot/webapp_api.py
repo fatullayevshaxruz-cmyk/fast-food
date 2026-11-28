@@ -150,6 +150,7 @@ async def api_user_profile(request):
                     "name": user_dict.get('full_name') or user_dict.get('username') or 'User',
                     "phone": user_dict.get('phone_number') or raw_phone or '',
                     "lang": user_dict.get('language') or 'uz',
+                    "language": user_dict.get('language') or 'uz',
                     "is_admin": _is_admin(user_id) if user_id else False
                 },
                 "orders": orders_list
@@ -948,9 +949,33 @@ async def api_order_payment_status(request):
         return add_cors_headers(web.json_response({"error": str(e)}, status=500))
 
 
+async def api_set_user_language(request):
+    """
+    POST /api/user/language
+    Foydalanuvchi WebApp orqali tilni o'zgartirganda bazada saqlab qo'yish
+    """
+    try:
+        data = await request.json()
+        raw_uid = int(data.get("user_id", 0) or 0)
+        user_id = verify_request_user(request, raw_uid) or raw_uid
+        lang = str(data.get("language") or data.get("lang") or "").strip().lower()
+        if user_id and lang in ["uz", "ru", "en"]:
+            pool = await get_db_pool()
+            async with pool.acquire() as conn:
+                await conn.execute("UPDATE users SET language = $1 WHERE user_id = $2", lang, user_id)
+            return add_cors_headers(web.json_response({"success": True, "language": lang}))
+        return add_cors_headers(web.json_response({"error": "Invalid user_id or language"}, status=400))
+    except Exception as e:
+        logging.error(f"/api/user/language error: {e}", exc_info=True)
+        return add_cors_headers(web.json_response({"error": str(e)}, status=500))
+
+
 def register_webapp_api(app: web.Application):
     app.router.add_options('/api/user', options_handler)
     app.router.add_get('/api/user', api_user_profile)
+
+    app.router.add_options('/api/user/language', options_handler)
+    app.router.add_post('/api/user/language', api_set_user_language)
 
     app.router.add_options('/api/order/payment-status', options_handler)
     app.router.add_get('/api/order/payment-status', api_order_payment_status)

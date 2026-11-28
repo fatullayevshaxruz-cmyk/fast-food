@@ -205,6 +205,13 @@
         sec: "sekund",
         branch_nearest: "Sizga eng yaqin filial:",
         branch_out_of_zone: "Afsuski, bu manzil bizning yetkazib berish zonamizdan tashqarida",
+        price_label: "Narxi",
+        add_to_order_price: "🛒 Buyurtmaga kiritish",
+        view_product_btn: "👁 Mahsulotni ko'rish",
+        order_now_btn: "🛒 Buyurtma berish",
+        story_tap_hint: "Ekran chetlariga bosib o'ting",
+        story_pause_hint: "Barmoqni bosib tursa pauza ⏸",
+        instagram_profile_hint: "Instagram profiliga o'tish ↗",
       },
       ru: {
         search_placeholder: "Поиск бургеров, комбо, напитков...",
@@ -266,6 +273,13 @@
         sec: "сек",
         branch_nearest: "Ближайший к вам филиал:",
         branch_out_of_zone: "К сожалению, этот адрес вне зоны доставки",
+        price_label: "Цена",
+        add_to_order_price: "🛒 Добавить в заказ",
+        view_product_btn: "👁 Посмотреть блюдо",
+        order_now_btn: "🛒 Заказать",
+        story_tap_hint: "Нажимайте по краям экрана",
+        story_pause_hint: "Удерживайте для паузы ⏸",
+        instagram_profile_hint: "Перейти в Instagram ↗",
       },
       en: {
         search_placeholder: "Search burgers, combos, drinks...",
@@ -327,6 +341,13 @@
         sec: "seconds",
         branch_nearest: "Nearest branch:",
         branch_out_of_zone: "Sorry, this address is outside our delivery zone",
+        price_label: "Price",
+        add_to_order_price: "🛒 Add to order",
+        view_product_btn: "👁 View product",
+        order_now_btn: "🛒 Order now",
+        story_tap_hint: "Tap edges to navigate",
+        story_pause_hint: "Hold screen to pause ⏸",
+        instagram_profile_hint: "Visit Instagram profile ↗",
       }
     };
 
@@ -374,6 +395,63 @@
       if (lang === 'ru') return rev.badge_ru || 'Проверенная покупка ✔️';
       if (lang === 'en') return rev.badge_en || 'Verified purchase ✔️';
       return rev.badge || 'Tasdiqlangan xarid ✔️';
+    }
+
+    // ─── Promo Banner & Stories Multilingual Helpers ───────────────────
+    function getBannerTitle(b, l = 'uz') {
+      if (!b) return '';
+      if (l === 'ru') return b.title_ru || b.title || '';
+      if (l === 'en') return b.title_en || b.title || '';
+      return b.title || b.title_uz || '';
+    }
+
+    function getBannerSubtitle(b, l = 'uz') {
+      if (!b) return '';
+      if (l === 'ru') return b.subtitle_ru || b.subtitle || '';
+      if (l === 'en') return b.subtitle_en || b.subtitle || '';
+      return b.subtitle || b.subtitle_uz || '';
+    }
+
+    function getBannerBadge(b, l = 'uz') {
+      if (!b) return '';
+      if (l === 'ru') return b.badge_ru || b.badge || '';
+      if (l === 'en') return b.badge_en || b.badge || '';
+      return b.badge || b.badge_uz || '';
+    }
+
+    function getBannerBtn(b, l = 'uz') {
+      if (!b) return t('order_now', l);
+      if (l === 'ru') return b.button_text_ru || t('order_now', 'ru');
+      if (l === 'en') return b.button_text_en || t('order_now', 'en');
+      return b.button_text || t('order_now', 'uz');
+    }
+
+    function getBannerTag(b, l = 'uz') {
+      if (!b) return 'HOT DEAL';
+      if (l === 'ru') return b.tag_ru || b.tag || 'ГОРЯЧЕЕ ПРЕДЛОЖЕНИЕ';
+      if (l === 'en') return b.tag_en || b.tag || 'HOT DEAL';
+      return b.tag || 'AKSIYA';
+    }
+
+    function getStoryTitle(st, l = 'uz') {
+      if (!st) return '';
+      if (l === 'ru') return st.title_ru || st.title || '';
+      if (l === 'en') return st.title_en || st.title || '';
+      return st.title || '';
+    }
+
+    function getStoryBadge(st, l = 'uz') {
+      if (!st) return '';
+      if (l === 'ru') return st.badge_ru || st.badge || '';
+      if (l === 'en') return st.badge_en || st.badge || '';
+      return st.badge || '';
+    }
+
+    function getStoryCaption(st, l = 'uz') {
+      if (!st) return '';
+      if (l === 'ru') return st.caption_ru || st.caption || '';
+      if (l === 'en') return st.caption_en || st.caption || '';
+      return st.caption || '';
     }
 
     // ─── Secure Fetch Helper (HMAC-SHA256 Telegram initData header) ────
@@ -591,7 +669,7 @@
     }
 
     // ─── Promo Carousel Component (A: Auto-play Promo Carousel) ──────
-    function PromoCarousel({ banners, onOrderDirect, onViewProduct }) {
+    function PromoCarousel({ banners, onOrderDirect, onViewProduct, lang = 'uz' }) {
       const [currentIndex, setCurrentIndex] = useState(0);
       const timerRef = useRef(null);
       const touchStartX = useRef(0);
@@ -648,63 +726,70 @@
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            {items.map((b, idx) => (
-              <div
-                key={b.id || idx}
-                onClick={() => onViewProduct && onViewProduct(b)}
-                className="w-[88%] shrink-0 pr-3 cursor-pointer"
-              >
-                <div className="relative h-[155px] rounded-[20px] overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.22)] border border-white/10 bg-gradient-to-r from-[#3b0206] via-[#63040c] to-[#1a0002] group active:scale-[0.99] transition-transform">
-                  {/* Hero Studio Food Image positioned on the right */}
-                  <img
-                    src={b.image}
-                    alt={b.title}
-                    className="absolute right-0 top-0 bottom-0 w-[58%] sm:w-[52%] h-full object-cover object-center brightness-[0.98] group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=1200&q=85';
-                    }}
-                  />
-                  {/* Smooth horizontal gradient to blend burger into left crimson red area */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#3b0206] via-[#3b0206]/95 via-40% to-transparent pointer-events-none" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1a0002]/85 via-transparent to-transparent pointer-events-none" />
-                  
-                  {/* Left Content Area (Badge, Title, Subtitle, Direct Order Button) */}
-                  <div className="relative z-10 w-[64%] sm:w-[66%] h-full p-3.5 flex flex-col justify-between select-none">
-                    {/* Top: Badge */}
-                    <div>
-                      {b.badge && (
-                        <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E50914] text-white text-[10px] font-black tracking-wide uppercase shadow-md">
-                          <span>{b.badge}</span>
-                        </div>
-                      )}
-                    </div>
+            {items.map((b, idx) => {
+              const bBadge = getBannerBadge(b, lang);
+              const bTitle = getBannerTitle(b, lang);
+              const bSubtitle = getBannerSubtitle(b, lang);
+              const bBtn = getBannerBtn(b, lang);
 
-                    {/* Bottom: Title, Subtitle & White Pill Button */}
-                    <div>
-                      <h3 className="text-[14.5px] sm:text-[15.5px] font-black text-white leading-tight drop-shadow-md line-clamp-2">
-                        {b.title}
-                      </h3>
-                      <p className="text-[11px] font-medium text-neutral-200 mt-0.5 line-clamp-1 drop-shadow opacity-90">
-                        {b.subtitle}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onOrderDirect && onOrderDirect(b);
-                        }}
-                        className="mt-2 inline-flex items-center gap-1 text-[10px] font-extrabold text-[#E50914] bg-white px-2.5 py-1 rounded-full shadow-sm active:scale-95 transition-transform hover:bg-neutral-50 cursor-pointer"
-                      >
-                        <span>{b.button_text || 'Buyurtma berish'}</span>
-                        <span>→</span>
-                      </button>
+              return (
+                <div
+                  key={b.id || idx}
+                  onClick={() => onViewProduct && onViewProduct(b)}
+                  className="w-[88%] shrink-0 pr-3 cursor-pointer"
+                >
+                  <div className="relative h-[155px] rounded-[20px] overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.22)] border border-white/10 bg-gradient-to-r from-[#3b0206] via-[#63040c] to-[#1a0002] group active:scale-[0.99] transition-transform">
+                    {/* Hero Studio Food Image positioned on the right */}
+                    <img
+                      src={b.image}
+                      alt={bTitle}
+                      className="absolute right-0 top-0 bottom-0 w-[58%] sm:w-[52%] h-full object-cover object-center brightness-[0.98] group-hover:scale-105 transition-transform duration-700"
+                      loading="lazy"
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=1200&q=85';
+                      }}
+                    />
+                    {/* Smooth horizontal gradient to blend burger into left crimson red area */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#3b0206] via-[#3b0206]/95 via-40% to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1a0002]/85 via-transparent to-transparent pointer-events-none" />
+                    
+                    {/* Left Content Area (Badge, Title, Subtitle, Direct Order Button) */}
+                    <div className="relative z-10 w-[64%] sm:w-[66%] h-full p-3.5 flex flex-col justify-between select-none">
+                      {/* Top: Badge */}
+                      <div>
+                        {bBadge && (
+                          <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E50914] text-white text-[10px] font-black tracking-wide uppercase shadow-md">
+                            <span>{bBadge}</span>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Bottom: Title, Subtitle & White Pill Button */}
+                      <div>
+                        <h3 className="text-[14.5px] sm:text-[15.5px] font-black text-white leading-tight drop-shadow-md line-clamp-2">
+                          {bTitle}
+                        </h3>
+                        <p className="text-[11px] font-medium text-neutral-200 mt-0.5 line-clamp-1 drop-shadow opacity-90">
+                          {bSubtitle}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOrderDirect && onOrderDirect(b);
+                          }}
+                          className="mt-2 inline-flex items-center gap-1 text-[10px] font-extrabold text-[#E50914] bg-white px-2.5 py-1 rounded-full shadow-sm active:scale-95 transition-transform hover:bg-neutral-50 cursor-pointer"
+                        >
+                          <span>{bBtn}</span>
+                          <span>→</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Indicators (Pill shape for active, dots for inactive) */}
@@ -735,7 +820,7 @@
     }
 
     // ─── Promo Product Detail & Order Modal ───────────────────────────
-    function PromoProductModal({ banner, onClose, onOrderDirect }) {
+    function PromoProductModal({ banner, onClose, onOrderDirect, lang = 'uz' }) {
       if (!banner) return null;
 
       const [qty, setQty] = useState(1);
@@ -754,6 +839,12 @@
         onClose();
       };
 
+      const pName = getItemName(product, lang) || getBannerTitle(banner, lang) || product.name;
+      const pDesc = getItemDesc(product, lang) || getBannerSubtitle(banner, lang) || product.description;
+      const pBadge = getBannerBadge(banner, lang);
+      const pTag = getBannerTag(banner, lang);
+      const sumText = t('sum', lang);
+
       return (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-ios-in select-none">
           <div className="bg-white w-full max-w-md rounded-t-[32px] sm:rounded-[32px] overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
@@ -761,7 +852,7 @@
             <div className="relative h-56 bg-neutral-900 shrink-0">
               <img
                 src={product.image_url || banner.image}
-                alt={product.name}
+                alt={pName}
                 className="w-full h-full object-cover"
                 onError={(e) => {
                   e.target.onerror = null;
@@ -770,9 +861,9 @@
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
               
-              {banner.badge && (
+              {pBadge && (
                 <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#E50914] text-white text-xs font-black uppercase tracking-wide shadow-md">
-                  {banner.badge}
+                  {pBadge}
                 </div>
               )}
 
@@ -786,10 +877,10 @@
 
               <div className="absolute bottom-3 left-4 right-4 text-white">
                 <span className="text-[11px] font-bold text-amber-300 uppercase tracking-wider">
-                  {banner.tag || 'MAXSUS TAKLIF'}
+                  {pTag}
                 </span>
                 <h3 className="text-xl font-black leading-tight drop-shadow-sm mt-0.5">
-                  {product.name}
+                  {pName}
                 </h3>
               </div>
             </div>
@@ -797,20 +888,20 @@
             {/* Content Body */}
             <div className="p-5 overflow-y-auto space-y-4">
               <p className="text-sm font-medium text-neutral-600 leading-relaxed">
-                {product.description || banner.subtitle}
+                {pDesc}
               </p>
 
               {/* Price & Quantity Box */}
               <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-100 flex items-center justify-between">
                 <div>
-                  <span className="text-xs text-neutral-400 font-semibold block">Narxi</span>
+                  <span className="text-xs text-neutral-400 font-semibold block">{t('price_label', lang)}</span>
                   <div className="flex items-baseline gap-2 mt-0.5">
                     <span className="text-xl font-black text-[#E50914]">
-                      {formatPrice(product.price * qty)} сум
+                      {formatPrice(product.price * qty)} {sumText}
                     </span>
                     {product.old_price && (
                       <span className="text-xs text-neutral-400 line-through font-semibold">
-                        {formatPrice(product.old_price * qty)} сум
+                        {formatPrice(product.old_price * qty)} {sumText}
                       </span>
                     )}
                   </div>
@@ -852,7 +943,7 @@
                 onClick={handleConfirmOrder}
                 className="w-full py-4 rounded-2xl bg-[#E50914] text-white font-black text-sm active:scale-[0.98] transition-all shadow-lg shadow-[#E50914]/25 flex items-center justify-center gap-2"
               >
-                <span>🛒 Buyurtmaga kiritish ({formatPrice(product.price * qty)} сум)</span>
+                <span>{t('add_to_order_price', lang)} ({formatPrice(product.price * qty)} {sumText})</span>
                 <span>→</span>
               </button>
             </div>
@@ -989,9 +1080,9 @@
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 via-45% to-transparent pointer-events-none" />
 
                       {/* Top-left Badge (🔥 Xit, ✨ Tandir, 🍔 Burgerlar, etc.) */}
-                      {st.badge && (
+                      {getStoryBadge(st, lang) && (
                         <div className="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white text-[8.5px] font-black tracking-tight flex items-center gap-0.5">
-                          <span>{st.badge}</span>
+                          <span>{getStoryBadge(st, lang)}</span>
                         </div>
                       )}
 
@@ -1007,7 +1098,7 @@
                       {/* Title / Caption snippet */}
                       <div className="absolute bottom-1.5 left-1.5 right-1.5 z-10 text-white">
                         <p className="text-[10px] font-black leading-tight line-clamp-2 drop-shadow-md">
-                          {st.title || 'Darxan Burger'}
+                          {getStoryTitle(st, lang) || 'Darxan Burger'}
                         </p>
                       </div>
                     </div>
@@ -1021,7 +1112,7 @@
     }
 
     // ─── Full-screen Instagram Story Viewer Modal ─────────────────────
-    function StoryViewerModal({ stories, initialIndex, onClose, onOrderDirect, onViewProduct }) {
+    function StoryViewerModal({ stories, initialIndex, onClose, onOrderDirect, onViewProduct, lang = 'uz' }) {
       const [activeIndex, setActiveIndex] = useState(initialIndex || 0);
       const [progress, setProgress] = useState(0);
       const [isPaused, setIsPaused] = useState(false);
@@ -1049,10 +1140,10 @@
 
       const storyProduct = currentStory?.product || {
         id: currentStory?.product_id || (950 + activeIndex),
-        name: currentStory?.title || 'Darxan Maxsus Taom',
+        name: getStoryTitle(currentStory, lang) || currentStory?.title || 'Darxan Maxsus Taom',
         price: currentStory?.price || (activeIndex === 1 ? 18000 : activeIndex === 3 ? 12000 : 38000),
         image_url: currentStory?.media_url || currentStory?.thumbnail,
-        description: currentStory?.caption || currentStory?.title,
+        description: getStoryCaption(currentStory, lang) || currentStory?.caption || currentStory?.title,
       };
 
       const handleStoryOrder = (e) => {
@@ -1071,12 +1162,16 @@
         if (onViewProduct) {
           onViewProduct({
             id: storyProduct.id,
-            title: storyProduct.name,
-            subtitle: storyProduct.description,
-            badge: 'TOP TAKLIF ✨',
+            title: getItemName(storyProduct, lang) || getStoryTitle(currentStory, lang) || storyProduct.name,
+            subtitle: getItemDesc(storyProduct, lang) || getStoryCaption(currentStory, lang) || storyProduct.description,
+            badge: getStoryBadge(currentStory, lang) || (lang === 'ru' ? 'ТОП ПРЕДЛОЖЕНИЕ ✨' : lang === 'en' ? 'TOP OFFER ✨' : 'TOP TAKLIF ✨'),
             tag: 'STORY SPECIAL',
             image: storyProduct.image_url,
             price: storyProduct.price,
+            product: storyProduct,
+          });
+        }
+      };
             product: storyProduct,
           });
         }
@@ -1232,7 +1327,7 @@
                         ✓
                       </span>
                     </div>
-                    <span className="text-[10px] text-white/70">Instagram profiliga o'tish ↗</span>
+                    <span className="text-[10px] text-white/70">{t('instagram_profile_hint', lang)}</span>
                   </div>
                 </div>
 
@@ -1251,9 +1346,9 @@
 
             {/* Bottom Caption / Description & Action Button */}
             <div className="relative z-20 pb-7 px-4 text-white space-y-2.5">
-              {currentStory.caption && (
+              {getStoryCaption(currentStory, lang) && (
                 <p className="text-[13px] font-semibold leading-relaxed bg-black/50 backdrop-blur-md p-3 rounded-2xl border border-white/10 shadow-lg">
-                  {currentStory.caption}
+                  {getStoryCaption(currentStory, lang)}
                 </p>
               )}
 
@@ -1265,7 +1360,7 @@
                     onClick={handleStoryOrder}
                     className="w-full py-3.5 px-4 rounded-2xl bg-[#E50914] text-white font-black text-xs shadow-[0_8px_24px_rgba(229,9,20,0.5)] active:scale-[0.98] transition-all hover:bg-[#c40811] flex items-center justify-center gap-2 cursor-pointer border border-white/20"
                   >
-                    <span>🛒 Buyurtma berish</span>
+                    <span>{t('order_now_btn', lang)}</span>
                     <span className="text-sm leading-none">→</span>
                   </button>
                 ) : (
@@ -1274,15 +1369,15 @@
                     onClick={handleStoryView}
                     className="w-full py-3.5 px-4 rounded-2xl bg-white text-neutral-900 font-black text-xs shadow-[0_8px_24px_rgba(255,255,255,0.3)] active:scale-[0.98] transition-all hover:bg-neutral-100 flex items-center justify-center gap-2 cursor-pointer border border-white/40"
                   >
-                    <span>👁 Mahsulotni ko'rish</span>
+                    <span>{t('view_product_btn', lang)}</span>
                     <span className="text-sm leading-none">→</span>
                   </button>
                 )}
               </div>
 
               <div className="flex items-center justify-between text-[10.5px] text-white/70 px-1 font-medium">
-                <span>Ekran chetlariga bosib o'ting</span>
-                <span>Barmoqni bosib tursa pauza ⏸</span>
+                <span>{t('story_tap_hint', lang)}</span>
+                <span>{t('story_pause_hint', lang)}</span>
               </div>
             </div>
           </div>
@@ -1938,6 +2033,21 @@
         hapticImpact('light');
         setLang(l);
         localStorage.setItem('app_lang', l);
+        const liveUid =
+          (window.Telegram?.WebApp?.initDataUnsafe?.user?.id &&
+            String(window.Telegram.WebApp.initDataUnsafe.user.id)) ||
+          urlParams.get('user_id') ||
+          urlParams.get('uid') ||
+          initialUid ||
+          localStorage.getItem('tg_uid') ||
+          '';
+        if (liveUid && liveUid !== '0') {
+          secureFetch(`${API_BASE}/api/user/language`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id: liveUid, language: l }),
+          }).catch(() => {});
+        }
       };
 
       // Catalog, Cart, User & Orders State
@@ -2043,6 +2153,12 @@
             if (uData.user) {
               if (uData.user.id && String(uData.user.id) !== '0') {
                 localStorage.setItem('tg_uid', String(uData.user.id));
+              }
+              const dbLang = (uData.user.language || uData.user.lang || '').toLowerCase();
+              const urlLang = urlParams.get('lang');
+              if (['uz', 'ru', 'en'].includes(dbLang) && !urlLang) {
+                setLang(dbLang);
+                localStorage.setItem('app_lang', dbLang);
               }
               const dbPhone = (uData.user.phone || '').trim();
               const effectivePhone = dbPhone || localPhone;
@@ -3111,6 +3227,7 @@
                         hapticImpact('light');
                         setSelectedPromoProduct(b);
                       }}
+                      lang={lang}
                     />
                   </div>
                 )}
@@ -4043,6 +4160,7 @@
               onOrderDirect={(product, qty) => {
                 handleOrderPromo({ product }, qty);
               }}
+              lang={lang}
             />
           )}
 
@@ -4058,6 +4176,7 @@
               onViewProduct={(bannerObj) => {
                 setSelectedPromoProduct(bannerObj);
               }}
+              lang={lang}
             />
           )}
 
