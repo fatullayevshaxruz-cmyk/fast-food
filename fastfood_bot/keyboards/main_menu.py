@@ -4,7 +4,14 @@ from utils.i18n import get_text
 
 # WebApp menyu URL
 _RENDER_URL = os.getenv("RENDER_URL", "https://fast-food-1-p4bx.onrender.com")
-MENU_WEBAPP_URL = f"{_RENDER_URL}/webapp/app.html?v=25"
+
+def get_webapp_url(lang: str = "uz", user_id: str = "") -> str:
+    url = f"{_RENDER_URL}/webapp/app.html?v=26&lang={lang}"
+    if user_id:
+        url += f"&user_id={user_id}"
+    return url
+
+MENU_WEBAPP_URL = get_webapp_url("uz")
 
 
 def get_language_keyboard() -> ReplyKeyboardMarkup:
@@ -51,7 +58,7 @@ def get_user_main_menu(lang: str = "uz") -> ReplyKeyboardMarkup:
     markup.add(
         KeyboardButton(
             get_text("btn_web_menu", lang),
-            web_app=WebAppInfo(url=f"{MENU_WEBAPP_URL}?v=23&lang={lang}")
+            web_app=WebAppInfo(url=get_webapp_url(lang))
         ),
     )
     markup.add(

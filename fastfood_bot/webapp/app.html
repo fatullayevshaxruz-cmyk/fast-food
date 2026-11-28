@@ -127,6 +127,255 @@
       localStorage.setItem('tg_uid', initialUid);
     }
 
+    // ─── 3-Language i18n System (O'zbek / Русский / English) ───────────
+    const initialLang = (() => {
+      const q = urlParams.get('lang');
+      if (q && ['uz', 'ru', 'en'].includes(q.toLowerCase())) {
+        localStorage.setItem('app_lang', q.toLowerCase());
+        return q.toLowerCase();
+      }
+      const saved = localStorage.getItem('app_lang');
+      if (saved && ['uz', 'ru', 'en'].includes(saved)) {
+        return saved;
+      }
+      const tgLang = window.Telegram?.WebApp?.initDataUnsafe?.user?.language_code;
+      if (tgLang && tgLang.toLowerCase().startsWith('ru')) return 'ru';
+      if (tgLang && tgLang.toLowerCase().startsWith('en')) return 'en';
+      return 'uz';
+    })();
+
+    const I18N = {
+      uz: {
+        search_placeholder: "Taom yoki ichimlik izlash...",
+        tab_home: "Menyu",
+        tab_cart: "Savat",
+        tab_orders: "Buyurtmalar",
+        tab_profile: "Profil",
+        order_now: "Buyurtma berish",
+        view_product: "Ko'rish",
+        add_to_cart: "+ Savatga",
+        in_cart: "Savatda",
+        sum: "so'm",
+        cart_title: "🛒 Savat",
+        cart_empty: "Savatchangiz bo'sh",
+        go_to_menu: "Menyuga o'tish",
+        clear_cart: "Tozalash",
+        delivery_type: "Yetkazib berish usulini tanlang:",
+        dine_in: "Shu yerda (Zalda)",
+        delivery: "Yetkazib berish",
+        takeaway: "Olib ketish",
+        table_num: "Stol raqami",
+        enter_table: "Stol raqamini tanlang yoki kiriting:",
+        custom_table: "Boshqa stol raqami...",
+        payment_method: "To'lov usuli",
+        pay_cash: "Naqd pul",
+        pay_card: "Karta orqali",
+        checkout_btn: "Buyurtmani tasdiqlash",
+        total: "Jami",
+        delivery_fee: "Yetkazib berish",
+        free: "Bepul",
+        stories_title: "Stories & Reels",
+        stories_all: "Barchasi",
+        stories_story: "Stories",
+        stories_reels: "Reels",
+        reviews_title: "Mijozlarimiz Izohlari",
+        verified_reviews: "Haqiqiy sharhlar ✔️",
+        order_this_dish: "🛒 Shu taomdan buyurtma berish",
+        profile_title: "Mening profilim",
+        save_phone: "Raqamni saqlash",
+        orders_title: "Mening buyurtmalarim",
+        no_orders: "Hozircha buyurtmalar yo'q",
+        order_status_new: "Kutilmoqda",
+        order_status_paid: "To'langan",
+        order_status_cooking: "Tayyorlanmoqda",
+        order_status_delivering: "Yo'lda",
+        order_status_completed: "Yetkazildi",
+        order_status_cancelled: "Bekor qilingan",
+        phone_prompt: "Telefon raqamingizni kiriting",
+        lang_title: "Tilni tanlang",
+        terms_title: "Ommaviy oferta va qoidalar",
+        terms_sub: "To'lov, yetkazib berish va qaytarish shartlari",
+        terms_read: "O'qish ↗",
+        change_phone: "O'zgartirish",
+        phone_verified: "Tasdiqlangan",
+        enter_phone_step: "1. Raqam kiritish",
+        enter_otp_step: "2. SMS kod",
+        auth_verified_step: "3. Profil",
+        resend_code: "Kodni qayta yuborish",
+        sec: "sekund",
+        branch_nearest: "Sizga eng yaqin filial:",
+        branch_out_of_zone: "Afsuski, bu manzil bizning yetkazib berish zonamizdan tashqarida",
+      },
+      ru: {
+        search_placeholder: "Поиск бургеров, комбо, напитков...",
+        tab_home: "Меню",
+        tab_cart: "Корзина",
+        tab_orders: "Заказы",
+        tab_profile: "Профиль",
+        order_now: "Заказать",
+        view_product: "Посмотреть",
+        add_to_cart: "+ В корзину",
+        in_cart: "В корзине",
+        sum: "сум",
+        cart_title: "🛒 Корзина",
+        cart_empty: "Корзина пуста",
+        go_to_menu: "Перейти в меню",
+        clear_cart: "Очистить",
+        delivery_type: "Выберите способ получения:",
+        dine_in: "В заведении",
+        delivery: "Доставка",
+        takeaway: "С собой",
+        table_num: "Номер столика",
+        enter_table: "Выберите или введите номер стола:",
+        custom_table: "Другой номер столика...",
+        payment_method: "Способ оплаты",
+        pay_cash: "Наличными",
+        pay_card: "Картой",
+        checkout_btn: "Оформить заказ",
+        total: "Итого",
+        delivery_fee: "Стоимость доставки",
+        free: "Бесплатно",
+        stories_title: "Stories & Reels",
+        stories_all: "Все",
+        stories_story: "Stories",
+        stories_reels: "Reels",
+        reviews_title: "Отзывы наших клиентов",
+        verified_reviews: "Реальные отзывы ✔️",
+        order_this_dish: "🛒 Заказать это блюдо",
+        profile_title: "Мой профиль",
+        save_phone: "Сохранить номер",
+        orders_title: "Мои заказы",
+        no_orders: "Пока нет заказов",
+        order_status_new: "Ожидает",
+        order_status_paid: "Оплачено",
+        order_status_cooking: "Готовится",
+        order_status_delivering: "В пути",
+        order_status_completed: "Доставлен",
+        order_status_cancelled: "Отменен",
+        phone_prompt: "Введите номер телефона",
+        lang_title: "Выберите язык",
+        terms_title: "Публичная оферта и правила",
+        terms_sub: "Условия оплаты, доставки и возврата средств",
+        terms_read: "Читать ↗",
+        change_phone: "Изменить",
+        phone_verified: "Подтвержден",
+        enter_phone_step: "1. Ввод номера",
+        enter_otp_step: "2. СМС код",
+        auth_verified_step: "3. Профиль",
+        resend_code: "Отправить повторно",
+        sec: "сек",
+        branch_nearest: "Ближайший к вам филиал:",
+        branch_out_of_zone: "К сожалению, этот адрес вне зоны доставки",
+      },
+      en: {
+        search_placeholder: "Search burgers, combos, drinks...",
+        tab_home: "Menu",
+        tab_cart: "Cart",
+        tab_orders: "Orders",
+        tab_profile: "Profile",
+        order_now: "Order now",
+        view_product: "View item",
+        add_to_cart: "+ Add to cart",
+        in_cart: "In cart",
+        sum: "sum",
+        cart_title: "🛒 Cart",
+        cart_empty: "Your cart is empty",
+        go_to_menu: "Go to menu",
+        clear_cart: "Clear",
+        delivery_type: "Choose delivery option:",
+        dine_in: "Dine In",
+        delivery: "Delivery",
+        takeaway: "Takeaway",
+        table_num: "Table number",
+        enter_table: "Select or enter table number:",
+        custom_table: "Other table number...",
+        payment_method: "Payment method",
+        pay_cash: "Cash",
+        pay_card: "By Card",
+        checkout_btn: "Confirm Order",
+        total: "Total",
+        delivery_fee: "Delivery fee",
+        free: "Free",
+        stories_title: "Stories & Reels",
+        stories_all: "All",
+        stories_story: "Stories",
+        stories_reels: "Reels",
+        reviews_title: "Customer Reviews",
+        verified_reviews: "Verified reviews ✔️",
+        order_this_dish: "🛒 Order this dish",
+        profile_title: "My Profile",
+        save_phone: "Save phone number",
+        orders_title: "My Orders",
+        no_orders: "No orders yet",
+        order_status_new: "Pending",
+        order_status_paid: "Paid",
+        order_status_cooking: "Preparing",
+        order_status_delivering: "On the way",
+        order_status_completed: "Delivered",
+        order_status_cancelled: "Cancelled",
+        phone_prompt: "Enter your phone number",
+        lang_title: "Select language",
+        terms_title: "Public terms and rules",
+        terms_sub: "Payment, delivery and refund policy",
+        terms_read: "Read ↗",
+        change_phone: "Edit",
+        phone_verified: "Verified",
+        enter_phone_step: "1. Phone number",
+        enter_otp_step: "2. SMS Code",
+        auth_verified_step: "3. Profile",
+        resend_code: "Resend code",
+        sec: "seconds",
+        branch_nearest: "Nearest branch:",
+        branch_out_of_zone: "Sorry, this address is outside our delivery zone",
+      }
+    };
+
+    function t(key, lang = 'uz') {
+      return I18N[lang]?.[key] || I18N['uz']?.[key] || key;
+    }
+
+    function getItemName(item, lang = 'uz') {
+      if (!item) return '';
+      if (lang === 'ru') return item.name_ru || item.name || '';
+      if (lang === 'en') return item.name_en || item.name || '';
+      return item.name || item.name_uz || item.name_ru || '';
+    }
+
+    function getItemDesc(item, lang = 'uz') {
+      if (!item) return '';
+      if (lang === 'ru') return item.description_ru || item.description || '';
+      if (lang === 'en') return item.description_en || item.description || '';
+      return item.description || item.description_uz || '';
+    }
+
+    function getReviewComment(rev, lang = 'uz') {
+      if (!rev) return '';
+      if (lang === 'ru') return rev.comment_ru || rev.comment;
+      if (lang === 'en') return rev.comment_en || rev.comment;
+      return rev.comment;
+    }
+
+    function getReviewLocation(rev, lang = 'uz') {
+      if (!rev) return '';
+      if (lang === 'ru') return rev.location_ru || rev.location;
+      if (lang === 'en') return rev.location_en || rev.location;
+      return rev.location;
+    }
+
+    function getReviewDate(rev, lang = 'uz') {
+      if (!rev) return '';
+      if (lang === 'ru') return rev.date_ru || rev.date;
+      if (lang === 'en') return rev.date_en || rev.date;
+      return rev.date;
+    }
+
+    function getReviewBadge(rev, lang = 'uz') {
+      if (!rev) return t('verified_reviews', lang);
+      if (lang === 'ru') return rev.badge_ru || 'Проверенная покупка ✔️';
+      if (lang === 'en') return rev.badge_en || 'Verified purchase ✔️';
+      return rev.badge || 'Tasdiqlangan xarid ✔️';
+    }
+
     // ─── Secure Fetch Helper (HMAC-SHA256 Telegram initData header) ────
     async function secureFetch(url, options = {}) {
       const headers = {
@@ -613,7 +862,7 @@
     }
 
     // ─── Stories & Reels Cards Component (B: Vertical 3/4 Cards) ──────
-    function StoriesCardsSection({ stories, onStorySelect }) {
+    function StoriesCardsSection({ stories, onStorySelect, lang = 'uz' }) {
       const [filterTab, setFilterTab] = useState('all'); // 'all' | 'stories' | 'reels'
       if (!stories || stories.length === 0) return null;
 
@@ -644,7 +893,7 @@
             <div className="flex flex-col items-start gap-1 min-w-0">
               <span className="text-[13.5px] font-black text-neutral-900 tracking-tight flex items-center gap-1.5">
                 <span>📸</span>
-                <span>Stories & Reels</span>
+                <span>{t('stories_title', lang)}</span>
               </span>
               <a
                 href="https://instagram.com/darxan_burger"
@@ -661,7 +910,7 @@
               </a>
             </div>
 
-            {/* Filter Pills (Barchasi, Stories, Reels) matching reference */}
+            {/* Filter Pills (Barchasi / Все / All, Stories, Reels) */}
             <div className="flex items-center gap-1 bg-neutral-100 p-0.5 rounded-full border border-neutral-200/60 shrink-0 self-center">
               <button
                 type="button"
@@ -675,7 +924,7 @@
                     : 'text-neutral-500 hover:text-neutral-800'
                 }`}
               >
-                Barchasi
+                {t('stories_all', lang)}
               </button>
               <button
                 type="button"
@@ -1046,78 +1295,126 @@
       {
         id: 'rev_1',
         name: 'Jasur Rahmonov',
+        initials: 'JR',
         location: 'Buxoro sh., Markaz',
+        location_ru: 'г. Бухара, Центр',
+        location_en: 'Bukhara city, Center',
         rating: 5,
-        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
         photo: 'https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=600&q=80',
         ordered: 'Double Crimson Burger 🔥',
         date: 'Bugun, 14:20',
+        date_ru: 'Сегодня, 14:20',
+        date_en: 'Today, 14:20',
         badge: 'Tasdiqlangan xarid ✔️',
-        comment: 'Buxoroda eng yaxshi burger! Go\'shti nihoyatda shirali, tandir lavashi ham issiq yetib keldi. Oila bilan maza qilib yedik, rahmat!'
+        badge_ru: 'Проверенная покупка ✔️',
+        badge_en: 'Verified purchase ✔️',
+        comment: 'Buxoroda eng yaxshi burger! Go\'shti nihoyatda shirali, tandir lavashi ham issiq yetib keldi. Oila bilan maza qilib yedik, rahmat!',
+        comment_ru: 'Лучший бургер в Бухаре! Мясо невероятно сочное, тандыр лаваш приехал горячим. Поели с семьей с большим удовольствием, спасибо!',
+        comment_en: 'The best burger in Bukhara! The meat is super juicy and the tandir lavash arrived piping hot. We really enjoyed it with family, thank you!'
       },
       {
         id: 'rev_2',
         name: 'Shahnoza Karimova',
+        initials: 'ShK',
         location: 'G\'ijduvon ko\'chasi',
+        location_ru: 'ул. Гиждуван',
+        location_en: 'Gijduvan street',
         rating: 5,
-        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
         photo: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80',
         ordered: 'Darxan Kombo (Burger + Fri + Cola)',
         date: 'Kecha, 19:45',
+        date_ru: 'Вчера, 19:45',
+        date_en: 'Yesterday, 19:45',
         badge: 'Tasdiqlangan xarid ✔️',
-        comment: 'Bolalarim bilan doim shu yerdan buyurtma beramiz. Karsildoq fri va chizburgeriga gap yo\'q, hamma narsa yangi va pokiza!'
+        badge_ru: 'Проверенная покупка ✔️',
+        badge_en: 'Verified purchase ✔️',
+        comment: 'Bolalarim bilan doim shu yerdan buyurtma beramiz. Karsildoq fri va chizburgeriga gap yo\'q, hamma narsa yangi va pokiza!',
+        comment_ru: 'Всегда заказываем здесь с детьми. Хрустящая картошка фри и чизбургеры просто супер, все свежее и чистое!',
+        comment_en: 'We always order from here with the kids. Crispy fries and cheeseburger are top notch, everything is fresh and clean!'
       },
       {
         id: 'rev_3',
         name: 'Alisher To\'xtayev',
+        initials: 'AT',
         location: 'Buxoro sh., Somoniylar',
+        location_ru: 'г. Бухара, Сомони',
+        location_en: 'Bukhara, Somoni',
         rating: 5,
-        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
         photo: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80',
         ordered: 'Tandir Lavash & Doner 🌯',
         date: '2 kun oldin',
+        date_ru: '2 дня назад',
+        date_en: '2 days ago',
         badge: 'Tasdiqlangan xarid ✔️',
-        comment: 'Yetkazib berish 25 daqiqada yetib keldi, kuryer ham xushmuomala. Tandir lavashi haqiqiy tandirda tayyorlangani sezilib turibdi!'
+        badge_ru: 'Проверенная покупка ✔️',
+        badge_en: 'Verified purchase ✔️',
+        comment: 'Yetkazib berish 25 daqiqada yetib keldi, kuryer ham xushmuomala. Tandir lavashi haqiqiy tandirda tayyorlangani sezilib turibdi!',
+        comment_ru: 'Доставка заняла всего 25 минут, курьер очень вежливый. Сразу чувствуется, что тандыр лаваш приготовлен в настоящем тандыре!',
+        comment_en: 'Delivery arrived in just 25 minutes, courier was very polite. You can really tell the tandir lavash was baked in a real tandir!'
       },
       {
         id: 'rev_4',
         name: 'Madina Saidova',
+        initials: 'MS',
         location: 'Universitet massivi',
+        location_ru: 'Массив Университет',
+        location_en: 'University area',
         rating: 5,
-        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80',
         photo: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80',
         ordered: 'Darxan Cheese Burger 🧀',
         date: '3 kun oldin',
+        date_ru: '3 дня назад',
+        date_en: '3 days ago',
         badge: 'Tasdiqlangan xarid ✔️',
-        comment: 'Pishloqlari erib turgan double chizburger — haqiqiy tavsiya qiladigan taom! Narxi ham sifatiga 100% yarashadi, 5 yulduz!'
+        badge_ru: 'Проверенная покупка ✔️',
+        badge_en: 'Verified purchase ✔️',
+        comment: 'Pishloqlari erib turgan double chizburger — haqiqiy tavsiya qiladigan taom! Narxi ham sifatiga 100% yarashadi, 5 yulduz!',
+        comment_ru: 'Двойной чизбургер с тающим сыром — то, что я искренне рекомендую! Цена полностью соответствует качеству, 5 звезд!',
+        comment_en: 'The double cheeseburger with melting cheddar is definitely worth recommending! 100% worth the price, 5 stars!'
       },
       {
         id: 'rev_5',
         name: 'Dilshod Qobilov',
+        initials: 'DQ',
         location: 'Kogon yo\'li',
+        location_ru: 'Коганская трасса',
+        location_en: 'Kogon road',
         rating: 5,
-        avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=300&q=80',
         photo: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80',
         ordered: 'Karsildoq Fri va Strips 🍗',
         date: '4 kun oldin',
+        date_ru: '4 дня назад',
+        date_en: '4 days ago',
         badge: 'Tasdiqlangan xarid ✔️',
-        comment: 'Tovuq stripslari juda karsildoq va sersuv pishgan. Maxsus pishloqli sousi bilan judayam mos tushdi. Doimiy mijozingizman!'
+        badge_ru: 'Проверенная покупка ✔️',
+        badge_en: 'Verified purchase ✔️',
+        comment: 'Tovuq stripslari juda karsildoq va sersuv pishgan. Maxsus pishloqli sousi bilan judayam mos tushdi. Doimiy mijozingizman!',
+        comment_ru: 'Куриные стрипсы невероятно хрустящие и сочные внутри. Отлично сочетаются с фирменным сырным соусом. Ваш постоянный клиент!',
+        comment_en: 'Chicken strips are so crispy on the outside and juicy inside. Perfect pairing with the special cheese sauce. A loyal customer!'
       },
       {
         id: 'rev_6',
         name: 'Feruza Rustamova',
+        initials: 'FR',
         location: 'Buxoro sh., Sharq-1',
+        location_ru: 'г. Бухара, Шарк-1',
+        location_en: 'Bukhara, Sharq-1',
         rating: 5,
-        avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80',
         photo: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
         ordered: 'Katta Aksiya: 2 ta Chizburger 🔥',
         date: '5 kun oldin',
+        date_ru: '5 дней назад',
+        date_en: '5 days ago',
         badge: 'Tasdiqlangan xarid ✔️',
-        comment: 'Katta aksiya orqali 2 ta burger oldik, ikkinchisi 50% chegirmada keldi. Ta\'mi zo\'r, do\'stlarimga ham tavsiya qildim!'
+        badge_ru: 'Проверенная покупка ✔️',
+        badge_en: 'Verified purchase ✔️',
+        comment: 'Katta aksiya orqali 2 ta burger oldik, ikkinchisi 50% chegirmada keldi. Ta\'mi zo\'r, do\'stlarimga ham tavsiya qildim!',
+        comment_ru: 'Взяли 2 бургера по акции, второй со скидкой 50%. Вкус потрясающий, порекомендовала всем друзьям!',
+        comment_en: 'Got 2 burgers with the promo deal, second one at 50% off. Tastes fantastic, recommended to all my friends!'
       }
     ];
 
-    function CustomerReviewsSection({ reviews, onSelectReview }) {
+    function CustomerReviewsSection({ reviews, onSelectReview, lang = 'uz' }) {
       const items = reviews && reviews.length > 0 ? reviews : DEFAULT_CUSTOMER_REVIEWS;
 
       return (
@@ -1127,15 +1424,15 @@
             <div className="flex flex-col items-start gap-0.5">
               <span className="text-[14px] font-black text-neutral-900 tracking-tight flex items-center gap-1.5">
                 <span>💬</span>
-                <span>Mijozlarimiz Izohlari</span>
+                <span>{t('reviews_title', lang)}</span>
               </span>
               <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-600">
                 <span>⭐⭐⭐⭐⭐</span>
-                <span className="text-neutral-500 font-semibold">(4.9 · 500+ baho)</span>
+                <span className="text-neutral-500 font-semibold">(4.9 · 500+)</span>
               </div>
             </div>
             <span className="text-[10px] font-extrabold text-[#E50914] bg-[#E50914]/10 px-2.5 py-1 rounded-full">
-              Haqiqiy sharhlar ✔️
+              {t('verified_reviews', lang)}
             </span>
           </div>
 
@@ -1167,13 +1464,11 @@
                     {/* Gradient Overlay for Text Readability */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 via-50% to-black/30 pointer-events-none" />
 
-                    {/* Top: Customer Avatar & Rating Pill */}
+                    {/* Top: Customer Initials Badge & Rating Pill (No face photos) */}
                     <div className="absolute top-2 left-2 right-2 z-10 flex items-center justify-between">
-                      <img
-                        src={rev.avatar}
-                        alt={rev.name}
-                        className="w-5 h-5 rounded-full object-cover ring-1 ring-white shadow-sm"
-                      />
+                      <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#E50914] to-[#ff4757] text-white flex items-center justify-center text-[8.5px] font-black ring-1 ring-white/40 shadow-xs">
+                        {rev.initials || (rev.name ? rev.name.charAt(0) : 'U')}
+                      </div>
                       <span className="px-1.5 py-0.5 rounded-full bg-amber-500/90 backdrop-blur-sm text-white text-[8px] font-black">
                         ★ 5.0
                       </span>
@@ -1182,7 +1477,7 @@
                     {/* Middle: Short snippet */}
                     <div className="absolute inset-x-2 top-9 z-10">
                       <p className="text-[9.5px] font-bold text-white/95 leading-tight line-clamp-3 italic drop-shadow">
-                        "{rev.comment}"
+                        "{getReviewComment(rev, lang)}"
                       </p>
                     </div>
 
@@ -1205,7 +1500,7 @@
     }
 
     // ─── Review Detail Modal ──────────────────────────────────────────
-    function ReviewDetailModal({ review, onClose, onOrderDish }) {
+    function ReviewDetailModal({ review, onClose, onOrderDish, lang = 'uz' }) {
       if (!review) return null;
 
       return (
@@ -1236,7 +1531,7 @@
 
               <div className="absolute bottom-3 left-4 right-4 text-white">
                 <span className="px-2 py-0.5 rounded-full bg-[#E50914] text-[9.5px] font-black uppercase tracking-wider">
-                  {review.badge || 'Tasdiqlangan xarid ✔️'}
+                  {getReviewBadge(review, lang)}
                 </span>
                 <h3 className="text-base font-black text-white mt-1 drop-shadow-md">
                   {review.ordered}
@@ -1244,21 +1539,19 @@
               </div>
             </div>
 
-            {/* Customer Details & Full Review */}
+            {/* Customer Details & Full Review (No face photo) */}
             <div className="p-4 space-y-3.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <img
-                    src={review.avatar}
-                    alt={review.name}
-                    className="w-10 h-10 rounded-full object-cover ring-2 ring-[#E50914]/20 shadow-sm"
-                  />
+                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#E50914] to-[#ff4757] text-white flex items-center justify-center text-sm font-black ring-2 ring-[#E50914]/30 shadow-sm">
+                    {review.initials || (review.name ? review.name.charAt(0) : 'U')}
+                  </div>
                   <div>
                     <h4 className="text-sm font-black text-neutral-900">
                       {review.name}
                     </h4>
                     <p className="text-[11px] font-medium text-neutral-400">
-                      📍 {review.location} · {review.date}
+                      📍 {getReviewLocation(review, lang)} · {getReviewDate(review, lang)}
                     </p>
                   </div>
                 </div>
@@ -1270,7 +1563,7 @@
 
               <div className="p-3.5 bg-neutral-50 rounded-2xl border border-neutral-100">
                 <p className="text-[12.5px] font-medium text-neutral-700 leading-relaxed italic">
-                  "{review.comment}"
+                  "{getReviewComment(review, lang)}"
                 </p>
               </div>
 
@@ -1282,7 +1575,7 @@
                 }}
                 className="w-full py-3 rounded-2xl bg-[#E50914] text-white font-black text-xs active:scale-95 transition-transform shadow-[0_6px_20px_rgba(229,9,20,0.35)] flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>🛒 Shu taomdan buyurtma berish</span>
+                <span>{t('order_this_dish', lang)}</span>
                 <span>→</span>
               </button>
             </div>
@@ -1372,11 +1665,11 @@
     }
 
     // ─── 3. Bottom Navigation Bar (4 Tabs) ─────────────────────────────
-    function BottomNavBar({ activeTab, onSelectTab, cartBadge }) {
+    function BottomNavBar({ activeTab, onSelectTab, cartBadge, lang = 'uz' }) {
       const items = [
         {
           id: 'home',
-          label: 'Главная',
+          label: t('tab_home', lang),
           icon: (active) => (
             <svg className="w-6 h-6" fill={active ? 'currentColor' : 'none'} viewBox="0 0 24 24" stroke="currentColor" strokeWidth={active ? 2.2 : 1.8}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -1385,7 +1678,7 @@
         },
         {
           id: 'cart',
-          label: 'Корзина',
+          label: t('tab_cart', lang),
           badge: cartBadge,
           icon: (active) => (
             <svg className="w-6 h-6" fill={active ? 'currentColor' : 'none'} viewBox="0 0 24 24" stroke="currentColor" strokeWidth={active ? 2.2 : 1.8}>
@@ -1395,7 +1688,7 @@
         },
         {
           id: 'orders',
-          label: 'Заказ',
+          label: t('tab_orders', lang),
           icon: (active) => (
             <svg className="w-6 h-6" fill={active ? 'currentColor' : 'none'} viewBox="0 0 24 24" stroke="currentColor" strokeWidth={active ? 2.2 : 1.8}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
@@ -1404,7 +1697,7 @@
         },
         {
           id: 'profile',
-          label: 'Профиль',
+          label: t('tab_profile', lang),
           icon: (active) => (
             <svg className="w-6 h-6" fill={active ? 'currentColor' : 'none'} viewBox="0 0 24 24" stroke="currentColor" strokeWidth={active ? 2.2 : 1.8}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -1638,6 +1931,14 @@
       const [selectedPromoProduct, setSelectedPromoProduct] = useState(null);
       const [customerReviews, setCustomerReviews] = useState(DEFAULT_CUSTOMER_REVIEWS);
       const [selectedReview, setSelectedReview] = useState(null);
+
+      // 3-Language state (uz, ru, en)
+      const [lang, setLang] = useState(initialLang);
+      const changeLang = (l) => {
+        hapticImpact('light');
+        setLang(l);
+        localStorage.setItem('app_lang', l);
+      };
 
       // Catalog, Cart, User & Orders State
       const [categories, setCategories] = useState(FALLBACK_CATEGORIES);
@@ -2329,7 +2630,8 @@
             (cat.products || []).forEach((p) => {
               if (
                 (p.name || '').toLowerCase().includes(q) ||
-                (p.name_ru || '').toLowerCase().includes(q)
+                (p.name_ru || '').toLowerCase().includes(q) ||
+                (p.name_en || '').toLowerCase().includes(q)
               ) {
                 all.push(p);
               }
@@ -2365,14 +2667,32 @@
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                {/* 3-Language Toggle Pills (UZ / RU / EN) */}
+                <div className="flex items-center gap-0.5 bg-neutral-100 p-0.5 rounded-full border border-neutral-200/80 shadow-xs">
+                  {['uz', 'ru', 'en'].map((l) => (
+                    <button
+                      key={l}
+                      type="button"
+                      onClick={() => changeLang(l)}
+                      className={`px-1.5 py-0.5 rounded-full text-[9.5px] font-black uppercase transition-all cursor-pointer ${
+                        lang === l
+                          ? 'bg-[#E50914] text-white shadow-xs'
+                          : 'text-neutral-500 hover:text-neutral-900'
+                      }`}
+                    >
+                      {l === 'uz' ? 'O\'z' : l === 'ru' ? 'Ру' : 'En'}
+                    </button>
+                  ))}
+                </div>
+
                 <button
                   type="button"
                   onClick={() => setActiveTab('cart')}
-                  className="px-3 py-1.5 rounded-full bg-[#E50914]/10 text-[#E50914] text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-transform"
+                  className="px-2.5 py-1.5 rounded-full bg-[#E50914]/10 text-[#E50914] text-xs font-bold flex items-center gap-1 active:scale-95 transition-transform"
                 >
                   <span>🛒</span>
-                  <span>{formatPrice(itemsSubtotal)} сум</span>
+                  <span>{formatPrice(itemsSubtotal)} {t('sum', lang)}</span>
                 </button>
               </div>
             </div>
@@ -2767,7 +3087,7 @@
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Поиск бургеров, комbo, напитков..."
+                    placeholder={t('search_placeholder', lang)}
                     className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-neutral-200/80 text-sm font-medium text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-[#E50914] shadow-sm"
                   />
                   <svg
@@ -2804,6 +3124,7 @@
                         hapticImpact('medium');
                         setActiveStoryIndex(idx);
                       }}
+                      lang={lang}
                     />
                   </div>
                 )}
@@ -2828,7 +3149,7 @@
                         }`}
                       >
                         <span className="mr-1.5">{cat.emoji || '🍔'}</span>
-                        <span>{cat.name_ru || cat.name}</span>
+                        <span>{getItemName(cat, lang)}</span>
                       </button>
                     );
                   })}
@@ -2847,7 +3168,7 @@
                           {product.image_url ? (
                             <img
                               src={product.image_url}
-                              alt={product.name}
+                              alt={getItemName(product, lang)}
                               className="w-full h-full object-cover"
                             />
                           ) : (
@@ -2859,16 +3180,16 @@
                         <div className="p-3 flex-1 flex flex-col justify-between">
                           <div>
                             <h4 className="font-bold text-[13px] text-neutral-900 line-clamp-1">
-                              {product.name_ru || product.name}
+                              {getItemName(product, lang)}
                             </h4>
                             <p className="text-[11px] text-neutral-400 line-clamp-2 mt-0.5">
-                              {product.description || 'Свежий фирменный бургер Darxan'}
+                              {getItemDesc(product, lang) || 'Darxan Burger'}
                             </p>
                           </div>
 
                           <div className="mt-3 space-y-2">
                             <div className="text-[14px] font-extrabold text-[#E50914]">
-                              {formatPrice(product.price)} сум
+                              {formatPrice(product.price)} {t('sum', lang)}
                             </div>
 
                             {inCartQty === 0 ? (
@@ -2877,7 +3198,7 @@
                                 onClick={() => addToCart(product)}
                                 className="w-full py-2 rounded-xl bg-[#E50914] text-white font-bold text-xs active:scale-95 transition-transform shadow-sm"
                               >
-                                + В корзину
+                                {t('add_to_cart', lang)}
                               </button>
                             ) : (
                               <div className="flex items-center justify-between bg-[#E50914]/10 rounded-xl p-1">
@@ -2915,6 +3236,7 @@
                       hapticImpact('medium');
                       setSelectedReview(rev);
                     }}
+                    lang={lang}
                   />
                 )}
               </div>
@@ -2928,7 +3250,7 @@
                 <div className="bg-white rounded-3xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-neutral-100 space-y-4">
                   <div className="flex items-center justify-between">
                     <h2 className="text-xl font-extrabold text-neutral-900">
-                      🛒 Корзина
+                      {t('cart_title', lang)}
                     </h2>
                     {cartItems.length > 0 && (
                       <button
@@ -2936,7 +3258,7 @@
                         onClick={() => setCart({})}
                         className="text-xs font-bold text-neutral-400 hover:text-[#E50914]"
                       >
-                        Очистить
+                        {t('clear_cart', lang)}
                       </button>
                     )}
                   </div>
@@ -2944,13 +3266,13 @@
                   {cartItems.length === 0 ? (
                     <div className="py-10 text-center space-y-3">
                       <div className="text-5xl">🛍</div>
-                      <p className="text-sm font-bold text-neutral-700">Корзина пуста</p>
+                      <p className="text-sm font-bold text-neutral-700">{t('cart_empty', lang)}</p>
                       <button
                         type="button"
                         onClick={() => setActiveTab('home')}
                         className="px-5 py-2.5 rounded-2xl bg-[#E50914] text-white text-xs font-bold"
                       >
-                        Перейти в меню
+                        {t('go_to_menu', lang)}
                       </button>
                     </div>
                   ) : (
@@ -2959,10 +3281,10 @@
                         <div key={item.id} className="py-3 flex items-center justify-between gap-3">
                           <div className="min-w-0 flex-1">
                             <h4 className="text-sm font-bold text-neutral-900 truncate">
-                              {item.name}
+                              {getItemName(item, lang)}
                             </h4>
                             <p className="text-xs font-bold text-[#E50914] mt-0.5">
-                              {formatPrice(item.price * item.qty)} сум
+                              {formatPrice(item.price * item.qty)} {t('sum', lang)}
                             </p>
                           </div>
                           <div className="flex items-center gap-2 bg-neutral-100 rounded-xl p-1">
@@ -3009,7 +3331,7 @@
                             : 'border-neutral-200 text-neutral-600'
                         }`}
                       >
-                        🛵 Yetkazib berish (Доставка)
+                        🛵 {t('delivery', lang)}
                       </button>
                       <button
                         type="button"
@@ -3023,7 +3345,7 @@
                             : 'border-neutral-200 text-neutral-600'
                         }`}
                       >
-                        🍽 Shu yerda (В кафе)
+                        🍽 {t('dine_in', lang)}
                       </button>
                     </div>
 
@@ -3289,17 +3611,17 @@
                         </div>
                       )}
                       <div className="flex justify-between text-base font-extrabold text-neutral-900 pt-2 border-t border-neutral-100">
-                        <span>Итого к оплате:</span>
-                        <span className="text-[#E50914]">{formatPrice(finalTotal)} сум</span>
+                        <span>{t('total', lang)}:</span>
+                        <span className="text-[#E50914]">{formatPrice(finalTotal)} {t('sum', lang)}</span>
                       </div>
 
                       <button
                         type="button"
                         disabled={submittingOrder}
                         onClick={handlePlaceOrder}
-                        className="w-full mt-2 py-4 rounded-2xl bg-[#E50914] hover:bg-[#c90812] active:scale-[0.98] text-white font-bold text-[15px] shadow-[0_10px_25px_rgba(229,9,20,0.3)] transition-all"
+                        className="w-full mt-2 py-4 rounded-2xl bg-[#E50914] hover:bg-[#c90812] active:scale-[0.98] text-white font-bold text-[15px] shadow-[0_10px_25px_rgba(229,9,20,0.3)] transition-all cursor-pointer"
                       >
-                        {submittingOrder ? 'Оформление...' : `Оформить заказ • ${formatPrice(finalTotal)} сум`}
+                        {submittingOrder ? (lang === 'ru' ? 'Оформление...' : lang === 'en' ? 'Processing...' : 'Rasmiylashtirilmoqda...') : `${t('checkout_btn', lang)} • ${formatPrice(finalTotal)} ${t('sum', lang)}`}
                       </button>
                     </div>
                   </>
@@ -3754,6 +4076,7 @@
                 setActiveTab('cart');
                 hapticImpact('heavy');
               }}
+              lang={lang}
             />
           )}
 
@@ -3767,6 +4090,7 @@
               }
             }}
             cartBadge={cartCount}
+            lang={lang}
           />
         </div>
       );

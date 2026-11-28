@@ -2,7 +2,7 @@ from aiogram import types, Dispatcher
 from aiogram.dispatcher import FSMContext
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, WebAppInfo
 from database.crud import create_user, get_user_language, set_user_language
-from keyboards.main_menu import get_user_main_menu, get_admin_main_menu, get_language_keyboard, MENU_WEBAPP_URL
+from keyboards.main_menu import get_user_main_menu, get_admin_main_menu, get_language_keyboard, get_webapp_url
 from utils.states import LanguageStates
 from utils.i18n import get_text
 from config import ADMIN_ID, WORKING_HOURS_START, WORKING_HOURS_END, DELIVERY_FEE, MIN_ORDER_AMOUNT
@@ -59,17 +59,28 @@ async def process_language_choice(message: types.Message, state: FSMContext):
     await message.answer(get_text("language_selected", lang), reply_markup=ReplyKeyboardRemove())
 
     # WebApp URL
-    webapp_url = f"{MENU_WEBAPP_URL}?v=16&lang={lang}&user_id={user.id}"
+    webapp_url = get_webapp_url(lang, str(user.id))
+
+    btn_open_app = {
+        "uz": "🌐 Menyu ilovasi",
+        "ru": "🌐 Открыть меню (Приложение)",
+        "en": "🌐 Open Menu (App)",
+    }
+    btn_regular = {
+        "uz": "📱 Oddiy menyu",
+        "ru": "📱 Обычное меню",
+        "en": "📱 Regular Menu",
+    }
 
     # Asosiy menyu uchun inline tugmalar
     inline_kb = InlineKeyboardMarkup(row_width=1)
     inline_kb.add(
         InlineKeyboardButton(
-            text="🌐 Menu ilova",
+            text=btn_open_app.get(lang, btn_open_app["uz"]),
             web_app=WebAppInfo(url=webapp_url)
         ),
         InlineKeyboardButton(
-            text="📱 Menu",
+            text=btn_regular.get(lang, btn_regular["uz"]),
             callback_data="show_regular_menu"
         )
     )
@@ -96,14 +107,19 @@ async def cmd_webapp(message: types.Message, state: FSMContext):
     except Exception:
         lang = "uz"
 
-    webapp_url = f"{MENU_WEBAPP_URL}?v=16&lang={lang}&user_id={message.from_user.id}"
+    webapp_url = get_webapp_url(lang, str(message.from_user.id))
 
+    btn_labels = {
+        "uz": "🌐 Menyuni ochish",
+        "ru": "🌐 Открыть меню",
+        "en": "🌐 Open Menu",
+    }
     # Inline klaviatura orqali WebApp tugmasi yuborish
     from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
     markup = InlineKeyboardMarkup()
     markup.add(
         InlineKeyboardButton(
-            text="Menu",
+            text=btn_labels.get(lang, btn_labels["uz"]),
             web_app=WebAppInfo(url=webapp_url)
         )
     )
