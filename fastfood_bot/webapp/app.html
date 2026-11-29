@@ -1282,7 +1282,7 @@
       const sumText = t('sum', lang);
 
       return (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-ios-in select-none">
+        <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-ios-in select-none">
           <div className="bg-white w-full max-w-md rounded-t-[32px] sm:rounded-[32px] overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
             {/* Image Header with Close Button & Badge */}
             <div className="relative h-56 bg-neutral-900 shrink-0">
@@ -1373,7 +1373,7 @@
             </div>
 
             {/* Bottom Actions */}
-            <div className="p-4 border-t border-neutral-100 bg-white">
+            <div className="p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-neutral-100 bg-white">
               <button
                 type="button"
                 onClick={handleConfirmOrder}
@@ -1657,7 +1657,7 @@
       };
 
       return (
-        <div className="fixed inset-0 z-50 bg-black flex items-center justify-center select-none overflow-hidden animate-ios-in">
+        <div className="fixed inset-0 z-[60] bg-black flex items-center justify-center select-none overflow-hidden animate-ios-in">
           {/* Main Fullscreen Story Card */}
           <div
             className="relative w-full h-full max-w-md mx-auto flex flex-col justify-between"
@@ -2033,7 +2033,7 @@
       return (
         <div
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
+          className="fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -2234,7 +2234,7 @@
       ];
 
       return (
-        <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl border-t border-neutral-200/80 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+        <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-neutral-200/80 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
           <div className="max-w-md mx-auto flex items-center justify-around h-16 px-2">
             {items.map((item) => {
               const isActive = activeTab === item.id;
@@ -4472,7 +4472,7 @@
 
           {/* ─── Order Success Modal ─── */}
           {orderSuccessModal && (
-            <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
               <div className="bg-white rounded-3xl p-6 max-w-sm w-full text-center space-y-4 animate-ios-in shadow-2xl">
                 {orderSuccessModal.isPaidConfirmed ? (
                   <>
@@ -4601,7 +4601,7 @@
 
           {/* ─── iOS PROFILE BOTTOM SHEET MODALS ─── */}
           {activeProfileModal && (
-            <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end justify-center">
+            <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-end justify-center">
               <div
                 className="bg-white rounded-t-[32px] w-full max-w-md max-h-[88vh] overflow-y-auto p-5 pb-8 space-y-4 animate-ios-in shadow-2xl relative"
                 onClick={(e) => e.stopPropagation()}
