@@ -222,7 +222,7 @@ if __name__ == '__main__':
         webapp_dir = os.path.join(os.path.dirname(__file__), 'webapp')
         if os.path.isdir(webapp_dir):
             app.router.add_static('/webapp', webapp_dir, show_index=True)
-            webapp_url = f"{RENDER_URL}/webapp/app.html?v=30"
+            webapp_url = f"{RENDER_URL}/webapp/app.html?v=31"
             logging.info(f"🌐 WebApp menyu URL: {webapp_url}")
         else:
             logging.warning("⚠️  webapp/ papkasi topilmadi!")
