@@ -4,3 +4,4 @@ aiosqlite
 asyncpg
 redis
 python-dotenv
+telethon>=1.34.0

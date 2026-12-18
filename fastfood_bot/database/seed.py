@@ -1,34 +1,26 @@
 from .connection import get_db_pool
 
 async def seed_data():
-    """Darxan Burger restoran menyusini bazaga kiritish."""
+    """Roma Pizza (Buxoro) restoran menyusini bazaga kiritish."""
     pool = await get_db_pool()
 
     # ── Avval eski menyu ma'lumotlarni tozalash ──────────────────────
     async with pool.acquire() as conn:
-        # Bog'liq jadvallarni avval tozalash
-        try:
-            await conn.execute("DELETE FROM cart_items")
-        except Exception:
-            pass
-        try:
-            await conn.execute("DELETE FROM order_items")
-        except Exception:
-            pass
-        try:
-            await conn.execute("DELETE FROM favorites")
-        except Exception:
-            pass
+        for tbl in ("cart_items", "order_items", "favorites"):
+            try:
+                await conn.execute(f"DELETE FROM {tbl}")
+            except Exception:
+                pass
         await conn.execute("DELETE FROM products")
         await conn.execute("DELETE FROM categories")
 
-    # ── Darxan Burger kategoriyalari ─────────────────────────────────
+    # ── Roma Pizza kategoriyalari ────────────────────────────────────
     categories = [
-        (1, "Burgerlar",        "🍔", "Бургеры",          "Burgers"),
-        (2, "Lavash & Doner",   "🌯", "Лаваш и Донер",   "Wrap & Doner"),
-        (3, "Ichimliklar",      "🥤", "Напитки",          "Drinks"),
-        (4, "Gazaklar",         "🍟", "Закуски",          "Snacks"),
-        (5, "Kombo to'plamlar", "🎁", "Комбо наборы",     "Combo Sets"),
+        (1, "Pitssalar",        "🍕", "Пиццы",        "Pizzas"),
+        (2, "Kombo to'plamlar", "🎁", "Комбо наборы", "Combo Sets"),
+        (3, "Gazaklar",         "🍟", "Закуски",      "Snacks"),
+        (4, "Ichimliklar",      "🥤", "Напитки",      "Drinks"),
+        (5, "Souslar",          "🥫", "Соусы",        "Sauces"),
     ]
 
     async with pool.acquire() as conn:
@@ -46,7 +38,6 @@ async def seed_data():
                     )
                 except Exception:
                     pass
-            # Tarjimalarni yangilash
             try:
                 await conn.execute(
                     "UPDATE categories SET name_ru = $1, name_en = $2 WHERE id = $3",
@@ -55,221 +46,162 @@ async def seed_data():
             except Exception:
                 pass
 
-    # ── Darxan Burger mahsulotlari ───────────────────────────────────
+    # ── Roma Pizza mahsulotlari ──────────────────────────────────────
     products = [
-        # ── Burgerlar (cat 1) ────────────────────────────────────────
-        (1, 1, "Darxan Cheese Burger",
-         "Shirali mol go'shti kotleti, pishloq, salat bargi, pomidor, maxsus sous.",
-         "Дархан Чизбургер", "Сочная говяжья котлета, сыр, лист салата, помидор, фирменный соус.",
-         "Darxan Cheese Burger", "Juicy beef patty, cheese, lettuce, tomato, special sauce.",
-         38000, "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"),
+        # ── Pitssalar (cat 1) ────────────────────────────────────────
+        (1, 1, "Pepperoni Pizza",
+         "Klassik pepperoni kolbasasi, cho'ziluvchan motsarella pishlog'i, maxsus tomat sousi.",
+         "Пепперони Пицца", "Классическая пепперони, тянущаяся моцарелла, фирменный томатный соус.",
+         "Pepperoni Pizza", "Classic pepperoni, stretchy mozzarella cheese, signature tomato sauce.",
+         69000, "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=85"),
 
-        (2, 1, "Double Cheese Burger",
-         "Ikkita mol go'shti kotleti, ikki qavat pishloq, maxsus sous.",
-         "Двойной Чизбургер", "Две говяжьи котлеты, два слоя сыра, фирменный соус.",
-         "Double Cheese Burger", "Two beef patties, double cheese, special sauce.",
-         48000, "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=600"),
+        (2, 1, "Margarita Pizza",
+         "Yangi pomidor bo'laklari, motsarella pishlog'i, xushbo'y rayhon va italyan tomat sousi.",
+         "Пицца Маргарита", "Свежие томаты, сыр моцарелла, ароматный базилик и итальянский томатный соус.",
+         "Margherita Pizza", "Fresh tomatoes, mozzarella cheese, aromatic basil and Italian tomato sauce.",
+         59000, "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=85"),
 
-        (3, 1, "Darxan Big Burger",
-         "Katta porsiya mol go'shti, pishloq, achchiq sous, qovurilgan piyoz.",
-         "Дархан Биг Бургер", "Большая порция говядины, сыр, острый соус, жареный лук.",
-         "Darxan Big Burger", "Large beef portion, cheese, spicy sauce, fried onions.",
-         55000, "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600"),
+        (3, 1, "4 Pishloq (Quattro Formaggi)",
+         "Motsarella, cheddar, parmezan va dor-blyu pishloqlarining mukammal uyg'unligi.",
+         "4 Сыра (Кватро Формаджи)", "Идеальное сочетание моцареллы, чеддера, пармезана и дор-блю.",
+         "Four Cheese Pizza", "Perfect blend of mozzarella, cheddar, parmesan and blue cheese.",
+         75000, "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=85"),
 
-        (4, 1, "Chicken Burger",
-         "Qovurilgan tovuq filesi, salat, pomidor, mayonez.",
-         "Чикен Бургер", "Жареное куриное филе, салат, помидор, майонез.",
-         "Chicken Burger", "Fried chicken fillet, lettuce, tomato, mayo.",
-         35000, "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=600"),
+        (4, 1, "Roma Maxsus Go'shtli",
+         "Mol go'shti, dudlangan kolbasa, tovuq filesi, qo'ziqorin, zaytun va motsarella.",
+         "Рома Мясная Фирменная", "Говядина, копчёная колбаса, куриное филе, грибы, маслины и моцарелла.",
+         "Roma Meat Special", "Beef, smoked sausage, chicken fillet, mushrooms, olives and mozzarella.",
+         82000, "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=85"),
 
-        (5, 1, "BBQ Burger",
-         "BBQ sousi, dudlangan pishloq, mol go'shti, qovurilgan piyoz.",
-         "BBQ Бургер", "Соус BBQ, копчёный сыр, говядина, жареный лук.",
-         "BBQ Burger", "BBQ sauce, smoked cheese, beef, fried onions.",
-         42000, "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600"),
+        (5, 1, "Tovuqli BBQ Pizza",
+         "Grilda pishgan tovuq bo'laklari, BBQ sousi, qizil piyoz, bolgar qalampiri va motsarella.",
+         "Куриная BBQ Пицца", "Курица гриль, соус BBQ, красный лук, болгарский перец и моцарелла.",
+         "BBQ Chicken Pizza", "Grilled chicken, BBQ sauce, red onion, bell pepper and mozzarella.",
+         72000, "https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?auto=format&fit=crop&w=800&q=85"),
 
-        (6, 1, "Darxan Kids Burger",
-         "Bolalar uchun kichik burger — kotlet, pishloq, ketchup.",
-         "Дархан Детский Бургер", "Маленький бургер для детей — котлета, сыр, кетчуп.",
-         "Darxan Kids Burger", "Small burger for kids — patty, cheese, ketchup.",
-         25000, "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600"),
+        (6, 1, "Sezar Pizza",
+         "Tovuq filesi, aysberg salati, cherri pomidorlari, parmezan va Sezar sousi.",
+         "Пицца Цезарь", "Куриное филе, салат айсберг, томаты черри, пармезан и соус Цезарь.",
+         "Caesar Pizza", "Chicken fillet, iceberg lettuce, cherry tomatoes, parmesan and Caesar sauce.",
+         74000, "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=800&q=85"),
 
-        # ── Lavash & Doner (cat 2) ───────────────────────────────────
-        (7, 2, "Mol go'shtli Lavash",
-         "Tandir mol go'shti, chips, bodring, pomidor, sous.",
-         "Лаваш с говядиной", "Тандырная говядина, чипсы, огурец, помидор, соус.",
-         "Beef Wrap", "Tandoori beef, chips, cucumber, tomato, sauce.",
-         35000, "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600"),
+        # ── Kombo to'plamlar (cat 2) ─────────────────────────────────
+        (7, 2, "Roma Juftlik Kombo (2 ta Pizza)",
+         "Pepperoni 30 sm + Margarita 30 sm + Coca-Cola 1.5L — oila va do'stlar uchun!",
+         "Рома Комбо на двоих (2 Пиццы)", "Пепперони 30 см + Маргарита 30 см + Кока-Кола 1.5л!",
+         "Roma Duo Combo (2 Pizzas)", "Pepperoni 30cm + Margherita 30cm + Coca-Cola 1.5L!",
+         119000, "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=800&q=85"),
 
-        (8, 2, "Tovuqli Lavash",
-         "Tovuq go'shti, chips, sabzavotlar, garmdori sousi.",
-         "Лаваш с курицей", "Курица, чипсы, овощи, чесночный соус.",
-         "Chicken Wrap", "Chicken, chips, fresh veggies, garlic sauce.",
-         32000, "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600"),
+        (8, 2, "Roma Katta Bazm Kombo (3 ta Pizza)",
+         "3 ta katta 35 sm pitssa (Pepperoni, Go'shtli, 4 Pishloq) + 2 ta Cola 1.5L.",
+         "Рома Большое Комбо (3 Пиццы)", "3 большие пиццы 35 см + 2 Кока-Колы 1.5л для компании.",
+         "Roma Party Combo (3 Pizzas)", "3 large 35cm pizzas + 2 Coca-Cola 1.5L for friends.",
+         195000, "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=85"),
 
-        (9, 2, "XL Lavash",
-         "Katta porsiya mol go'shti lavash, ikki marta to'yimli.",
-         "XL Лаваш", "Большая порция лаваша с говядиной, двойная сытность.",
-         "XL Wrap", "Extra large beef wrap, twice as filling.",
-         45000, "https://images.unsplash.com/photo-1585238341710-4d3ff484184d?w=600"),
+        (9, 2, "Roma Mini Kombo",
+         "25 sm pitssa (tanlovga ko'ra) + Kartoshka Fri + Coca-Cola 0.5L.",
+         "Рома Мини Комбо", "Пицца 25 см (на выбор) + Картофель Фри + Кока-Кола 0.5л.",
+         "Roma Mini Combo", "25cm pizza of choice + French Fries + Coca-Cola 0.5L.",
+         75000, "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=800&q=85"),
 
-        (10, 2, "Tovuqli Doner",
-         "Grillda pishirilgan tovuq, sabzavotlar, yogurt sousi.",
-         "Донер с курицей", "Курица на гриле, овощи, йогуртовый соус.",
-         "Chicken Doner", "Grilled chicken, vegetables, yogurt sauce.",
-         33000, "https://images.unsplash.com/photo-1530469912745-a215c6b256ea?w=600"),
+        # ── Gazaklar (cat 3) ─────────────────────────────────────────
+        (10, 3, "Karsildoq Kartoshka Fri",
+         "Oltinrang karsildoq kartoshka fri, dengiz tuzi va ketchup bilan.",
+         "Хрустящий Картофель Фри", "Золотистый хрустящий картофель фри с кетчупом.",
+         "Crispy French Fries", "Golden crispy french fries served with ketchup.",
+         18000, "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=800&q=85"),
 
-        (11, 2, "Mol go'shtli Doner",
-         "Mol go'shti, lavash, pomidor, bodring, garmdori sousi.",
-         "Донер с говядиной", "Говядина, лаваш, помидор, огурец, чесночный соус.",
-         "Beef Doner", "Beef, flatbread, tomato, cucumber, garlic sauce.",
-         38000, "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600"),
+        (11, 3, "Tovuq Naggetslari (9 dona)",
+         "Yumshoq tovuq filesidan tayyorlangan qarsildoq naggetslar.",
+         "Куриные Наггетсы (9 шт)", "Нежные хрустящие наггетсы из куриного филе.",
+         "Chicken Nuggets (9 pcs)", "Tender crispy chicken fillet nuggets.",
+         28000, "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=85"),
 
-        (12, 2, "Mix Doner",
-         "Tovuq + mol go'shti aralash, barcha sous va sabzavotlar.",
-         "Микс Донер", "Курица + говядина, все соусы и овощи.",
-         "Mix Doner", "Chicken + beef mix, all sauces and vegetables.",
-         42000, "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600"),
+        (12, 3, "Sarimsoqli Pishloqli Nonchalar",
+         "Pechda pishirilgan issiq pishloqli nonchalar, sarimsoq sousi bilan.",
+         "Чесночные сырные булочки", "Тёплые сырные булочки из печи с чесночным соусом.",
+         "Garlic Cheese Bread", "Oven-baked warm cheese bread with garlic dip.",
+         22000, "https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?auto=format&fit=crop&w=800&q=85"),
 
-        # ── Ichimliklar (cat 3) ──────────────────────────────────────
-        (13, 3, "Coca Cola 0.5L",
-         "Muzdek Coca-Cola.",
-         "Кока-Кола 0.5Л", "Охлаждённая Кока-Кола.",
-         "Coca Cola 0.5L", "Ice cold Coca-Cola.",
-         8000, "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=600"),
+        # ── Ichimliklar (cat 4) ──────────────────────────────────────
+        (13, 4, "Coca-Cola 1.5L",
+         "Muzdek Coca-Cola 1.5 litr.",
+         "Кока-Кола 1.5л", "Охлаждённая Coca-Cola 1.5 литра.",
+         "Coca-Cola 1.5L", "Ice-cold Coca-Cola 1.5L.",
+         18000, "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=85"),
 
-        (14, 3, "Fanta 0.5L",
-         "Apelsin ta'mli gazli ichimlik.",
-         "Фанта 0.5Л", "Газированный напиток со вкусом апельсина.",
-         "Fanta 0.5L", "Orange flavored carbonated drink.",
-         8000, "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=600"),
+        (14, 4, "Coca-Cola 0.5L",
+         "Muzdek Coca-Cola 0.5 litr.",
+         "Кока-Кола 0.5л", "Охлаждённая Coca-Cola 0.5 литра.",
+         "Coca-Cola 0.5L", "Ice-cold Coca-Cola 0.5L.",
+         10000, "https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=800&q=85"),
 
-        (15, 3, "Sprite 0.5L",
-         "Limon-laym ta'mli muzdek ichimlik.",
-         "Спрайт 0.5Л", "Охлаждённый напиток со вкусом лимона и лайма.",
-         "Sprite 0.5L", "Lemon-lime flavored cold drink.",
-         8000, "https://images.unsplash.com/photo-1625772452859-1c03d5bf1137?w=600"),
+        (15, 4, "Moxito Klassik 0.4L",
+         "Yalpiz va laym bilan tetiklantiruvchi salqin ichimlik.",
+         "Мохито Классический 0.4л", "Освежающий напиток с мятой и лаймом.",
+         "Classic Mojito 0.4L", "Refreshing drink with fresh mint and lime.",
+         16000, "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=85"),
 
-        (16, 3, "Suv 0.5L",
-         "Gazsiz toza ichimlik suvi.",
-         "Вода 0.5Л", "Негазированная чистая питьевая вода.",
-         "Water 0.5L", "Still clean drinking water.",
-         3000, "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=600"),
+        # ── Souslar (cat 5) ──────────────────────────────────────────
+        (16, 5, "Sarimsoqli Maxsus Sous",
+         "Pitssa chetlari va fri uchun qaymoqli sarimsoq sousi.",
+         "Фирменный Чесночный Соус", "Сливочный чесночный соус для пиццы и фри.",
+         "Signature Garlic Sauce", "Creamy garlic dipping sauce for pizza crusts and fries.",
+         5000, "https://images.unsplash.com/photo-1472476443507-c7a5948772fc?auto=format&fit=crop&w=800&q=85"),
 
-        (17, 3, "Choy",
-         "Issiq ko'k yoki qora choy.",
-         "Чай", "Горячий зелёный или чёрный чай.",
-         "Tea", "Hot green or black tea.",
-         5000, "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600"),
-
-        # ── Gazaklar (cat 4) ─────────────────────────────────────────
-        (18, 4, "Kartoshka Fri",
-         "Qovurilgan kartoshka, ketchup yoki sous bilan.",
-         "Картошка фри", "Жареный картофель с кетчупом или соусом.",
-         "French Fries", "Fried potatoes with ketchup or sauce.",
-         12000, "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=600"),
-
-        (19, 4, "Nuggets (6 dona)",
-         "Tovuq nuggets, dipping sous bilan.",
-         "Наггетсы (6 шт.)", "Куриные наггетсы с соусом для обмакивания.",
-         "Nuggets (6 pcs)", "Chicken nuggets with dipping sauce.",
-         18000, "https://images.unsplash.com/photo-1562802378-063ec186a863?w=600"),
-
-        (20, 4, "Qo'shimcha sous",
-         "Ketchup, mayonez yoki garmdori sousi (100ml).",
-         "Дополнительный соус", "Кетчуп, майонез или чесночный соус (100мл).",
-         "Extra Sauce", "Ketchup, mayo or garlic sauce (100ml).",
-         3000, "https://images.unsplash.com/photo-1461009683693-342af2f2d6ce?w=600"),
-
-        # ── Kombo to'plamlar (cat 5) ─────────────────────────────────
-        (21, 5, "Darxan Kombo",
-         "Darxan Cheese Burger + Kartoshka Fri + Coca Cola 0.5L.",
-         "Дархан Комбо", "Дархан Чизбургер + Картошка фри + Кока-Кола 0.5Л.",
-         "Darxan Combo", "Darxan Cheese Burger + French Fries + Coca Cola 0.5L.",
-         52000, "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=600"),
-
-        (22, 5, "Double Kombo",
-         "Double Cheese Burger + Kartoshka Fri + Fanta 0.5L.",
-         "Двойное Комбо", "Двойной Чизбургер + Картошка фри + Фанта 0.5Л.",
-         "Double Combo", "Double Cheese Burger + French Fries + Fanta 0.5L.",
-         62000, "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600"),
-
-        (23, 5, "Oilaviy Kombo",
-         "2ta Darxan Burger + 2ta Kartoshka Fri + 2ta Ichimlik.",
-         "Семейное Комбо", "2 бургера Дархан + 2 картошки фри + 2 напитка.",
-         "Family Combo", "2 Darxan Burgers + 2 Fries + 2 Drinks.",
-         95000, "https://images.unsplash.com/photo-1550547660-d9450f859349?w=600"),
+        (17, 5, "Pishloqli Sous (Cheddar)",
+         "Issiq erigan cheddar pishloqli sous.",
+         "Сырный Соус (Чеддер)", "Нежный сырный соус из чеддера.",
+         "Cheddar Cheese Sauce", "Smooth cheddar cheese dipping sauce.",
+         6000, "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=85"),
     ]
 
     async with pool.acquire() as conn:
-        for pid, cat_id, name, desc, name_ru, desc_ru, name_en, desc_en, price, img in products:
+        for prod in products:
+            pid, cat_id, name, desc, name_ru, desc_ru, name_en, desc_en, price, img = prod
             try:
                 await conn.execute(
-                    """
-                    INSERT INTO products (id, category_id, name, description, price, image_url, is_active,
-                                          name_ru, name_en, description_ru, description_en)
-                    VALUES ($1, $2, $3, $4, $5, $6, TRUE, $7, $8, $9, $10)
-                    """,
-                    pid, cat_id, name, desc, price, img,
-                    name_ru, name_en, desc_ru, desc_en
+                    """INSERT INTO products
+                       (id, category_id, name, description, name_ru, description_ru,
+                        name_en, description_en, price, image_url, is_active)
+                       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,TRUE)""",
+                    pid, cat_id, name, desc, name_ru, desc_ru, name_en, desc_en, price, img
                 )
             except Exception:
                 try:
                     await conn.execute(
-                        """
-                        INSERT INTO products (id, category_id, name, description, price, image_url, is_active)
-                        VALUES ($1, $2, $3, $4, $5, $6, TRUE)
-                        """,
+                        """INSERT INTO products (id, category_id, name, description, price, image_url, is_active)
+                           VALUES ($1,$2,$3,$4,$5,$6,TRUE)""",
                         pid, cat_id, name, desc, price, img
                     )
                 except Exception:
                     pass
+            try:
+                await conn.execute(
+                    """UPDATE products
+                       SET name_ru=$1, description_ru=$2, name_en=$3, description_en=$4
+                       WHERE id=$5""",
+                    name_ru, desc_ru, name_en, desc_en, pid
+                )
+            except Exception:
+                pass
 
-        # ── Darxan Burger filiallari (Buxoro shahridagi 2 ta haqiqiy filial) ──
+    # ── Roma Pizza Buxoro filiallari ─────────────────────────────────
+    async with pool.acquire() as conn:
         try:
-            from config import BRANCH_1_CHANNEL_ID, BRANCH_2_CHANNEL_ID, DELIVERY_CHANNEL_ID
-            ch_branch_1 = BRANCH_1_CHANNEL_ID or "-1003885234768"
-            ch_branch_2 = BRANCH_2_CHANNEL_ID or "-1003631903801"
-            default_dlv_ch = DELIVERY_CHANNEL_ID or "-1003943860489"
-
-            # Eski noto'g'ri filiallarni tozalab, faqat 2 ta haqiqiy filialni yozish
             await conn.execute("DELETE FROM branches")
-
-            initial_branches = [
-                (
-                    1,
-                    "Darxan Burger - Abu Ali ibn Sino",
-                    "Buxoro sh., Abu Ali ibn Sino ko'chasi",
-                    39.783420,
-                    64.422526,
-                    ch_branch_1,
-                    default_dlv_ch,
-                    15.0,
-                    True,
-                ),
-                (
-                    2,
-                    "Darxan Burger - 5-mikrorayon",
-                    "Buxoro sh., 5-mikrorayon",
-                    39.748796,
-                    64.414346,
-                    ch_branch_2,
-                    default_dlv_ch,
-                    15.0,
-                    True,
-                ),
-            ]
-            for bid, bname, baddr, blat, blon, badm, bdlv, bmax, bact in initial_branches:
-                try:
-                    await conn.execute(
-                        """
-                        INSERT INTO branches (id, name, address, latitude, longitude,
-                                              admin_chat_id, delivery_channel_id, max_delivery_km, is_active)
-                        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-                        """,
-                        bid, bname, baddr, blat, blon, badm, bdlv, bmax, bact,
-                    )
-                except Exception:
-                    pass
         except Exception:
             pass
+        branches = [
+            (1, "Roma Pizza — Buxoro Markaz", "Buxoro sh., Abu Ali ibn Sino ko'chasi", 39.783420, 64.422526, "-1003885234768", "-1003943860489", 15.0),
+            (2, "Roma Pizza — 5-Mikrorayon",   "Buxoro sh., 5-mikrorayon",               39.748796, 64.414346, "-1003631903801", "-1003943860489", 15.0),
+        ]
+        for b_id, b_name, b_addr, b_lat, b_lon, b_adm, b_del, b_km in branches:
+            try:
+                await conn.execute(
+                    """INSERT INTO branches (id, name, address, latitude, longitude, admin_chat_id, delivery_channel_id, max_delivery_km, is_active)
+                       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,TRUE)""",
+                    b_id, b_name, b_addr, b_lat, b_lon, b_adm, b_del, b_km
+                )
+            except Exception:
+                pass

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Darxan Burger — Telegram Mini App</title>
+  <title>Roma Pizza — Telegram Mini App</title>
 
   <!-- Telegram Mini App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -308,13 +308,13 @@
         guest_banner_title: "Avtorizatsiyadan o'ting",
         guest_banner_sub: "Buyurtmalarni saqlash va bonuslar uchun telefoningizni tasdiqlang",
         guest_login_btn: "Kirish",
-        branches_title: "🍴 Darxan Burger Filiallari",
+        branches_title: "🍴 Roma Pizza Filiallari",
         branch_open_now: "Ochiq",
         branch_phone_call: "Qo'ng'iroq",
         branch_show_map: "Xaritada ko'rish",
       },
       ru: {
-        search_placeholder: "Поиск бургеров, комбо, напитков...",
+        search_placeholder: "Поиск пиццы, комбо, напитков...",
         tab_home: "Меню",
         tab_cart: "Корзина",
         tab_orders: "Заказы",
@@ -476,13 +476,13 @@
         guest_banner_title: "Авторизуйтесь в приложении",
         guest_banner_sub: "Подтвердите номер телефона для быстрого заказа и истории",
         guest_login_btn: "Войти",
-        branches_title: "🍴 Филиалы Darxan Burger",
+        branches_title: "🍴 Филиалы Roma Pizza",
         branch_open_now: "Открыто",
         branch_phone_call: "Позвонить",
         branch_show_map: "На карте",
       },
       en: {
-        search_placeholder: "Search burgers, combos, drinks...",
+        search_placeholder: "Search pizzas, combos, drinks...",
         tab_home: "Menu",
         tab_cart: "Cart",
         tab_orders: "Orders",
@@ -641,10 +641,10 @@
         settings_haptic_label: "Haptic Feedback",
         settings_haptic_sub: "Light vibrations when tapping buttons",
         app_version_label: "App Version",
-        guest_banner_title: "Sign in to Darxan Burger",
+        guest_banner_title: "Sign in to Roma Pizza",
         guest_banner_sub: "Verify phone number to keep order history and address",
         guest_login_btn: "Sign In",
-        branches_title: "🍴 Darxan Burger Restaurants",
+        branches_title: "🍴 Roma Pizza Restaurants",
         branch_open_now: "Open",
         branch_phone_call: "Call",
         branch_show_map: "View on Map",
@@ -767,10 +767,10 @@
           icon: '⏳',
           title: lang === 'ru' ? 'Ожидаем подтверждения кафе...' : lang === 'en' ? 'Waiting for cafe to confirm...' : 'Buyurtmangiz kafe qabul qilishini kutyapmiz...',
           message: lang === 'ru'
-            ? (isEatIn ? '✨ Ваш заказ отправлен на кухню Darxan Burger! Статус обновится здесь 🍽🍔' : '✨ Ваш заказ отправлен в Darxan Burger! Статус обновится как только кафе примет 🍔🚀')
+            ? (isEatIn ? '✨ Ваш заказ отправлен на кухню Roma Pizza! Статус обновится здесь 🍽🍕' : '✨ Ваш заказ отправлен в Roma Pizza! Статус обновится как только кафе примет 🍕🚀')
             : lang === 'en'
-            ? (isEatIn ? '✨ Your order is sent to Darxan Burger kitchen! Status will update shortly 🍽🍔' : '✨ Your order is sent to Darxan Burger! Status will update once accepted 🍔🚀')
-            : (isEatIn ? '✨ Buyurtmangiz Darxan Burger oshxonasiga yuborildi! Kafe qabul qilishi bilan shu yerda yangilanadi 🍽🍔' : '✨ Buyurtmangiz Darxan Burger oshxonasiga yuborildi! Kafe qabul qilishi bilan shu yerda yangilanadi 🍔🚀'),
+            ? (isEatIn ? '✨ Your order is sent to Roma Pizza kitchen! Status will update shortly 🍽🍕' : '✨ Your order is sent to Roma Pizza! Status will update once accepted 🍕🚀')
+            : (isEatIn ? '✨ Buyurtmangiz Roma Pizza oshxonasiga yuborildi! Kafe qabul qilishi bilan shu yerda yangilanadi 🍽🍕' : '✨ Buyurtmangiz Roma Pizza oshxonasiga yuborildi! Kafe qabul qilishi bilan shu yerda yangilanadi 🍕🚀'),
           step: 1,
         },
         preparing: {
@@ -815,10 +815,10 @@
             ? (lang === 'ru' ? '💖 Заказ на столе — Приятного аппетита!' : lang === 'en' ? '💖 Order served — Enjoy your meal!' : '💖 Buyurtma stolga yetkazildi — Yoqimli ishtaha!')
             : (lang === 'ru' ? '💖 Заказ передан — Приятного аппетита!' : lang === 'en' ? '💖 Delivered — Enjoy your meal!' : '💖 Buyurtma topshirildi — Yoqimli ishtaha!'),
           message: lang === 'ru'
-            ? '✨ Спасибо, что выбираете Darxan Burger! Ждем вас снова 🍔❤️'
+            ? '✨ Спасибо, что выбираете Roma Pizza! Ждем вас снова 🍕❤️'
             : lang === 'en'
-            ? '✨ Thank you for choosing Darxan Burger! See you again soon 🍔❤️'
-            : "✨ Darxan Burger'ni tanlaganingiz uchun katta rahmat! Yana kutib qolamiz 🍔❤️",
+            ? '✨ Thank you for choosing Roma Pizza! See you again soon 🍕❤️'
+            : "✨ Roma Pizza'ni tanlaganingiz uchun katta rahmat! Yana kutib qolamiz 🍕❤️",
           step: 4,
         },
         cancelled: {
@@ -917,65 +917,65 @@
     const FALLBACK_CATEGORIES = [
       {
         id: 1,
-        name: 'Бургеры',
-        name_ru: 'Бургеры',
-        emoji: '🍔',
+        name: 'Pitssalar',
+        name_ru: 'Пиццы',
+        emoji: '🍕',
         products: [
           {
             id: 101,
-            name: 'Darxan Cheese Burger',
-            name_ru: 'Darxan Cheese Burger',
-            description: 'Сочная говяжья котлета, двойной чеддер, фирменный соус и свежие овощи',
-            price: 38000,
-            image_url: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
+            name: 'Pepperoni Pizza',
+            name_ru: 'Пепперони Пицца',
+            description: 'Классическая пепперони, тянущаяся моцарелла и фирменный томатный соус',
+            price: 69000,
+            image_url: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80',
           },
           {
             id: 102,
-            name: 'Double Crimson Burger',
-            name_ru: 'Double Crimson Burger',
-            description: 'Две мраморные котлеты, карамелизированный лук, бекон и соус BBQ',
-            price: 49000,
-            image_url: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80',
+            name: 'Margarita Pizza',
+            name_ru: 'Пицца Маргарита',
+            description: 'Свежие томаты, сыр моцарелла, ароматный базилик и итальянский соус',
+            price: 59000,
+            image_url: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80',
           },
           {
             id: 103,
-            name: 'Crispy Chicken Burger',
-            name_ru: 'Crispy Chicken Burger',
-            description: 'Хрустящее куриное филе в панировке, салат айсберг и чесночный соус',
-            price: 34000,
-            image_url: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=600&q=80',
+            name: '4 Pishloq (Quattro Formaggi)',
+            name_ru: '4 Сыра (Кватро Формаджи)',
+            description: 'Идеальное сочетание моцареллы, чеддера, пармезана и дор-блю',
+            price: 75000,
+            image_url: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80',
           },
           {
             id: 104,
-            name: 'Spicy Jalapeño Burger',
-            name_ru: 'Spicy Jalapeño Burger',
-            description: 'Острый халапеньо, сыр чеддер, говядина гриль и соус чипотле',
-            price: 42000,
-            image_url: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80',
+            name: 'Roma Maxsus Go\'shtli',
+            name_ru: 'Рома Мясная Фирменная',
+            description: 'Говядина, копчёная колбаса, куриное филе, грибы и моцарелла',
+            price: 82000,
+            image_url: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80',
           }
         ]
       },
       {
         id: 2,
-        name: 'Комбо и Сет',
-        name_ru: 'Комбо и Сет',
-        emoji: '🍟',
+        name: 'Kombo to\'plamlar',
+        name_ru: 'Комбо наборы',
+        emoji: '🎁',
         products: [
           {
             id: 201,
-            name: 'Darxan Combo X1',
-            name_ru: 'Darxan Combo X1',
-            description: 'Чизбургер + Картофель фри + Coca-Cola 0.5л',
-            price: 58000,
-            image_url: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80',
+            name: 'Roma Juftlik Kombo',
+            name_ru: 'Рома Комбо на двоих',
+            description: 'Пепперони 30 см + Маргарита 30 см + Coca-Cola 1.5л',
+            price: 119000,
+            image_url: 'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=600&q=80',
           },
           {
             id: 202,
-            name: 'Картофель Фри Криспи',
-            name_ru: 'Картофель Фри Криспи',
+            name: 'Karsildoq Kartoshka Fri',
+            name_ru: 'Хрустящий Картофель Фри',
             description: 'Золотистый хрустящий картофель с сырным соусом',
             price: 18000,
-            image_url: 'https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&w=600&q=80',
+            image_url: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80',
           }
         ]
       }
@@ -1399,7 +1399,7 @@
           e.stopPropagation();
         }
         hapticImpact('medium');
-        const igUrl = 'https://instagram.com/darxan_burger';
+        const igUrl = 'https://instagram.com/romapizza_bukhara';
         if (window.Telegram?.WebApp?.openLink) {
           window.Telegram.WebApp.openLink(igUrl);
         } else {
@@ -1423,14 +1423,14 @@
                 <span>{t('stories_title', lang)}</span>
               </span>
               <a
-                href="https://instagram.com/darxan_burger"
+                href="https://instagram.com/romapizza_bukhara"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleOpenInstagram}
                 title="Instagram sahifasiga o'tish"
                 className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-[9.5px] font-black uppercase tracking-wider inline-flex items-center gap-1.5 active:scale-95 transition-transform shadow-xs cursor-pointer hover:opacity-90 shrink-0"
               >
-                <span>@darxan_burger</span>
+                <span>@romapizza_bukhara</span>
                 <svg className="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24">
                   <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                 </svg>
@@ -1534,7 +1534,7 @@
                       {/* Title / Caption snippet */}
                       <div className="absolute bottom-1.5 left-1.5 right-1.5 z-10 text-white">
                         <p className="text-[10px] font-black leading-tight line-clamp-2 drop-shadow-md">
-                          {getStoryTitle(st, lang) || 'Darxan Burger'}
+                          {getStoryTitle(st, lang) || 'Roma Pizza'}
                         </p>
                       </div>
                     </div>
@@ -1558,9 +1558,9 @@
       // tugmalar joylashuvi har safar kirganda 100% teskarisiga aylanadi!
       const [visitSeed] = useState(() => {
         try {
-          const cur = Number(localStorage.getItem('darxan_story_seed') || 0);
+          const cur = Number(localStorage.getItem('roma_story_seed') || 0);
           const next = cur + 1;
-          localStorage.setItem('darxan_story_seed', String(next));
+          localStorage.setItem('roma_story_seed', String(next));
           return next;
         } catch (e) {
           return Date.now();
@@ -1576,7 +1576,7 @@
 
       const storyProduct = currentStory?.product || {
         id: currentStory?.product_id || (950 + activeIndex),
-        name: getStoryTitle(currentStory, lang) || currentStory?.title || 'Darxan Maxsus Taom',
+        name: getStoryTitle(currentStory, lang) || currentStory?.title || 'Roma Pizza Maxsus Taom',
         price: currentStory?.price || (activeIndex === 1 ? 18000 : activeIndex === 3 ? 12000 : 38000),
         image_url: currentStory?.media_url || currentStory?.thumbnail,
         description: getStoryCaption(currentStory, lang) || currentStory?.caption || currentStory?.title,
@@ -1736,7 +1736,7 @@
                   onClick={(e) => {
                     e.stopPropagation();
                     hapticImpact('light');
-                    const igUrl = `https://instagram.com/${currentStory.author || 'darxan_burger'}`;
+                    const igUrl = `https://instagram.com/${currentStory.author || 'romapizza_bukhara'}`;
                     if (window.Telegram?.WebApp?.openLink) {
                       window.Telegram.WebApp.openLink(igUrl);
                     } else {
@@ -1747,13 +1747,13 @@
                 >
                   <img
                     src={currentStory.avatar || '/webapp/logo.jpg'}
-                    alt="Darxan Burger"
+                    alt="Roma Pizza"
                     className="w-8 h-8 rounded-full object-cover ring-2 ring-[#E50914] bg-neutral-800"
                   />
                   <div>
                     <div className="flex items-center gap-1.5">
                       <span className="text-xs font-black tracking-tight underline decoration-white/30">
-                        @{currentStory.author || 'darxan_burger'}
+                        @{currentStory.author || 'romapizza_bukhara'}
                       </span>
                       <span className="w-3.5 h-3.5 rounded-full bg-[#0095f6] text-white flex items-center justify-center text-[8px] font-bold">
                         ✓
@@ -1827,17 +1827,17 @@
         location_ru: 'г. Бухара, Центр',
         location_en: 'Bukhara city, Center',
         rating: 5,
-        photo: 'https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=600&q=80',
-        ordered: 'Double Crimson Burger 🔥',
+        photo: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80',
+        ordered: 'Pepperoni Pizza 🍕',
         date: 'Bugun, 14:20',
         date_ru: 'Сегодня, 14:20',
         date_en: 'Today, 14:20',
         badge: 'Tasdiqlangan xarid ✔️',
         badge_ru: 'Проверенная покупка ✔️',
         badge_en: 'Verified purchase ✔️',
-        comment: 'Buxoroda eng yaxshi burger! Go\'shti nihoyatda shirali, tandir lavashi ham issiq yetib keldi. Oila bilan maza qilib yedik, rahmat!',
-        comment_ru: 'Лучший бургер в Бухаре! Мясо невероятно сочное, тандыр лаваш приехал горячим. Поели с семьей с большим удовольствием, спасибо!',
-        comment_en: 'The best burger in Bukhara! The meat is super juicy and the tandir lavash arrived piping hot. We really enjoyed it with family, thank you!'
+        comment: 'Buxoroda eng zo\'r pitssa! Xamiri yupqa va qarsildoq, motsarella pishlog\'i mo\'l. Oila bilan maza qilib yedik, rahmat Roma Pizza!',
+        comment_ru: 'Лучшая пицца в Бухаре! Тонкое хрустящее тесто и много моцареллы. Поели с семьей с большим удовольствием, спасибо Roma Pizza!',
+        comment_en: 'Best pizza in Bukhara! Thin crispy crust and plenty of mozzarella. We really enjoyed it with family, thank you Roma Pizza!'
       },
       {
         id: 'rev_2',
@@ -1847,17 +1847,17 @@
         location_ru: 'ул. Гиждуван',
         location_en: 'Gijduvan street',
         rating: 5,
-        photo: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80',
-        ordered: 'Darxan Kombo (Burger + Fri + Cola)',
+        photo: 'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=600&q=80',
+        ordered: 'Roma Juftlik Kombo 🍕🥤',
         date: 'Kecha, 19:45',
         date_ru: 'Вчера, 19:45',
         date_en: 'Yesterday, 19:45',
         badge: 'Tasdiqlangan xarid ✔️',
         badge_ru: 'Проверенная покупка ✔️',
         badge_en: 'Verified purchase ✔️',
-        comment: 'Bolalarim bilan doim shu yerdan buyurtma beramiz. Karsildoq fri va chizburgeriga gap yo\'q, hamma narsa yangi va pokiza!',
-        comment_ru: 'Всегда заказываем здесь с детьми. Хрустящая картошка фри и чизбургеры просто супер, все свежее и чистое!',
-        comment_en: 'We always order from here with the kids. Crispy fries and cheeseburger are top notch, everything is fresh and clean!'
+        comment: 'Bolalarim bilan doim @romapizza_bukhara dan buyurtma beramiz. Margarita va Pepperoni issiqqina keladi, hamma narsa pokiza!',
+        comment_ru: 'Всегда заказываем с детьми в @romapizza_bukhara. Маргарита и Пепперони приезжают горячими, всё свежее и чистое!',
+        comment_en: 'We always order from @romapizza_bukhara with the kids. Margherita and Pepperoni arrive piping hot, everything is fresh!'
       },
       {
         id: 'rev_3',
@@ -1867,17 +1867,17 @@
         location_ru: 'г. Бухара, Сомони',
         location_en: 'Bukhara, Somoni',
         rating: 5,
-        photo: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80',
-        ordered: 'Tandir Lavash & Doner 🌯',
+        photo: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80',
+        ordered: '4 Pishloq (Quattro Formaggi) 🧀',
         date: '2 kun oldin',
         date_ru: '2 дня назад',
         date_en: '2 days ago',
         badge: 'Tasdiqlangan xarid ✔️',
         badge_ru: 'Проверенная покупка ✔️',
         badge_en: 'Verified purchase ✔️',
-        comment: 'Yetkazib berish 25 daqiqada yetib keldi, kuryer ham xushmuomala. Tandir lavashi haqiqiy tandirda tayyorlangani sezilib turibdi!',
-        comment_ru: 'Доставка заняла всего 25 минут, курьер очень вежливый. Сразу чувствуется, что тандыр лаваш приготовлен в настоящем тандыре!',
-        comment_en: 'Delivery arrived in just 25 minutes, courier was very polite. You can really tell the tandir lavash was baked in a real tandir!'
+        comment: 'Yetkazib berish 25 daqiqada yetib keldi, kuryer ham xushmuomala. 4 Pishloq pitssasi haqiqiy italyan retseptida pishirilgan!',
+        comment_ru: 'Доставка заняла всего 25 минут, курьер очень вежливый. Пицца 4 Сыра приготовлена по настоящему итальянскому рецепту!',
+        comment_en: 'Delivery arrived in just 25 minutes, courier was very polite. Four Cheese pizza tastes genuinely Italian!'
       },
       {
         id: 'rev_4',
@@ -1887,17 +1887,17 @@
         location_ru: 'Массив Университет',
         location_en: 'University area',
         rating: 5,
-        photo: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80',
-        ordered: 'Darxan Cheese Burger 🧀',
+        photo: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80',
+        ordered: 'Roma Maxsus Go\'shtli 🥩',
         date: '3 kun oldin',
         date_ru: '3 дня назад',
         date_en: '3 days ago',
         badge: 'Tasdiqlangan xarid ✔️',
         badge_ru: 'Проверенная покупка ✔️',
         badge_en: 'Verified purchase ✔️',
-        comment: 'Pishloqlari erib turgan double chizburger — haqiqiy tavsiya qiladigan taom! Narxi ham sifatiga 100% yarashadi, 5 yulduz!',
-        comment_ru: 'Двойной чизбургер с тающим сыром — то, что я искренне рекомендую! Цена полностью соответствует качеству, 5 звезд!',
-        comment_en: 'The double cheeseburger with melting cheddar is definitely worth recommending! 100% worth the price, 5 stars!'
+        comment: 'Go\'shtli pitssaning masalliqlari juda ko\'p va mazali! Narxi ham sifatiga 100% yarashadi, 5 yulduz!',
+        comment_ru: 'В Мясной пицце очень много начинки и невероятный вкус! Цена полностью соответствует качеству, 5 звезд!',
+        comment_en: 'The Meat Special pizza has generous toppings and amazing flavor! 100% worth the price, 5 stars!'
       },
       {
         id: 'rev_5',
@@ -1908,16 +1908,16 @@
         location_en: 'Kogon road',
         rating: 5,
         photo: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80',
-        ordered: 'Karsildoq Fri va Strips 🍗',
+        ordered: 'Karsildoq Fri va Naggets 🍗',
         date: '4 kun oldin',
         date_ru: '4 дня назад',
         date_en: '4 days ago',
         badge: 'Tasdiqlangan xarid ✔️',
         badge_ru: 'Проверенная покупка ✔️',
         badge_en: 'Verified purchase ✔️',
-        comment: 'Tovuq stripslari juda karsildoq va sersuv pishgan. Maxsus pishloqli sousi bilan judayam mos tushdi. Doimiy mijozingizman!',
-        comment_ru: 'Куриные стрипсы невероятно хрустящие и сочные внутри. Отлично сочетаются с фирменным сырным соусом. Ваш постоянный клиент!',
-        comment_en: 'Chicken strips are so crispy on the outside and juicy inside. Perfect pairing with the special cheese sauce. A loyal customer!'
+        comment: 'Tovuq naggetslari va fri juda karsildoq pishgan. Sarimsoqli sousi bilan judayam mos tushdi. Doimiy mijozingizman!',
+        comment_ru: 'Куриные наггетсы и фри невероятно хрустящие. Отлично сочетаются с чесночным соусом. Ваш постоянный клиент!',
+        comment_en: 'Chicken nuggets and fries are super crispy. Perfect pairing with the garlic sauce. A loyal customer!'
       },
       {
         id: 'rev_6',
@@ -1927,17 +1927,17 @@
         location_ru: 'г. Бухара, Шарк-1',
         location_en: 'Bukhara, Sharq-1',
         rating: 5,
-        photo: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
-        ordered: 'Katta Aksiya: 2 ta Chizburger 🔥',
+        photo: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=600&q=80',
+        ordered: 'Roma Katta Bazm Kombo 🎉',
         date: '5 kun oldin',
         date_ru: '5 дней назад',
         date_en: '5 days ago',
         badge: 'Tasdiqlangan xarid ✔️',
         badge_ru: 'Проверенная покупка ✔️',
         badge_en: 'Verified purchase ✔️',
-        comment: 'Katta aksiya orqali 2 ta burger oldik, ikkinchisi 50% chegirmada keldi. Ta\'mi zo\'r, do\'stlarimga ham tavsiya qildim!',
-        comment_ru: 'Взяли 2 бургера по акции, второй со скидкой 50%. Вкус потрясающий, порекомендовала всем друзьям!',
-        comment_en: 'Got 2 burgers with the promo deal, second one at 50% off. Tastes fantastic, recommended to all my friends!'
+        comment: 'Dugonalarim bilan 3 ta katta pitssa kombosini oldik, issiq va tezkor yetkazib berishdi. Hammaga tavsiya qilaman!',
+        comment_ru: 'Взяли с подругами большое комбо из 3 пицц, доставили горячим и очень быстро. Всем рекомендую!',
+        comment_en: 'Ordered the 3-pizza party combo with friends, delivered hot and fast. Recommended to everyone!'
       }
     ];
 
@@ -2395,8 +2395,8 @@
     }
 
     // ─── Main Application ──────────────────────────────────────────────
-    function DarxanMiniApp() {
-      const storagePhoneKey = `darxan_phone_${initialUid || 'guest'}`;
+    function RomaPizzaMiniApp() {
+      const storagePhoneKey = `roma_phone_${initialUid || 'guest'}`;
       const initialSavedPhone =
         localStorage.getItem(storagePhoneKey) || localStorage.getItem('user_phone') || '';
       const initialSavedDigits = (() => {
@@ -2489,17 +2489,17 @@
       const [favorites, setFavorites] = useState(new Set());
       const [userProfile, setUserProfile] = useState({
         id: initialUid,
-        name: tg?.initDataUnsafe?.user?.first_name || 'Гость Darxan',
+        name: tg?.initDataUnsafe?.user?.first_name || 'Гость Roma Pizza',
         phone: hasInitialSavedPhone ? `+998 ${formatUzPhone(initialSavedDigits)}` : '',
         is_admin: false,
       });
 
       // iOS Profile Sheet Modals & Settings State
       const [activeProfileModal, setActiveProfileModal] = useState(null); // 'personal' | 'addresses' | 'payments' | 'branches' | 'settings' | 'logout' | 'auth'
-      const [tempProfileName, setTempProfileName] = useState(tg?.initDataUnsafe?.user?.first_name || 'Darxan Mijoz');
+      const [tempProfileName, setTempProfileName] = useState(tg?.initDataUnsafe?.user?.first_name || 'Roma Pizza Mijoz');
       const [savedAddresses, setSavedAddresses] = useState(() => {
         try {
-          const raw = localStorage.getItem(`darxan_addresses_${initialUid || 'guest'}`);
+          const raw = localStorage.getItem(`roma_addresses_${initialUid || 'guest'}`);
           if (raw) return JSON.parse(raw);
           return [
             { id: 'addr_1', name: 'Uy', address: "Abu Ali ibn Sino ko'chasi, 24-uy" },
@@ -2518,7 +2518,7 @@
       const saveAddressesToStorage = (newList) => {
         setSavedAddresses(newList);
         try {
-          localStorage.setItem(`darxan_addresses_${initialUid || 'guest'}`, JSON.stringify(newList));
+          localStorage.setItem(`roma_addresses_${initialUid || 'guest'}`, JSON.stringify(newList));
         } catch(e) {}
       };
 
@@ -2536,12 +2536,12 @@
           } catch(e) {}
         })();
       }, []);
-      const ordersStorageKey = `darxan_orders_${initialUid || 'guest'}`;
+      const ordersStorageKey = `roma_orders_${initialUid || 'guest'}`;
       const [orders, setOrders] = useState(() => {
         try {
           const raw =
             localStorage.getItem(ordersStorageKey) ||
-            localStorage.getItem('darxan_orders_history') ||
+            localStorage.getItem('roma_orders_history') ||
             '[]';
           const parsed = JSON.parse(raw);
           return Array.isArray(parsed) ? parsed : [];
@@ -2555,7 +2555,7 @@
           try {
             const serialized = JSON.stringify(ordersList);
             localStorage.setItem(ordersStorageKey, serialized);
-            localStorage.setItem('darxan_orders_history', serialized);
+            localStorage.setItem('roma_orders_history', serialized);
           } catch (e) {}
         },
         [ordersStorageKey]
@@ -2728,7 +2728,7 @@
             }
           } catch (e) {}
 
-          // Aksiya bannerlari va @darxan_burger Instagram Stories / Reels yuklash
+          // Aksiya bannerlari va @romapizza_bukhara Stories / Reels yuklash
           try {
             const pRes = await fetch(`${API_BASE}/api/promo-stories`);
             if (pRes.ok) {
@@ -3242,13 +3242,13 @@
               <div className="flex items-center gap-2.5">
                 <img
                   src="/webapp/logo.jpg"
-                  alt="Darxan Burger"
+                  alt="Roma Pizza"
                   className="w-10 h-10 rounded-full object-cover shadow-[0_4px_12px_rgba(229,9,20,0.3)] ring-1 ring-[#E50914]/20 shrink-0 bg-[#E50914]"
                 />
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="font-extrabold text-[15px] tracking-tight text-neutral-900">
-                      Darxan Burger
+                      Roma Pizza
                     </span>
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   </div>
@@ -3641,10 +3641,10 @@
                 {/* Footer Brand Info */}
                 <div className="text-center pt-2 pb-4 space-y-1">
                   <p className="text-xs font-bold text-neutral-400">
-                    Darxan Burger Bukhara • v32.0
+                    Roma Pizza Bukhara • v34.0
                   </p>
                   <p className="text-[11px] text-neutral-400">
-                    Mazali burgerlar va tandir lavashlar tezkor yetkazib berish
+                    Issiq italyan pitssalari va kombo to'plamlar tezkor yetkazib berish
                   </p>
                 </div>
               </div>
@@ -3780,7 +3780,7 @@
                               {getItemName(product, lang)}
                             </h4>
                             <p className="text-[11px] text-neutral-400 line-clamp-2 mt-0.5">
-                              {getItemDesc(product, lang) || 'Darxan Burger'}
+                              {getItemDesc(product, lang) || 'Roma Pizza'}
                             </p>
                           </div>
 
@@ -4586,7 +4586,7 @@
               review={selectedReview}
               onClose={() => setSelectedReview(null)}
               onOrderDish={(rev) => {
-                const found = products.find(p => p.name && (p.name.toLowerCase().includes('burger') || p.name.toLowerCase().includes('lavash')));
+                const found = products.find(p => p.name && (p.name.toLowerCase().includes('pizza') || p.name.toLowerCase().includes('pitssa') || p.name.toLowerCase().includes('pepperoni')));
                 if (found) {
                   addToCart(found);
                 } else if (promoBanners && promoBanners[0] && promoBanners[0].product) {
@@ -4667,7 +4667,7 @@
 
                       <div className="p-3 rounded-2xl bg-neutral-50 border border-neutral-100 text-xs text-neutral-500 space-y-1">
                         <div>Telegram ID: <b>{userProfile.id || initialUid || 'Nomaʼlum'}</b></div>
-                        <div>Foydalanuvchi: <b>@{tg?.initDataUnsafe?.user?.username || 'darxan_client'}</b></div>
+                        <div>Foydalanuvchi: <b>@{tg?.initDataUnsafe?.user?.username || 'romapizza_client'}</b></div>
                       </div>
 
                       <button
@@ -4949,7 +4949,7 @@
                         : [
                             {
                               id: 1,
-                              name: 'Darxan Burger — Abu Ali ibn Sino',
+                              name: 'Roma Pizza — Buxoro Markaz',
                               address: "Buxoro sh., Abu Ali ibn Sino ko'chasi, 24-uy",
                               phone: '+998 90 123 45 67',
                               hours: '09:00 - 02:00',
@@ -4958,7 +4958,7 @@
                             },
                             {
                               id: 2,
-                              name: 'Darxan Burger — 5-Mikrorayon',
+                              name: 'Roma Pizza — 5-Mikrorayon',
                               address: "Buxoro sh., 5-mikrorayon, 12-bino",
                               phone: '+998 90 765 43 21',
                               hours: '10:00 - 00:00',
@@ -5347,7 +5347,7 @@
     }
 
     const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<DarxanMiniApp />);
+    root.render(<RomaPizzaMiniApp />);
   </script>
 </body>
 </html>

@@ -21,7 +21,7 @@ from keyboards.admin_keyboard import (
 )
 from utils.states import (
     AdminStates, AddProductStates, AdminProductStates, PromoCodeStates,
-    AdminStoryStates, AdminBannerStates
+    AdminStoryStates, AdminBannerStates, AdminRomaDraftStates
 )
 from utils.instagram_sync import (
     get_all_stories, get_story_by_id, add_story, update_story,
@@ -80,7 +80,7 @@ async def _build_admin_dashboard_text() -> str:
     time_str, cafe_badge = _uz_now_str()
 
     return (
-        f"👑 <b>DARXAN BURGER — ADMIN BOSHQARUV MARKAZI</b>\n"
+        f"👑 <b>ROMA PIZZA — ADMIN BOSHQARUV MARKAZI</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
         f"🕒 Toshkent vaqti: <b>{time_str}</b> | {cafe_badge}\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n\n"
@@ -111,6 +111,10 @@ def _get_admin_dashboard_inline() -> InlineKeyboardMarkup:
     markup.add(
         InlineKeyboardButton("🎬 Stories & Reels boshqaruvi", callback_data="adm_stories_menu"),
         InlineKeyboardButton("🎲 Tezkor VIP Promo", callback_data="promo_random"),
+    )
+    markup.add(
+        InlineKeyboardButton("🔄 @romapizza_bukhara dan sinxronlash", callback_data="adm_roma_sync"),
+        InlineKeyboardButton("📋 Kutilayotgan importlar (Draft)", callback_data="adm_roma_drafts"),
     )
     markup.add(
         InlineKeyboardButton("🔄 Panelni yangilash", callback_data="adm_dash_refresh"),
@@ -225,7 +229,7 @@ async def _build_creative_stats_text() -> tuple:
     comp_bar = _progress_bar(comp_cnt, max(1, orders_count), 10)
 
     text = (
-        f"📊 <b>DARXAN BURGER — BIZNES ANALITIKA MARKAZI</b>\n"
+        f"📊 <b>ROMA PIZZA — BIZNES ANALITIKA MARKAZI</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
         f"👥 Jami mijozlar: <b>{users_count:,} nafar</b>\n"
         f"📦 Jami buyurtmalar: <b>{orders_count:,} ta</b>\n"
@@ -329,7 +333,7 @@ async def start_broadcast(message: types.Message):
     markup.add(InlineKeyboardButton("❌ Bekor qilish", callback_data="adm_bcast_cancel"))
 
     await message.answer(
-        f"📢 <b>DARXAN BURGER — MARKETING VA E'LONLAR STUDIYASI</b>\n"
+        f"📢 <b>ROMA PIZZA — MARKETING VA E'LONLAR STUDIYASI</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
         f"👥 Qabul qiluvchilar auditoriyasi: <b>{users_count} nafar mijoz</b>\n\n"
         f"✨ <b>Qo'llab-quvvatlanadigan formatlar:</b>\n"
@@ -729,7 +733,7 @@ async def admin_addprod_category(call: types.CallbackQuery, state: FSMContext):
         "➕ <b>YANGI TAOM KONSTRUKTORI</b>\n"
         "<code>[████░░░░░░] 2/5 qadam</code>\n"
         "━━━━━━━━━━━━━━━━━━━━━━\n"
-        "✍️ <b>2-qadam:</b> Mahsulotning <b>nomini</b> yozing (masalan: <i>Double Darxan Burger</i>):\n\n"
+        "✍️ <b>2-qadam:</b> Mahsulotning <b>nomini</b> yozing (masalan: <i>Double Roma Pizza</i>):\n\n"
         "<i>Bekor qilish uchun: /bekor</i>",
         parse_mode="HTML"
     )
@@ -1109,7 +1113,7 @@ async def _build_promo_list_view():
 
     if not codes:
         text = (
-            "🎟 <b>DARXAN BURGER — PROMOKODLAR VA AKSIYALAR MARKAZI</b>\n"
+            "🎟 <b>ROMA PIZZA — PROMOKODLAR VA AKSIYALAR MARKAZI</b>\n"
             "━━━━━━━━━━━━━━━━━━━━━━\n"
             "📭 <i>Hozircha promokodlar yaratilmagan.</i>\n\n"
             "💡 Mijozlarni jalb qilish uchun yangi promokod yarating yoki 1 bosishda VIP kupon generatsiya qiling!"
@@ -1168,7 +1172,7 @@ async def admin_promo_list(message: types.Message):
 async def admin_promo_random_cb(call: types.CallbackQuery):
     if not _is_admin(call.from_user.id):
         return
-    prefixes = ["DARXAN", "BURGER", "VIP", "COMBO", "HOT"]
+    prefixes = ["ROMA", "PIZZA", "VIP", "COMBO", "HOT"]
     pct = random.choice([15, 20, 25])
     code = f"{random.choice(prefixes)}{pct}"
     await create_promo_code(code, pct, max_uses=50)
@@ -1214,7 +1218,7 @@ async def admin_promo_announce_cb(call: types.CallbackQuery):
     limit_str = f"Faqat dastlabki <b>{max_u} ta</b> buyurtma uchun!" if max_u > 0 else "Barcha mijozlarimiz uchun amal qiladi!"
 
     promo_ad = (
-        f"🔥 <b>DARXAN BURGERDAN MAXSUS AKSIYA!</b> 🍔\n\n"
+        f"🔥 <b>ROMA PIZZADAN MAXSUS AKSIYA!</b> 🍕\n\n"
         f"Sevimli burgerlaringizga <b>{pct}% CHEGIRMA</b> e'lon qilamiz! 🎉\n\n"
         f"🎟 Maxsus promokod: <code>{code}</code>\n"
         f"⏳ {limit_str}\n\n"
@@ -1239,7 +1243,7 @@ async def admin_promo_create_start(call: types.CallbackQuery, state: FSMContext)
     await call.message.answer(
         "🎟 <b>YANGI PROMOKOD YARATISH (1/3)</b>\n"
         "━━━━━━━━━━━━━━━━━━━━━━\n"
-        "Promokod nomini yozing (masalan: <code>DARXAN25</code> yoki <code>BAHOR20</code>):\n\n"
+        "Promokod nomini yozing (masalan: <code>ROMA25</code> yoki <code>BAHOR20</code>):\n\n"
         "<i>Bekor qilish uchun: /bekor</i>",
         parse_mode="HTML"
     )
@@ -1417,7 +1421,7 @@ async def _send_csv_report(target_message: types.Message, period: str = "all"):
 
     csv_bytes = output.getvalue().encode('utf-8-sig')
     doc = io.BytesIO(csv_bytes)
-    doc.name = f"darxan_buyurtmalar_{period}_{now_date.isoformat()}.csv"
+    doc.name = f"roma_buyurtmalar_{period}_{now_date.isoformat()}.csv"
 
     period_names = {
         "today": "Bugungi kun",
@@ -1426,7 +1430,7 @@ async def _send_csv_report(target_message: types.Message, period: str = "all"):
     }
 
     caption = (
-        f"📥 <b>DARXAN BURGER — BUXGALTERIYA HISOBOTI (CSV)</b>\n"
+        f"📥 <b>ROMA PIZZA — BUXGALTERIYA HISOBOTI (CSV)</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
         f"🗓 Davr: <b>{period_names.get(period, 'Barchasi')}</b>\n"
         f"📦 Jami buyurtmalar: <b>{len(filtered)} ta</b>\n"
@@ -1467,10 +1471,10 @@ async def admin_csv_export_cb(call: types.CallbackQuery):
                 str(ud.get("created_at") or "")[:16],
             ])
         doc = io.BytesIO(output.getvalue().encode("utf-8-sig"))
-        doc.name = f"darxan_mijozlar_{date.today().isoformat()}.csv"
+        doc.name = f"roma_mijozlar_{date.today().isoformat()}.csv"
         await call.message.answer_document(
             doc,
-            caption=f"👥 <b>Darxan Burger — Mijozlar bazasi</b>\nJami: <b>{len(users)} nafar</b> mijoz",
+            caption=f"👥 <b>Roma Pizza — Mijozlar bazasi</b>\nJami: <b>{len(users)} nafar</b> mijoz",
             parse_mode="HTML"
         )
         await call.answer("👥 Mijozlar bazasi yuklandi!")
@@ -1739,21 +1743,21 @@ async def delivery_start_callback(call: types.CallbackQuery):
         if user_lang == "ru":
             customer_msg = (
                 f"🍽🔥 <b>Отличная новость! Заказ #{order_id} готов!</b>\n\n"
-                f"✨ Ваши горячие и ароматные блюда от <b>Darxan Burger</b> готовы и уже подаются к вашему столу!\n\n"
+                f"✨ Ваши горячие и ароматные блюда от <b>Roma Pizza</b> готовы и уже подаются к вашему столу!\n\n"
                 f"🪑 <b>Стол:</b> {address}\n\n"
                 f"😋 <i>Приятного аппетита!</i> 🍔"
             )
         elif user_lang == "en":
             customer_msg = (
                 f"🍽🔥 <b>Great news! Order #{order_id} is ready!</b>\n\n"
-                f"✨ Your hot and delicious <b>Darxan Burger</b> meal is ready and being served to your table!\n\n"
+                f"✨ Your hot and delicious <b>Roma Pizza</b> meal is ready and being served to your table!\n\n"
                 f"🪑 <b>Table:</b> {address}\n\n"
                 f"😋 <i>Bon appétit!</i> 🍔"
             )
         else:
             customer_msg = (
                 f"🍽🔥 <b>Suyunchi! Buyurtma #{order_id} tayyor bo'ldi!</b>\n\n"
-                f"✨ Issiqqina va xushbo'y <b>Darxan Burger</b> taomlaringiz tayyorlandi "
+                f"✨ Issiqqina va xushbo'y <b>Roma Pizza</b> taomlaringiz tayyorlandi "
                 f"va stolingizga olib kelinmoqda! 🚀\n\n"
                 f"🪑 <b>Stol:</b> {address}\n\n"
                 f"😋 <i>Yoqimli ishtaha tilaymiz!</i> 🍔"
@@ -1762,7 +1766,7 @@ async def delivery_start_callback(call: types.CallbackQuery):
         if user_lang == "ru":
             customer_msg = (
                 f"🛵💨 <b>Отличная новость! Заказ #{order_id} уже в пути!</b>\n\n"
-                f"🔥 Ваши горячие и ароматные блюда от <b>Darxan Burger</b> бережно упакованы в термосумку, "
+                f"🔥 Ваши горячие и ароматные блюда от <b>Roma Pizza</b> бережно упакованы в термосумку, "
                 f"и наш курьер уже мчится к вам! 🚀\n\n"
                 f"📍 <b>Адрес доставки:</b> {address}"
                 f"{courier_phone_line}\n\n"
@@ -1771,7 +1775,7 @@ async def delivery_start_callback(call: types.CallbackQuery):
         elif user_lang == "en":
             customer_msg = (
                 f"🛵💨 <b>Great news! Order #{order_id} is on the way!</b>\n\n"
-                f"🔥 Your hot and delicious <b>Darxan Burger</b> meal is packed in a thermal bag "
+                f"🔥 Your hot and delicious <b>Roma Pizza</b> meal is packed in a thermal bag "
                 f"and our courier is heading straight to you! 🚀\n\n"
                 f"📍 <b>Address:</b> {address}"
                 f"{courier_phone_line}\n\n"
@@ -1780,7 +1784,7 @@ async def delivery_start_callback(call: types.CallbackQuery):
         else:
             customer_msg = (
                 f"🛵💨 <b>Suyunchi! Buyurtma #{order_id} yo'lga chiqdi!</b>\n\n"
-                f"🔥 Issiqqina va xushbo'y <b>Darxan Burger</b> taomlaringiz maxsus termo-qopga joylandi "
+                f"🔥 Issiqqina va xushbo'y <b>Roma Pizza</b> taomlaringiz maxsus termo-qopga joylandi "
                 f"va chaqqon kuryerimiz siz tomonga uchib ketmoqda! 🚀\n\n"
                 f"📍 <b>Manzil:</b> {address}"
                 f"{courier_phone_line}\n\n"
@@ -1874,21 +1878,21 @@ async def delivery_finish_callback(call: types.CallbackQuery):
     if user_lang == "ru":
         customer_msg = (
             f"🎉🍔 <b>Заказ #{order_id} успешно доставлен!</b>\n\n"
-            f"💖 От всей души благодарим вас за выбор <b>Darxan Burger</b>!\n"
+            f"💖 От всей души благодарим вас за выбор <b>Roma Pizza</b>!\n"
             f"😋 Надеемся, наши горячие блюда подарят вам отличное настроение. <b>Приятного аппетита!</b> ✨\n\n"
             f"🔄 <i>Будем рады видеть вас снова!</i> ❤️"
         )
     elif user_lang == "en":
         customer_msg = (
             f"🎉🍔 <b>Order #{order_id} has been delivered!</b>\n\n"
-            f"💖 Thank you so much for choosing <b>Darxan Burger</b>!\n"
+            f"💖 Thank you so much for choosing <b>Roma Pizza</b>!\n"
             f"😋 We hope you enjoy your meal. <b>Bon appétit!</b> ✨\n\n"
             f"🔄 <i>We look forward to serving you again soon!</i> ❤️"
         )
     else:
         customer_msg = (
             f"🎉🍔 <b>Buyurtma #{order_id} muvaffaqiyatli yetkazildi!</b>\n\n"
-            f"💖 <b>Darxan Burger</b>ni tanlaganingiz uchun chin qalbimizdan rahmat!\n"
+            f"💖 <b>Roma Pizza</b>ni tanlaganingiz uchun chin qalbimizdan rahmat!\n"
             f"😋 Issiqqina taomlarimiz sizga va yaqinlaringizga manzur bo'ladi degan umiddamiz. "
             f"<b>Yoqimli ishtaha tilaymiz!</b> ✨\n\n"
             f"🔄 <i>Yana shunday mazali lahzalar uchun sizni doim kutib qolamiz!</i> ❤️"
@@ -2088,7 +2092,7 @@ async def admin_story_media_receive(message: types.Message, state: FSMContext):
     await message.answer(
         "✅ Media qabul qilindi!\n\n"
         "Endi Story/Reels uchun <b>Sarlavha (Title)</b> kiriting:\n"
-        "<i>Masalan: 🍔 Shirali Darxan Burger yoki 🌯 Issiq Tandir Lavash</i>",
+        "<i>Masalan: 🍔 Shirali Roma Pizza yoki 🌯 Issiq Tandir Lavash</i>",
         reply_markup=markup,
         parse_mode="HTML"
     )
@@ -2136,7 +2140,7 @@ async def admin_story_quickbadge_cb(call: types.CallbackQuery, state: FSMContext
     await call.message.edit_text(
         f"✅ Nishon: <b>{badge}</b>\n\n"
         f"Endi Story/Reels ochilganda pastda chiqadigan <b>Tavsif (Caption)</b> matnini kiriting:\n"
-        f"<i>(Masalan: Olovda pishgan ikki qavatli mol go'shti va maxsus Darxan sousi!)</i>",
+        f"<i>(Masalan: Olovli pechda pishgan yupqa xamir va cho'ziluvchan motsarella!)</i>",
         parse_mode="HTML"
     )
     await call.answer()
@@ -2153,7 +2157,7 @@ async def admin_story_badge_receive(message: types.Message, state: FSMContext):
     await message.answer(
         f"✅ Nishon: <b>{badge}</b>\n\n"
         f"Endi Story/Reels ochilganda pastda chiqadigan <b>Tavsif (Caption)</b> matnini kiriting:\n"
-        f"<i>(Masalan: Olovda pishgan ikki qavatli mol go'shti va maxsus Darxan sousi!)</i>",
+        f"<i>(Masalan: Olovli pechda pishgan yupqa xamir va cho'ziluvchan motsarella!)</i>",
         parse_mode="HTML"
     )
 
@@ -2169,13 +2173,13 @@ async def admin_story_caption_receive(message: types.Message, state: FSMContext)
     new_story = {
         "id": f"st_{int(time.time())}",
         "type": data.get("st_type", "image"),
-        "title": data.get("title", "Darxan Burger"),
-        "title_ru": data.get("title", "Darxan Burger"),
-        "title_en": data.get("title", "Darxan Burger"),
+        "title": data.get("title", "Roma Pizza"),
+        "title_ru": data.get("title", "Roma Pizza"),
+        "title_en": data.get("title", "Roma Pizza"),
         "badge": data.get("badge", "🔥 Xit"),
         "badge_ru": data.get("badge", "🔥 Хит"),
         "badge_en": data.get("badge", "🔥 Hit"),
-        "author": "darxan_burger",
+        "author": "romapizza_bukhara",
         "avatar": "/webapp/logo.jpg",
         "thumbnail": data.get("thumbnail_url", ""),
         "media_url": data.get("media_url", ""),
@@ -2489,6 +2493,139 @@ async def admin_banner_del_confirm_cb(call: types.CallbackQuery):
 # HANDLERLARNI RO'YXATDAN O'TKAZISH
 # ══════════════════════════════════════════════════════════════════════
 
+# ══════════════════════════════════════════════════════════════════════
+# 11. @romapizza_bukhara KANAL SINXRONIZATSIYASI & DRAFT BOSHQARUVI
+# ══════════════════════════════════════════════════════════════════════
+
+async def admin_roma_sync_cb(callback: types.CallbackQuery):
+    if not _is_admin(callback.from_user.id):
+        await callback.answer("❌ Ruxsat yo'q", show_alert=True)
+        return
+    await callback.answer("🔄 @romapizza_bukhara sinxronlanmoqda...", show_alert=False)
+    status_msg = await callback.message.answer("⏳ <b>@romapizza_bukhara</b> kanalidan menyu yuklanmoqda...", parse_mode="HTML")
+    try:
+        from utils.sync_service import sync_roma_channel
+        res = await sync_roma_channel(limit=100)
+        text = (
+            f"✅ <b>@romapizza_bukhara sinxronizatsiyasi yakunlandi!</b>\n"
+            f"━━━━━━━━━━━━━━━━━━━━━━\n"
+            f"📡 Rejim: <code>{res.get('mode')}</code>\n"
+            f"🔍 Skaner qilindi: <b>{res.get('scanned', 0)} ta</b>\n"
+            f"🆕 Yangi qo'shildi: <b>{res.get('added', 0)} ta</b>\n"
+            f"♻️ Yangilandi: <b>{res.get('updated', 0)} ta</b>\n"
+            f"📋 Draft (narxsiz): <b>{res.get('drafts', 0)} ta</b>\n"
+            f"⏭ O'zgarmagan: <b>{res.get('skipped', 0)} ta</b>"
+        )
+        kb = InlineKeyboardMarkup().add(
+            InlineKeyboardButton("📋 Draftlarni ko'rish", callback_data="adm_roma_drafts"),
+            InlineKeyboardButton("🔙 Dashboard", callback_data="adm_dash_refresh"),
+        )
+        await status_msg.edit_text(text, reply_markup=kb, parse_mode="HTML")
+    except Exception as e:
+        logging.error(f"admin_roma_sync_cb xatosi: {e}", exc_info=True)
+        await status_msg.edit_text(f"⚠️ Sinxronlashda xatolik: <code>{e}</code>", parse_mode="HTML")
+
+
+async def admin_roma_drafts_cb(callback: types.CallbackQuery):
+    if not _is_admin(callback.from_user.id):
+        await callback.answer("❌ Ruxsat yo'q", show_alert=True)
+        return
+    await callback.answer()
+    from utils.sync_service import get_draft_products
+    drafts = await get_draft_products(limit=15)
+    if not drafts:
+        await callback.message.answer(
+            "✅ <b>Kutilayotgan importlar (Draft) yo'q!</b>\nBarcha postlar tasdiqlangan yoki tozalangan.",
+            parse_mode="HTML",
+        )
+        return
+
+    await callback.message.answer(
+        f"📋 <b>Kutilayotgan importlar (Draft): {len(drafts)} ta</b>\n"
+        f"<i>Narxi noaniq yoki tasdiqlanmagan postlarni 1 bosishda tasdiqlang:</i>",
+        parse_mode="HTML",
+    )
+    for d in drafts[:10]:
+        pid = d["id"]
+        price_str = f"{int(d.get('price') or 0):,} so'm" if (d.get("price") or 0) > 0 else "❌ Narxsiz"
+        desc = (d.get("description") or "")[:180]
+        kb = InlineKeyboardMarkup(row_width=2)
+        if (d.get("price") or 0) > 0:
+            kb.add(InlineKeyboardButton("✅ Tasdiqlash", callback_data=f"adm_draft_ok_{pid}"))
+        kb.add(
+            InlineKeyboardButton("💰 Narx kiritish", callback_data=f"adm_draft_price_{pid}"),
+            InlineKeyboardButton("🗑 O'chirish", callback_data=f"adm_draft_del_{pid}"),
+        )
+        await callback.message.answer(
+            f"📌 <b>{d['name']}</b> (ID: <code>{pid}</code>)\n"
+            f"💵 Narx: <b>{price_str}</b>\n"
+            f"📝 {desc or 'Tavsif yo‘q'}",
+            reply_markup=kb,
+            parse_mode="HTML",
+        )
+
+
+async def admin_draft_approve_cb(callback: types.CallbackQuery):
+    if not _is_admin(callback.from_user.id):
+        await callback.answer("❌ Ruxsat yo'q", show_alert=True)
+        return
+    pid = int(callback.data.split("_")[-1])
+    from utils.sync_service import approve_draft_product
+    await approve_draft_product(pid)
+    await callback.answer("✅ Menyu katalogiga qo'shildi!")
+    await callback.message.edit_text(f"✅ Mahsulot (ID: <code>{pid}</code>) tasdiqlandi va faollashtirildi!", parse_mode="HTML")
+
+
+async def admin_draft_delete_cb(callback: types.CallbackQuery):
+    if not _is_admin(callback.from_user.id):
+        await callback.answer("❌ Ruxsat yo'q", show_alert=True)
+        return
+    pid = int(callback.data.split("_")[-1])
+    from utils.sync_service import delete_draft_product
+    await delete_draft_product(pid)
+    await callback.answer("🗑 O'chirildi!")
+    await callback.message.edit_text(f"🗑 Draft (ID: <code>{pid}</code>) o'chirildi.", parse_mode="HTML")
+
+
+async def admin_draft_price_start_cb(callback: types.CallbackQuery, state: FSMContext):
+    if not _is_admin(callback.from_user.id):
+        await callback.answer("❌ Ruxsat yo'q", show_alert=True)
+        return
+    pid = int(callback.data.split("_")[-1])
+    await state.update_data(draft_product_id=pid)
+    await AdminRomaDraftStates.waiting_draft_price.set()
+    await callback.answer()
+    await callback.message.answer(
+        f"💰 Mahsulot (ID: <code>{pid}</code>) uchun narxni so'mda yozing (masalan: <code>69000</code>):\n"
+        f"<i>Bekor qilish uchun /bekor yozing</i>",
+        parse_mode="HTML",
+    )
+
+
+async def admin_draft_price_receive(message: types.Message, state: FSMContext):
+    if not _is_admin(message.from_user.id):
+        return
+    txt = (message.text or "").strip()
+    if txt.lower() in ("/bekor", "/cancel"):
+        await state.finish()
+        await message.answer("❌ Bekor qilindi.")
+        return
+    digits = "".join(ch for ch in txt if ch.isdigit())
+    if not digits or int(digits) <= 0:
+        await message.answer("⚠️ Iltimos, to'g'ri narx kiriting (masalan: <code>69000</code>):", parse_mode="HTML")
+        return
+    price = int(digits)
+    data = await state.get_data()
+    pid = int(data.get("draft_product_id"))
+    from utils.sync_service import approve_draft_product
+    await approve_draft_product(pid, new_price=price)
+    await state.finish()
+    await message.answer(
+        f"✅ Mahsulot (ID: <code>{pid}</code>) <b>{price:,} so'm</b> narx bilan faollashtirildi!",
+        parse_mode="HTML",
+    )
+
+
 def register_admin_handlers(dp: Dispatcher):
     _STATS_TEXTS   = ["📊 Statistika", "📊 Статистика", "📊 Statistics"]
     _BCAST_TEXTS   = ["📢 Xabar tarqatish", "📢 Рассылка", "📢 Broadcast"]
@@ -2635,3 +2772,11 @@ def register_admin_handlers(dp: Dispatcher):
     dp.register_callback_query_handler(admin_banners_menu_cb, text="adm_bn_menu", state="*")
     dp.register_callback_query_handler(admin_banner_del_ask_cb, lambda c: c.data and c.data.startswith("adm_bn_delask_"), state="*")
     dp.register_callback_query_handler(admin_banner_del_confirm_cb, lambda c: c.data and c.data.startswith("adm_bn_delok_"), state="*")
+
+    # @romapizza_bukhara sinxronizatsiya va Draft boshqaruvi
+    dp.register_callback_query_handler(admin_roma_sync_cb, text="adm_roma_sync", state="*")
+    dp.register_callback_query_handler(admin_roma_drafts_cb, text="adm_roma_drafts", state="*")
+    dp.register_callback_query_handler(admin_draft_approve_cb, lambda c: c.data and c.data.startswith("adm_draft_ok_"), state="*")
+    dp.register_callback_query_handler(admin_draft_delete_cb, lambda c: c.data and c.data.startswith("adm_draft_del_"), state="*")
+    dp.register_callback_query_handler(admin_draft_price_start_cb, lambda c: c.data and c.data.startswith("adm_draft_price_"), state="*")
+    dp.register_message_handler(admin_draft_price_receive, state=AdminRomaDraftStates.waiting_draft_price)

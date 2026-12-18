@@ -31,6 +31,12 @@ async def init_database():
             "ALTER TABLE orders ADD COLUMN branch_id INTEGER",
             "ALTER TABLE orders ADD COLUMN branch_name VARCHAR(150)",
             "ALTER TABLE orders ADD COLUMN distance_km FLOAT",
+            # Telegram kanal parser & deduplikatsiya ustunlari
+            "ALTER TABLE products ADD COLUMN source_channel VARCHAR(120)",
+            "ALTER TABLE products ADD COLUMN source_message_id BIGINT",
+            "ALTER TABLE products ADD COLUMN content_hash VARCHAR(64)",
+            "ALTER TABLE products ADD COLUMN variants_json TEXT",
+            "ALTER TABLE products ADD COLUMN media_type VARCHAR(20)",
         ]:
             try:
                 await conn.execute(alter)

@@ -87,3 +87,7 @@ class AdminBannerStates(StatesGroup):
     waiting_subtitle = State()
     waiting_badge    = State()
     waiting_price    = State()
+
+
+class AdminRomaDraftStates(StatesGroup):
+    waiting_draft_price = State()

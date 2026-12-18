@@ -130,7 +130,7 @@ if __name__ == '__main__':
 
     # ── Health check web server ──────────────────────────────────────
     async def health_check(request):
-        return web.Response(text="OK — Darxan Burger Bot is running! 🍔")
+        return web.Response(text="OK — Roma Pizza Bot is running! 🍕")
 
     # ── REST API: WebApp uchun menyu ma'lumotlari ──────────────────
     async def api_menu_handler(request):
@@ -222,19 +222,25 @@ if __name__ == '__main__':
         webapp_dir = os.path.join(os.path.dirname(__file__), 'webapp')
         if os.path.isdir(webapp_dir):
             app.router.add_static('/webapp', webapp_dir, show_index=True)
-            webapp_url = f"{RENDER_URL}/webapp/app.html?v=33"
+            webapp_url = f"{RENDER_URL}/webapp/app.html?v=34"
             logging.info(f"🌐 WebApp menyu URL: {webapp_url}")
         else:
             logging.warning("⚠️  webapp/ papkasi topilmadi!")
 
-        # ── Media Stories (Instagram va Yuklangan fayllar) statik yo'li ──
+        # ── Media Stories & Roma Pizza Kanal Media statik yo'li ──
         media_stories_dir = os.path.join(os.path.dirname(__file__), 'media', 'stories')
         os.makedirs(media_stories_dir, exist_ok=True)
         app.router.add_static('/media/stories', media_stories_dir, show_index=True)
 
-        # ── Fon rejimida Instagram Stories va Aksiya sinxronizatori ──
+        roma_media_dir = os.path.join(os.path.dirname(__file__), 'media', 'roma_pizza')
+        os.makedirs(roma_media_dir, exist_ok=True)
+        app.router.add_static('/media/roma_pizza', roma_media_dir, show_index=True)
+
+        # ── Fon rejimida Stories va @romapizza_bukhara sinxronizatori ──
         from utils.instagram_sync import sync_instagram_loop
+        from utils.sync_service import start_roma_realtime_listener
         asyncio.create_task(sync_instagram_loop())
+        asyncio.create_task(start_roma_realtime_listener())
 
         runner = web.AppRunner(app)
         await runner.setup()

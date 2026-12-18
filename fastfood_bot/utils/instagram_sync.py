@@ -1,11 +1,11 @@
 """
 utils/instagram_sync.py
 ========================
-Instagram (@darxan_burger) Stories va Reels sinxronizatori:
+Roma Pizza (@romapizza_bukhara) Stories, Reels va Aksiya Bannerlari sinxronizatori:
 - Kesh va background task (har 30 daqiqada yangilanadi)
 - Media fayllarni lokal media/stories/ ga yuklash / kesh qilish
-- Instagram bloklagan yoki yangi kontent bo'lmagan holatda avtomatik yuqori sifatli
-  Darxan Burger zaxira bannerlari va Story/Reels kartochkalarini taqdim etish.
+- Instagram/Telegram bloklagan yoki yangi kontent bo'lmagan holatda avtomatik yuqori sifatli
+  Roma Pizza Bukhara bannerlari, Story/Reels kartochkalari va mijoz izohlarini taqdim etish.
 """
 
 import os
@@ -18,120 +18,120 @@ from typing import List, Dict, Any
 
 log = logging.getLogger(__name__)
 
-INSTAGRAM_USERNAME = os.getenv("INSTAGRAM_USERNAME", "darxan_burger")
+INSTAGRAM_USERNAME = os.getenv("INSTAGRAM_USERNAME", "romapizza_bukhara")
 SYNC_INTERVAL_SECONDS = 30 * 60  # 30 daqiqa
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MEDIA_STORIES_DIR = os.path.join(BASE_DIR, "media", "stories")
 os.makedirs(MEDIA_STORIES_DIR, exist_ok=True)
 
-# ── Standart (Fallback / High-Conversion) Aksiya Bannerlari ─────────
+# ── Standart (Fallback / High-Conversion) Roma Pizza Aksiya Bannerlari ──
 FALLBACK_BANNERS = [
     {
         "id": 1,
-        "title": "Katta Aksiya! 2 ta Burger oling",
-        "title_ru": "Большая Акция! 2 Бургера",
-        "title_en": "Mega Deal! Get 2 Burgers",
-        "subtitle": "Ikkinchi Chizburger uchun 50% chegirma!",
-        "subtitle_ru": "Скидка 50% на второй Чизбургер!",
-        "subtitle_en": "50% discount on second Cheeseburger!",
+        "title": "Katta Aksiya! 2 ta Pizza oling 🍕",
+        "title_ru": "Большая Акция! 2 Пиццы 🍕",
+        "title_en": "Mega Deal! Get 2 Pizzas 🍕",
+        "subtitle": "Ikkinchi Pepperoni pitssasi uchun 50% chegirma!",
+        "subtitle_ru": "Скидка 50% на вторую пиццу Пепперони!",
+        "subtitle_en": "50% discount on second Pepperoni Pizza!",
         "badge": "AKSIYA 🔥",
         "badge_ru": "АКЦИЯ 🔥",
         "badge_en": "SPECIAL OFFER 🔥",
         "tag": "HOT DEAL",
         "tag_ru": "ГОРЯЧЕЕ ПРЕДЛОЖЕНИЕ",
         "tag_en": "HOT DEAL",
-        "image": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=1200&q=85",
+        "image": "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=1200&q=85",
         "button_text": "Buyurtma berish",
         "button_text_ru": "Заказать",
         "button_text_en": "Order now",
         "link_tab": "cart",
-        "price": 57000,
-        "old_price": 76000,
+        "price": 103000,
+        "old_price": 138000,
         "product": {
             "id": 901,
-            "name": "Katta Aksiya: 2 ta Chizburger (50% chegirma)",
-            "name_ru": "Большая Акция: 2 Чизбургера (скидка 50%)",
-            "name_en": "Mega Deal: 2 Cheeseburgers (50% off)",
-            "price": 57000,
-            "old_price": 76000,
-            "image_url": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=85",
-            "description": "2 dona sersuv go'shtli, erigan pishloqli Darxan Chizburgeri. Ikkinchisi uchun maxsus 50% chegirma hisoblangan!",
-            "description_ru": "2 сочных чизбургера Дархан с тающим сыром. На второй действует скидка 50%!",
-            "description_en": "2 juicy Darxan cheeseburgers with melted cheese. Special 50% discount applied to the second!"
+            "name": "Katta Aksiya: 2 ta Pepperoni Pizza (50% chegirma)",
+            "name_ru": "Большая Акция: 2 Пиццы Пепперони (скидка 50%)",
+            "name_en": "Mega Deal: 2 Pepperoni Pizzas (50% off)",
+            "price": 103000,
+            "old_price": 138000,
+            "image_url": "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=85",
+            "description": "2 dona issiq pechda pishirilgan cho'ziluvchan motsarellali Roma Pepperoni pitssasi. Ikkinchisi uchun 50% chegirma!",
+            "description_ru": "2 горячие пиццы Пепперони из печи с тянущейся моцареллой от Roma Pizza. На вторую скидка 50%!",
+            "description_en": "2 hot oven-baked Pepperoni pizzas with stretchy mozzarella from Roma Pizza. 50% off the second!"
         }
     },
     {
         "id": 2,
-        "title": "Maxsus Darxan Kombo 🥤🍟",
-        "title_ru": "Фирменное Дархан Комбо 🥤🍟",
-        "title_en": "Special Darxan Combo 🥤🍟",
-        "subtitle": "Burger + Kartoshka Fri + Cola bor-yo'g'i 45,000 so'm",
-        "subtitle_ru": "Бургер + Картошка Фри + Кола всего 45,000 сум",
-        "subtitle_en": "Burger + French Fries + Cola only 45,000 sum",
+        "title": "Roma Juftlik Kombo 🍕🥤",
+        "title_ru": "Рома Комбо на двоих 🍕🥤",
+        "title_en": "Roma Duo Combo 🍕🥤",
+        "subtitle": "Pepperoni + Margarita + Coca-Cola 1.5L bor-yo'g'i 119,000 so'm",
+        "subtitle_ru": "Пепперони + Маргарита + Кока-Кола 1.5л всего за 119,000 сум",
+        "subtitle_en": "Pepperoni + Margherita + Coca-Cola 1.5L only 119,000 sum",
         "badge": "TOP TAKLIF ✨",
         "badge_ru": "ТОП ПРЕДЛОЖЕНИЕ ✨",
         "badge_en": "TOP OFFER ✨",
         "tag": "COMBO SET",
         "tag_ru": "КОМБО НАБОР",
         "tag_en": "COMBO SET",
-        "image": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1200&q=85",
+        "image": "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=1200&q=85",
         "button_text": "Buyurtma berish",
         "button_text_ru": "Заказать",
         "button_text_en": "Order now",
         "link_tab": "cart",
-        "price": 45000,
-        "old_price": 60000,
+        "price": 119000,
+        "old_price": 146000,
         "product": {
             "id": 902,
-            "name": "Maxsus Darxan Kombo (Burger + Fri + Cola)",
-            "name_ru": "Фирменное Дархан Комбо (Бургер + Фри + Кола)",
-            "name_en": "Special Darxan Combo (Burger + Fries + Cola)",
-            "price": 45000,
-            "old_price": 60000,
-            "image_url": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=85",
-            "description": "Klassik mazali burger, oltinrang karsildoq fri va muzdek Coca-Cola 0.5l kombo to'plami.",
-            "description_ru": "Классический аппетитный бургер, золотистый хрустящий фри и ледяная Кока-Кола 0.5л.",
-            "description_en": "Classic tasty burger, crispy golden fries and ice-cold Coca-Cola 0.5l combo set."
+            "name": "Roma Juftlik Kombo (2 ta Pizza + Cola 1.5L)",
+            "name_ru": "Рома Комбо на двоих (2 Пиццы + Кола 1.5л)",
+            "name_en": "Roma Duo Combo (2 Pizzas + Cola 1.5L)",
+            "price": 119000,
+            "old_price": 146000,
+            "image_url": "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=800&q=85",
+            "description": "30 sm Pepperoni va 30 sm Margarita pitssalari hamda muzdek Coca-Cola 1.5L kombo to'plami.",
+            "description_ru": "Пиццы Пепперони 30 см и Маргарита 30 см с ледяной Coca-Cola 1.5л в одном комбо.",
+            "description_en": "30cm Pepperoni & 30cm Margherita pizzas with ice-cold Coca-Cola 1.5L combo set."
         }
     },
     {
         "id": 3,
-        "title": "Tandir Lavash & Doner 🌯",
-        "title_ru": "Тандыр Лаваш и Донер 🌯",
-        "title_en": "Tandir Lavash & Doner 🌯",
-        "subtitle": "Haqiqiy go'shtli issiq tandir lavash 30 daqiqada!",
-        "subtitle_ru": "Горячий мясной тандыр лаваш за 30 минут!",
-        "subtitle_en": "Hot juicy meat tandir lavash in 30 minutes!",
-        "badge": "TANDIR ✨",
-        "badge_ru": "ТАНДЫР ✨",
-        "badge_en": "TANDIR ✨",
+        "title": "4 Pishloq (Quattro Formaggi) 🧀",
+        "title_ru": "4 Сыра (Кватро Формаджи) 🧀",
+        "title_en": "Four Cheese Pizza 🧀",
+        "subtitle": "Haqiqiy italyan pishloqlari bilan pechdan 30 daqiqada!",
+        "subtitle_ru": "Настоящие итальянские сыры из печи за 30 минут!",
+        "subtitle_en": "Authentic Italian cheeses hot from the oven in 30 min!",
+        "badge": "CHEEZY ✨",
+        "badge_ru": "СЫРНАЯ ✨",
+        "badge_en": "CHEEZY ✨",
         "tag": "30 MIN FAST",
         "tag_ru": "БЫСТРО 30 МИН",
         "tag_en": "30 MIN FAST",
-        "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=1200&q=85",
+        "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=85",
         "button_text": "Buyurtma berish",
         "button_text_ru": "Заказать",
         "button_text_en": "Order now",
         "link_tab": "cart",
-        "price": 35000,
-        "old_price": 42000,
+        "price": 75000,
+        "old_price": 89000,
         "product": {
             "id": 105,
-            "name": "Tandir Lavash & Doner 🌯",
-            "name_ru": "Тандыр Лаваш и Донер 🌯",
-            "name_en": "Tandir Lavash & Doner 🌯",
-            "price": 35000,
-            "old_price": 42000,
-            "image_url": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=85",
-            "description": "Tandirda qovurilgan yupqa xamir, sersuv mol go'shti, kartoshka fri va maxsus tomat sousi",
-            "description_ru": "Хрустящее тандырное тесто, сочная говядина, картофель фри и фирменный томатный соус",
-            "description_en": "Tandir baked flatbread, juicy beef, french fries and special tomato sauce"
+            "name": "4 Pishloq (Quattro Formaggi) 🧀",
+            "name_ru": "4 Сыра (Кватро Формаджи) 🧀",
+            "name_en": "Four Cheese Pizza 🧀",
+            "price": 75000,
+            "old_price": 89000,
+            "image_url": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=85",
+            "description": "Motsarella, cheddar, parmezan va dor-blyu pishloqlaridan tayyorlangan mayin pitssa.",
+            "description_ru": "Нежная пицца из моцареллы, чеддера, пармезана и дор-блю.",
+            "description_en": "Rich pizza crafted with mozzarella, cheddar, parmesan and blue cheese."
         }
     }
 ]
 
-# ── Standart (Fallback / Instagram) Stories & Reels ──────────────────
+# ── Standart (Fallback / @romapizza_bukhara) Stories & Reels ──────────
 FALLBACK_STORIES = [
     {
         "id": "st_1",
@@ -139,85 +139,85 @@ FALLBACK_STORIES = [
         "badge": "🔥 Xit",
         "badge_ru": "🔥 Хит",
         "badge_en": "🔥 Hit",
-        "title": "🍔 Shirali Grill Burgerlar",
-        "title_ru": "🍔 Сочные Гриль Бургеры",
-        "title_en": "🍔 Juicy Grill Burgers",
-        "author": "darxan_burger",
+        "title": "🍕 Pepperoni Pizza Xit",
+        "title_ru": "🍕 Пепперони Пицца Хит",
+        "title_en": "🍕 Pepperoni Pizza Hit",
+        "author": "romapizza_bukhara",
         "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=900&q=85",
+        "thumbnail": "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=85",
         "duration": 5,
-        "caption": "Olovda pishgan ikki qavatli mol go'shti va maxsus Darxan sousi! 🍔🔥",
-        "caption_ru": "Двойная сочная говядина на гриле и фирменный соус Дархан! 🍔🔥",
-        "caption_en": "Double flame-grilled beef with special Darxan sauce! 🍔🔥",
+        "caption": "Olovli pechda pishgan yupqa xamir, ko'p motsarella va klassik pepperoni! 🍕🔥",
+        "caption_ru": "Тонкое тесто из горячей печи, много моцареллы и классическая пепперони! 🍕🔥",
+        "caption_en": "Thin crust from the hot oven, extra mozzarella and classic pepperoni! 🍕🔥",
         "product": {
-            "id": 102,
-            "name": "Double Crimson Burger 🔥",
-            "name_ru": "Дабл Кримсон Бургер 🔥",
-            "name_en": "Double Crimson Burger 🔥",
-            "price": 49000,
-            "image_url": "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=800&q=85",
-            "description": "Olovda pishgan ikki qavatli mol go'shti, karamellangan piyoz va maxsus Darxan sousi",
-            "description_ru": "Двойная говяжья котлета на гриле, карамелизованный лук и фирменный соус",
-            "description_en": "Flame-grilled double beef patty, caramelized onions and special Darxan sauce"
+            "id": 1,
+            "name": "Pepperoni Pizza 🍕",
+            "name_ru": "Пепперони Пицца 🍕",
+            "name_en": "Pepperoni Pizza 🍕",
+            "price": 69000,
+            "image_url": "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=85",
+            "description": "Klassik pepperoni kolbasasi, cho'ziluvchan motsarella pishlog'i, maxsus tomat sousi.",
+            "description_ru": "Классическая пепперони, тянущаяся моцарелла и фирменный томатный соус.",
+            "description_en": "Classic pepperoni, stretchy mozzarella cheese and signature tomato sauce."
         }
     },
     {
         "id": "st_2",
         "type": "video",
-        "badge": "🍔 Burgerlar",
-        "badge_ru": "🍔 Бургеры",
-        "badge_en": "🍔 Burgers",
-        "title": "🎬 Burgerlar Reels — Issiq...",
-        "title_ru": "🎬 Бургеры Reels — Горячий...",
-        "title_en": "🎬 Burgers Reels — Hot...",
-        "author": "darxan_burger",
+        "badge": "🧀 Pishloqli",
+        "badge_ru": "🧀 Сырная",
+        "badge_en": "🧀 Cheesy",
+        "title": "🎬 4 Pishloq Reels — Issiq...",
+        "title_ru": "🎬 4 Сыра Reels — Горячая...",
+        "title_en": "🎬 4 Cheese Reels — Hot...",
+        "author": "romapizza_bukhara",
         "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=85",
+        "thumbnail": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85",
         "duration": 5,
-        "caption": "Ikki qavatli suvli chizburger, erigan chedder pishlog'i bilan! 🍔🧀",
-        "caption_ru": "Двойной сочный чизбургер с тающим сыром чеддер! 🍔🧀",
-        "caption_en": "Double juicy cheeseburger with melting cheddar cheese! 🍔🧀",
+        "caption": "Cho'zilib turgan 4 xil italyan pishlog'i — haqiqiy lazzat! 🧀🍕",
+        "caption_ru": "Тянущиеся 4 вида итальянских сыров — настоящее наслаждение! 🧀🍕",
+        "caption_en": "Stretchy 4 Italian cheeses straight from the oven — pure delight! 🧀🍕",
         "product": {
-            "id": 101,
-            "name": "Darxan Cheese Burger 🧀",
-            "name_ru": "Дархан Чизбургер 🧀",
-            "name_en": "Darxan Cheese Burger 🧀",
-            "price": 38000,
-            "image_url": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=85",
-            "description": "Erigan ikki qavatli chedder pishlog'i va sersuv go'shtli chizburger",
-            "description_ru": "Двойной тающий сыр чеддер и сочная мясная котлета",
-            "description_en": "Melted double cheddar cheese and juicy beef cheeseburger"
+            "id": 3,
+            "name": "4 Pishloq (Quattro Formaggi) 🧀",
+            "name_ru": "4 Сыра (Кватро Формаджи) 🧀",
+            "name_en": "Four Cheese Pizza 🧀",
+            "price": 75000,
+            "image_url": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=85",
+            "description": "Motsarella, cheddar, parmezan va dor-blyu pishloqlarining mukammal uyg'unligi.",
+            "description_ru": "Идеальное сочетание моцареллы, чеддера, пармезана и дор-блю.",
+            "description_en": "Perfect blend of mozzarella, cheddar, parmesan and blue cheese."
         }
     },
     {
         "id": "st_3",
         "type": "image",
-        "badge": "✨ Tandir",
-        "badge_ru": "✨ Тандыр",
-        "badge_en": "✨ Tandir",
-        "title": "🌯 Tandir Lavash & Doner",
-        "title_ru": "🌯 Тандыр Лаваш и Донер",
-        "title_en": "🌯 Tandir Lavash & Doner",
-        "author": "darxan_burger",
+        "badge": "✨ Klassika",
+        "badge_ru": "✨ Классика",
+        "badge_en": "✨ Classic",
+        "title": "🍅 Margarita Pizza",
+        "title_ru": "🍅 Пицца Маргарита",
+        "title_en": "🍅 Margherita Pizza",
+        "author": "romapizza_bukhara",
         "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=900&q=85",
+        "thumbnail": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85",
         "duration": 5,
-        "caption": "Tandirda qovurilgan issiq va qarsildoq go'shtli Tandir Lavash! 🌯🔥",
-        "caption_ru": "Горячий и хрустящий мясной тандыр лаваш прямо из печи! 🌯🔥",
-        "caption_en": "Fresh and crispy meat tandir lavash straight from the oven! 🌯🔥",
+        "caption": "Yangi pomidor, rayhon va mayin motsarella — haqiqiy Neapol uslubi! 🍅🌿",
+        "caption_ru": "Свежие томаты, базилик и нежная моцарелла — классика Неаполя! 🍅🌿",
+        "caption_en": "Fresh tomatoes, basil leaves and creamy mozzarella — true Neapolitan style! 🍅🌿",
         "product": {
-            "id": 105,
-            "name": "Tandir Lavash & Doner 🌯",
-            "name_ru": "Тандыр Лаваш и Донер 🌯",
-            "name_en": "Tandir Lavash & Doner 🌯",
-            "price": 35000,
-            "image_url": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=85",
-            "description": "Tandirda qovurilgan xamir, sersuv mol go'shti, karsildoq fri va maxsus tomat sousi",
-            "description_ru": "Хрустящее тандырное тесто, сочная говядина, картофель фри и фирменный томатный соус",
-            "description_en": "Tandir baked flatbread, juicy beef, french fries and special tomato sauce"
+            "id": 2,
+            "name": "Margarita Pizza 🍅",
+            "name_ru": "Пицца Маргарита 🍅",
+            "name_en": "Margherita Pizza 🍅",
+            "price": 59000,
+            "image_url": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=85",
+            "description": "Yangi pomidor bo'laklari, motsarella pishlog'i, xushbo'y rayhon va italyan tomat sousi.",
+            "description_ru": "Свежие томаты, сыр моцарелла, ароматный базилик и итальянский томатный соус.",
+            "description_en": "Fresh tomatoes, mozzarella cheese, aromatic basil and Italian tomato sauce."
         }
     },
     {
@@ -229,7 +229,7 @@ FALLBACK_STORIES = [
         "title": "🍟 Karsildoq Fri va Sous",
         "title_ru": "🍟 Хрустящий Фри с Соусом",
         "title_en": "🍟 Crispy Fries & Sauce",
-        "author": "darxan_burger",
+        "author": "romapizza_bukhara",
         "avatar": "/webapp/logo.jpg",
         "thumbnail": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80",
         "media_url": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=900&q=85",
@@ -238,7 +238,7 @@ FALLBACK_STORIES = [
         "caption_ru": "Золотистая картошка фри с нежным сырным соусом! 🍟🧀",
         "caption_en": "Golden crispy fries with creamy cheese sauce! 🍟🧀",
         "product": {
-            "id": 202,
+            "id": 10,
             "name": "Karsildoq Kartoshka Fri 🍟",
             "name_ru": "Хрустящий Картофель Фри 🍟",
             "name_en": "Crispy French Fries 🍟",
@@ -258,256 +258,169 @@ FALLBACK_STORIES = [
         "title": "🥤 Muzdek Coca-Cola",
         "title_ru": "🥤 Ледяная Coca-Cola",
         "title_en": "🥤 Ice-cold Coca-Cola",
-        "author": "darxan_burger",
+        "author": "romapizza_bukhara",
         "avatar": "/webapp/logo.jpg",
         "thumbnail": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80",
         "media_url": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=900&q=85",
         "duration": 5,
-        "caption": "Muzdek yangi ochilgan Coca-Cola yaxna ichimligi! 🥤❄️",
-        "caption_ru": "Освежающая ледяная бутылочка Coca-Cola! 🥤❄️",
-        "caption_en": "Refreshing ice-cold bottle of Coca-Cola! 🥤❄️",
+        "caption": "Issiq pitssa bilan muzdek Coca-Cola 1.5L! 🥤❄️",
+        "caption_ru": "К горячей пицце — ледяная Coca-Cola 1.5л! 🥤❄️",
+        "caption_en": "Refreshing ice-cold Coca-Cola 1.5L with hot pizza! 🥤❄️",
         "product": {
-            "id": 301,
-            "name": "Muzdek Coca-Cola 0.5l 🥤",
-            "name_ru": "Ледяная Coca-Cola 0.5л 🥤",
-            "name_en": "Ice-cold Coca-Cola 0.5l 🥤",
-            "price": 12000,
+            "id": 13,
+            "name": "Coca-Cola 1.5L 🥤",
+            "name_ru": "Кока-Кола 1.5л 🥤",
+            "name_en": "Coca-Cola 1.5L 🥤",
+            "price": 18000,
             "image_url": "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=85",
-            "description": "Muzdek yangi ochilgan Coca-Cola 0.5l",
-            "description_ru": "Освежающая ледяная Coca-Cola 0.5л",
-            "description_en": "Refreshing ice-cold Coca-Cola 0.5l bottle"
+            "description": "Muzdek yangi ochilgan Coca-Cola 1.5L",
+            "description_ru": "Охлаждённая Coca-Cola 1.5 литра",
+            "description_en": "Refreshing ice-cold Coca-Cola 1.5L bottle"
         }
     },
     {
         "id": "st_6",
         "type": "video",
-        "badge": "🔥 BBQ",
-        "badge_ru": "🔥 Барбекю",
-        "badge_en": "🔥 BBQ",
-        "title": "🎬 Barbeque Special Burger",
-        "title_ru": "🎬 Бургер Барбекю Спешл",
-        "title_en": "🎬 Barbeque Special Burger",
-        "author": "darxan_burger",
+        "badge": "🥩 Go'shtli",
+        "badge_ru": "🥩 Мясная",
+        "badge_en": "🥩 Meat",
+        "title": "🎬 Roma Maxsus Go'shtli",
+        "title_ru": "🎬 Рома Мясная Фирменная",
+        "title_en": "🎬 Roma Meat Special",
+        "author": "romapizza_bukhara",
         "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85",
+        "thumbnail": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85",
         "duration": 6,
-        "caption": "Haqiqiy tutunli BBQ sousi bilan tayyorlangan shohona burger! 🍔🔥",
-        "caption_ru": "Королевский бургер с настоящим дымным соусом BBQ! 🍔🔥",
-        "caption_en": "Royal burger with authentic smoky BBQ sauce! 🍔🔥",
+        "caption": "3 xil go'sht, qo'ziqorin, zaytun va erigan motsarella — Roma Maxsus! 🍕🥩",
+        "caption_ru": "3 вида мяса, грибы, маслины и расплавленная моцарелла — Рома Фирменная! 🍕🥩",
+        "caption_en": "3 types of meat, mushrooms, olives and melted mozzarella — Roma Special! 🍕🥩",
         "product": {
-            "id": 103,
-            "name": "Barbeque Special Burger 🍔",
-            "name_ru": "Барбекю Спешл Бургер 🍔",
-            "name_en": "Barbeque Special Burger 🍔",
-            "price": 46000,
-            "image_url": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=85",
-            "description": "Tutunli BBQ sousi, qovurilgan piyoz va mayin mol go'shti",
-            "description_ru": "Дымный соус BBQ, жареный лук и нежная сочная говядина",
-            "description_en": "Smoky BBQ sauce, grilled onions and tender beef patty"
+            "id": 4,
+            "name": "Roma Maxsus Go'shtli 🍕",
+            "name_ru": "Рома Мясная Фирменная 🍕",
+            "name_en": "Roma Meat Special 🍕",
+            "price": 82000,
+            "image_url": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=85",
+            "description": "Mol go'shti, dudlangan kolbasa, tovuq filesi, qo'ziqorin va motsarella",
+            "description_ru": "Говядина, копчёная колбаса, куриное филе, грибы и моцарелла",
+            "description_en": "Beef, smoked sausage, chicken fillet, mushrooms and mozzarella"
         }
     },
     {
         "id": "st_7",
         "type": "image",
-        "badge": "👑 Royal",
-        "badge_ru": "👑 Роял",
-        "badge_en": "👑 Royal",
-        "title": "🍔 Darxan Royal Burger",
-        "title_ru": "🍔 Дархан Роял Бургер",
-        "title_en": "🍔 Darxan Royal Burger",
-        "author": "darxan_burger",
+        "badge": "🔥 BBQ",
+        "badge_ru": "🔥 Барбекю",
+        "badge_en": "🔥 BBQ",
+        "title": "🍕 Tovuqli BBQ Pizza",
+        "title_ru": "🍕 Куриная BBQ Пицца",
+        "title_en": "🍕 BBQ Chicken Pizza",
+        "author": "romapizza_bukhara",
         "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",
+        "thumbnail": "https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?auto=format&fit=crop&w=900&q=85",
         "duration": 5,
-        "caption": "Katta porsiyali, shirali kotletli Royal Burger! 👑🍔",
-        "caption_ru": "Большая сытная порция, сочная котлета Роял Бургера! 👑🍔",
-        "caption_en": "Generous portion with juicy beef patty — Royal Burger! 👑🍔",
+        "caption": "Gril tovuq, tutunli BBQ sousi va qizil piyoz uyg'unligi! 🍕🔥",
+        "caption_ru": "Курица гриль, дымный соус BBQ и красный лук — идеальный баланс! 🍕🔥",
+        "caption_en": "Grilled chicken, smoky BBQ sauce and red onion perfection! 🍕🔥",
         "product": {
-            "id": 104,
-            "name": "Darxan Royal Burger 👑",
-            "name_ru": "Дархан Роял Бургер 👑",
-            "name_en": "Darxan Royal Burger 👑",
-            "price": 52000,
-            "image_url": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85",
-            "description": "Eng katta o'lchamdagi maxsus kotlet, yangi sabzavotlar va oq kunjutli bulochka",
-            "description_ru": "Котлета максимального размера, свежие овощи и булочка с кунжутом",
-            "description_en": "Extra-large special beef patty, fresh vegetables and sesame seed bun"
+            "id": 5,
+            "name": "Tovuqli BBQ Pizza 🍕",
+            "name_ru": "Куриная BBQ Пицца 🍕",
+            "name_en": "BBQ Chicken Pizza 🍕",
+            "price": 72000,
+            "image_url": "https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?auto=format&fit=crop&w=800&q=85",
+            "description": "Grilda pishgan tovuq bo'laklari, BBQ sousi, qizil piyoz va motsarella",
+            "description_ru": "Курица гриль, соус BBQ, красный лук и моцарелла",
+            "description_en": "Grilled chicken, BBQ sauce, red onion and mozzarella"
         }
     },
     {
         "id": "st_8",
         "type": "video",
-        "badge": "🧀 Pishloqli",
-        "badge_ru": "🧀 Сырный",
-        "badge_en": "🧀 Cheesy",
-        "title": "🎬 Double Chedder Chizburger",
-        "title_ru": "🎬 Дабл Чеддер Чизбургер",
-        "title_en": "🎬 Double Cheddar Cheeseburger",
-        "author": "darxan_burger",
+        "badge": "🥗 Sezar",
+        "badge_ru": "🥗 Цезарь",
+        "badge_en": "🥗 Caesar",
+        "title": "🎬 Sezar Pizza Reels",
+        "title_ru": "🎬 Пицца Цезарь Reels",
+        "title_en": "🎬 Caesar Pizza Reels",
+        "author": "romapizza_bukhara",
         "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=900&q=85",
+        "thumbnail": "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=900&q=85",
         "duration": 6,
-        "caption": "Pishloqni sevuvchilar uchun ikki hissa Chedder va erigan mozzarella! 🧀🤤",
-        "caption_ru": "Для любителей сыра: двойной чеддер и тающая моцарелла! 🧀🤤",
-        "caption_en": "For cheese lovers: double cheddar and melted mozzarella! 🧀🤤",
+        "caption": "Yangi aysberg salati, cherri pomidor va parmezan pishlog'i bilan Sezar Pizza! 🍕🥗",
+        "caption_ru": "Свежий салат айсберг, томаты черри и пармезан — фирменная Пицца Цезарь! 🍕🥗",
+        "caption_en": "Crisp iceberg lettuce, cherry tomatoes and parmesan — Caesar Pizza! 🍕🥗",
         "product": {
-            "id": 106,
-            "name": "Double Chedder Burger 🧀",
-            "name_ru": "Дабл Чеддер Бургер 🧀",
-            "name_en": "Double Cheddar Burger 🧀",
-            "price": 48000,
-            "image_url": "https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=800&q=85",
-            "description": "Erigan qalin Chedder pishlog'i va xushbo'y mol go'shti",
-            "description_ru": "Толстый слой тающего сыра чеддер и ароматная сочная говядина",
-            "description_en": "Thick slice of melted cheddar cheese and aromatic ground beef"
+            "id": 6,
+            "name": "Sezar Pizza 🍕",
+            "name_ru": "Пицца Цезарь 🍕",
+            "name_en": "Caesar Pizza 🍕",
+            "price": 74000,
+            "image_url": "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=800&q=85",
+            "description": "Tovuq filesi, aysberg salati, cherri pomidorlari, parmezan va Sezar sousi",
+            "description_ru": "Куриное филе, салат айсберг, томаты черри, пармезан и соус Цезарь",
+            "description_en": "Chicken fillet, iceberg lettuce, cherry tomatoes, parmesan and Caesar sauce"
         }
     },
     {
         "id": "st_9",
         "type": "image",
-        "badge": "🌶 Olovli",
-        "badge_ru": "🌶 Острый",
-        "badge_en": "🌶 Spicy",
-        "title": "🍔 Jalapeno Olovli Burger",
-        "title_ru": "🍔 Огненный Бургер Халапеньо",
-        "title_en": "🍔 Jalapeno Fiery Burger",
-        "author": "darxan_burger",
+        "badge": "🍗 Naggets",
+        "badge_ru": "🍗 Наггетсы",
+        "badge_en": "🍗 Nuggets",
+        "title": "🍗 Tovuq Naggetslari (9 dona)",
+        "title_ru": "🍗 Куриные Наггетсы (9 шт)",
+        "title_en": "🍗 Chicken Nuggets (9 pcs)",
+        "author": "romapizza_bukhara",
         "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=900&q=85",
+        "thumbnail": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=900&q=85",
         "duration": 5,
-        "caption": "Achchiqni xush ko'ruvchilar uchun meksikancha Jalapeno qalampiri bilan! 🌶🔥",
-        "caption_ru": "Для любителей острого: с мексиканским перчиком халапеньо! 🌶🔥",
-        "caption_en": "For spice lovers: loaded with Mexican jalapeno peppers! 🌶🔥",
+        "caption": "Tillarang qarsildoq qobiqda yumshoq tovuq filesi naggetslari! 🍗💛",
+        "caption_ru": "Нежное куриное филе в золотистой хрустящей панировке! 🍗💛",
+        "caption_en": "Tender chicken fillet in golden crispy breading! 🍗💛",
         "product": {
-            "id": 107,
-            "name": "Jalapeno Olovli Burger 🌶",
-            "name_ru": "Огненный Бургер Халапеньо 🌶",
-            "name_en": "Jalapeno Fiery Burger 🌶",
-            "price": 47000,
-            "image_url": "https://images.unsplash.com/photo-1521305916504-4a1121188589?auto=format&fit=crop&w=800&q=85",
-            "description": "Achchiq Jalapeno bo'laklari, olovli chili sous va mazali kotlet",
-            "description_ru": "Ломтики острого халапеньо, соус чили и вкуснейшая котлета",
-            "description_en": "Spicy jalapeno slices, fiery chili sauce and delicious beef patty"
+            "id": 11,
+            "name": "Tovuq Naggetslari (9 dona) 🍗",
+            "name_ru": "Куриные Наггетсы (9 шт) 🍗",
+            "name_en": "Chicken Nuggets (9 pcs) 🍗",
+            "price": 28000,
+            "image_url": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=85",
+            "description": "9 dona qarsildoq tovuq naggetslari va sous",
+            "description_ru": "9 хрустящих куриных наггетсов с соусом",
+            "description_en": "9 pcs of crispy chicken nuggets with dipping sauce"
         }
     },
     {
         "id": "st_10",
         "type": "video",
-        "badge": "🌭 Hot-Dog",
-        "badge_ru": "🌭 Хот-Дог",
-        "badge_en": "🌭 Hot Dog",
-        "title": "🎬 Amerikancha Maxsus Hotdog",
-        "title_ru": "🎬 Американский Хот-дог",
-        "title_en": "🎬 American Special Hot Dog",
-        "author": "darxan_burger",
+        "badge": "🎉 Bazm",
+        "badge_ru": "🎉 Вечеринка",
+        "badge_en": "🎉 Party",
+        "title": "🎬 Roma Katta Bazm Kombo",
+        "title_ru": "🎬 Рома Большое Комбо",
+        "title_en": "🎬 Roma Party Combo",
+        "author": "romapizza_bukhara",
         "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=900&q=85",
-        "duration": 5,
-        "caption": "Katta sosiska, qovurilgan karsildoq piyoz va xantal sousi! 🌭✨",
-        "caption_ru": "Большая сосиска, хрустящий жареный лук и горчичный соус! 🌭✨",
-        "caption_en": "Big grilled sausage, crispy fried onions and mustard sauce! 🌭✨",
-        "product": {
-            "id": 201,
-            "name": "Amerikancha Maxsus Hotdog 🌭",
-            "name_ru": "Американский Хот-дог 🌭",
-            "name_en": "American Special Hot Dog 🌭",
-            "price": 28000,
-            "image_url": "https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=800&q=85",
-            "description": "Grilda pishgan sifatli sosiska, karsildoq piyoz va klassik souslar",
-            "description_ru": "Сосиска на гриле, хрустящий лук и классические соусы",
-            "description_en": "Grilled sausage, crispy fried onions and classic sauces"
-        }
-    },
-    {
-        "id": "st_11",
-        "type": "image",
-        "badge": "🍗 Strips",
-        "badge_ru": "🍗 Стрипсы",
-        "badge_en": "🍗 Strips",
-        "title": "🍗 Karsildoq Tovuq Stripslari",
-        "title_ru": "🍗 Хрустящие Куриные Стрипсы",
-        "title_en": "🍗 Crispy Chicken Strips",
-        "author": "darxan_burger",
-        "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=900&q=85",
-        "duration": 5,
-        "caption": "Tillarang qarsildoq non uvog'ida qovurilgan tovuq filesi! 🍗💛",
-        "caption_ru": "Нежное куриное филе в золотистой хрустящей панировке! 🍗💛",
-        "caption_en": "Tender chicken fillet in golden crispy breading! 🍗💛",
-        "product": {
-            "id": 202,
-            "name": "Karsildoq Tovuq Stripslari (5 dona) 🍗",
-            "name_ru": "Хрустящие Куриные Стрипсы (5 шт) 🍗",
-            "name_en": "Crispy Chicken Strips (5 pcs) 🍗",
-            "price": 32000,
-            "image_url": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=85",
-            "description": "5 dona sersuv qarsildoq stripslar va pishloqli sous",
-            "description_ru": "5 сочных хрустящих стрипсов с сырным соусом",
-            "description_en": "5 pcs of tender crispy strips served with cheese dip"
-        }
-    },
-    {
-        "id": "st_12",
-        "type": "video",
-        "badge": "🍕 Mini Pizza",
-        "badge_ru": "🍕 Мини Пицца",
-        "badge_en": "🍕 Mini Pizza",
-        "title": "🎬 Mini Pepperoni Pizza",
-        "title_ru": "🎬 Мини Пепперони Пицца",
-        "title_en": "🎬 Mini Pepperoni Pizza",
-        "author": "darxan_burger",
-        "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85",
+        "thumbnail": "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=600&q=80",
+        "media_url": "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=900&q=85",
         "duration": 6,
-        "caption": "Yupqa xamirda cho'ziluvchan mozzarella va achchiq pepperoni! 🍕🔥",
-        "caption_ru": "Тонкое тесто, тянущаяся моцарелла и пикантные пепперони! 🍕🔥",
-        "caption_en": "Thin crust, stretchy mozzarella and spicy pepperoni! 🍕🔥",
+        "caption": "Do'stlar davrasi uchun 3 ta katta pitssa va 2 ta Cola 1.5L! 🍕🎉",
+        "caption_ru": "Для большой компании: 3 большие пиццы и 2 Колы 1.5л! 🍕🎉",
+        "caption_en": "For a big gathering: 3 large pizzas and 2 Cola 1.5L! 🍕🎉",
         "product": {
-            "id": 203,
-            "name": "Mini Pepperoni Pizza 🍕",
-            "name_ru": "Мини Пепперони Пицца 🍕",
-            "name_en": "Mini Pepperoni Pizza 🍕",
-            "price": 39000,
-            "image_url": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=85",
-            "description": "Yupqa italyancha xamir, mozzarella pishlog'i va to'yimli pepperoni kolbasasi",
-            "description_ru": "Тонкое итальянское тесто, сыр моцарелла и аппетитная колбаска пепперони",
-            "description_en": "Thin Italian crust, mozzarella cheese and hearty pepperoni slices"
-        }
-    },
-    {
-        "id": "st_13",
-        "type": "image",
-        "badge": "⚡️ Kombo",
-        "badge_ru": "⚡️ Комбо",
-        "badge_en": "⚡️ Combo",
-        "title": "🥤 To'yimli Darxan Kombo",
-        "title_ru": "🥤 Сытное Дархан Комбо",
-        "title_en": "🥤 Hearty Darxan Combo",
-        "author": "darxan_burger",
-        "avatar": "/webapp/logo.jpg",
-        "thumbnail": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80",
-        "media_url": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=85",
-        "duration": 5,
-        "caption": "Burger + Karsildoq Fri + Muzdek Cola — to'yimli va foydali kombo! 🍔🍟🥤",
-        "caption_ru": "Бургер + Хрустящий Фри + Ледяная Кола — сытное и выгодное комбо! 🍔🍟🥤",
-        "caption_en": "Burger + Crispy Fries + Ice-cold Cola — hearty and great value combo! 🍔🍟🥤",
-        "product": {
-            "id": 902,
-            "name": "Maxsus Darxan Kombo ⚡️",
-            "name_ru": "Фирменное Дархан Комбо ⚡️",
-            "name_en": "Special Darxan Combo ⚡️",
-            "price": 45000,
-            "image_url": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=85",
-            "description": "Klassik mazali burger, oltinrang karsildoq fri va muzdek Coca-Cola 0.5l kombo to'plami.",
-            "description_ru": "Классический аппетитный бургер, золотистый хрустящий фри и ледяная Кока-Кола 0.5л.",
-            "description_en": "Classic tasty burger, crispy golden fries and ice-cold Coca-Cola 0.5l combo set."
+            "id": 8,
+            "name": "Roma Katta Bazm Kombo (3 ta Pizza) 🎉",
+            "name_ru": "Рома Большое Комбо (3 Пиццы) 🎉",
+            "name_en": "Roma Party Combo (3 Pizzas) 🎉",
+            "price": 195000,
+            "image_url": "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=800&q=85",
+            "description": "3 ta katta 35 sm pitssa va 2 ta Coca-Cola 1.5L to'plami",
+            "description_ru": "3 большие пиццы 35 см и 2 Coca-Cola 1.5л",
+            "description_en": "3 large 35cm pizzas and 2 Coca-Cola 1.5L"
         }
     }
 ]
@@ -522,17 +435,17 @@ CUSTOMER_REVIEWS = [
         "location_ru": "г. Бухара, Центр",
         "location_en": "Bukhara city, Center",
         "rating": 5,
-        "photo": "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?auto=format&fit=crop&w=600&q=80",
-        "ordered": "Double Crimson Burger 🔥",
+        "photo": "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80",
+        "ordered": "Pepperoni Pizza 🍕",
         "date": "Bugun, 14:20",
         "date_ru": "Сегодня, 14:20",
         "date_en": "Today, 14:20",
         "badge": "Tasdiqlangan xarid ✔️",
         "badge_ru": "Проверенная покупка ✔️",
         "badge_en": "Verified purchase ✔️",
-        "comment": "Buxoroda eng yaxshi burger! Go'shti nihoyatda shirali, tandir lavashi ham issiq yetib keldi. Oila bilan maza qilib yedik, rahmat!",
-        "comment_ru": "Лучший бургер в Бухаре! Мясо невероятно сочное, тандыр лаваш приехал горячим. Поели с семьей с большим удовольствием, спасибо!",
-        "comment_en": "The best burger in Bukhara! The meat is super juicy and the tandir lavash arrived piping hot. We really enjoyed it with family, thank you!"
+        "comment": "Buxoroda eng zo'r pitssa! Xamiri yupqa va qarsildoq, motsarella pishlog'i mo'l. Oila bilan maza qilib yedik, rahmat Roma Pizza!",
+        "comment_ru": "Лучшая пицца в Бухаре! Тонкое хрустящее тесто и много моцареллы. Поели с семьей с большим удовольствием, спасибо Roma Pizza!",
+        "comment_en": "Best pizza in Bukhara! Thin crispy crust and plenty of mozzarella. We really enjoyed it with family, thank you Roma Pizza!"
     },
     {
         "id": "rev_2",
@@ -542,17 +455,17 @@ CUSTOMER_REVIEWS = [
         "location_ru": "ул. Гиждуван",
         "location_en": "Gijduvan street",
         "rating": 5,
-        "photo": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80",
-        "ordered": "Darxan Kombo (Burger + Fri + Cola)",
+        "photo": "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=600&q=80",
+        "ordered": "Roma Juftlik Kombo 🍕🥤",
         "date": "Kecha, 19:45",
         "date_ru": "Вчера, 19:45",
         "date_en": "Yesterday, 19:45",
         "badge": "Tasdiqlangan xarid ✔️",
         "badge_ru": "Проверенная покупка ✔️",
         "badge_en": "Verified purchase ✔️",
-        "comment": "Bolalarim bilan doim shu yerdan buyurtma beramiz. Karsildoq fri va chizburgeriga gap yo'q, hamma narsa yangi va pokiza!",
-        "comment_ru": "Всегда заказываем здесь с детьми. Хрустящая картошка фри и чизбургеры просто супер, все свежее и чистое!",
-        "comment_en": "We always order from here with the kids. Crispy fries and cheeseburger are top notch, everything is fresh and clean!"
+        "comment": "Bolalarim bilan doim @romapizza_bukhara dan buyurtma beramiz. Margarita va Pepperoni issiqqina keladi, hamma narsa pokiza!",
+        "comment_ru": "Всегда заказываем с детьми в @romapizza_bukhara. Маргарита и Пепперони приезжают горячими, всё свежее и чистое!",
+        "comment_en": "We always order from @romapizza_bukhara with the kids. Margherita and Pepperoni arrive piping hot, everything is fresh!"
     },
     {
         "id": "rev_3",
@@ -562,17 +475,17 @@ CUSTOMER_REVIEWS = [
         "location_ru": "г. Бухара, Сомони",
         "location_en": "Bukhara, Somoni",
         "rating": 5,
-        "photo": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80",
-        "ordered": "Tandir Lavash & Doner 🌯",
+        "photo": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+        "ordered": "4 Pishloq (Quattro Formaggi) 🧀",
         "date": "2 kun oldin",
         "date_ru": "2 дня назад",
         "date_en": "2 days ago",
         "badge": "Tasdiqlangan xarid ✔️",
         "badge_ru": "Проверенная покупка ✔️",
         "badge_en": "Verified purchase ✔️",
-        "comment": "Yetkazib berish 25 daqiqada yetib keldi, kuryer ham xushmuomala. Tandir lavashi haqiqiy tandirda tayyorlangani sezilib turibdi!",
-        "comment_ru": "Доставка заняла всего 25 минут, курьер очень вежливый. Сразу чувствуется, что тандыр лаваш приготовлен в настоящем тандыре!",
-        "comment_en": "Delivery arrived in just 25 minutes, courier was very polite. You can really tell the tandir lavash was baked in a real tandir!"
+        "comment": "Yetkazib berish 25 daqiqada yetib keldi, kuryer ham xushmuomala. 4 Pishloq pitssasi haqiqiy italyan retseptida pishirilgan!",
+        "comment_ru": "Доставка заняла всего 25 минут, курьер очень вежливый. Пицца 4 Сыра приготовлена по настоящему итальянскому рецепту!",
+        "comment_en": "Delivery arrived in just 25 minutes, courier was very polite. Four Cheese pizza tastes genuinely Italian!"
     },
     {
         "id": "rev_4",
@@ -582,17 +495,17 @@ CUSTOMER_REVIEWS = [
         "location_ru": "Массив Университет",
         "location_en": "University area",
         "rating": 5,
-        "photo": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80",
-        "ordered": "Darxan Cheese Burger 🧀",
+        "photo": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80",
+        "ordered": "Roma Maxsus Go'shtli 🥩",
         "date": "3 kun oldin",
         "date_ru": "3 дня назад",
         "date_en": "3 days ago",
         "badge": "Tasdiqlangan xarid ✔️",
         "badge_ru": "Проверенная покупка ✔️",
         "badge_en": "Verified purchase ✔️",
-        "comment": "Pishloqlari erib turgan double chizburger — haqiqiy tavsiya qiladigan taom! Narxi ham sifatiga 100% yarashadi, 5 yulduz!",
-        "comment_ru": "Двойной чизбургер с тающим сыром — то, что я искренне рекомендую! Цена полностью соответствует качеству, 5 звезд!",
-        "comment_en": "The double cheeseburger with melting cheddar is definitely worth recommending! 100% worth the price, 5 stars!"
+        "comment": "Go'shtli pitssaning masalliqlari juda ko'p va mazali! Narxi ham sifatiga 100% yarashadi, 5 yulduz!",
+        "comment_ru": "В Мясной пицце очень много начинки и невероятный вкус! Цена полностью соответствует качеству, 5 звезд!",
+        "comment_en": "The Meat Special pizza has generous toppings and amazing flavor! 100% worth the price, 5 stars!"
     },
     {
         "id": "rev_5",
@@ -603,16 +516,16 @@ CUSTOMER_REVIEWS = [
         "location_en": "Kogon road",
         "rating": 5,
         "photo": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80",
-        "ordered": "Karsildoq Fri va Strips 🍗",
+        "ordered": "Karsildoq Fri va Naggets 🍗",
         "date": "4 kun oldin",
         "date_ru": "4 дня назад",
         "date_en": "4 days ago",
         "badge": "Tasdiqlangan xarid ✔️",
         "badge_ru": "Проверенная покупка ✔️",
         "badge_en": "Verified purchase ✔️",
-        "comment": "Tovuq stripslari juda karsildoq va sersuv pishgan. Maxsus pishloqli sousi bilan judayam mos tushdi. Doimiy mijozingizman!",
-        "comment_ru": "Куриные стрипсы невероятно хрустящие и сочные внутри. Отлично сочетаются с фирменным сырным соусом. Ваш постоянный клиент!",
-        "comment_en": "Chicken strips are so crispy on the outside and juicy inside. Perfect pairing with the special cheese sauce. A loyal customer!"
+        "comment": "Tovuq naggetslari va fri juda karsildoq pishgan. Sarimsoqli sousi bilan judayam mos tushdi. Doimiy mijozingizman!",
+        "comment_ru": "Куриные наггетсы и фри невероятно хрустящие. Отлично сочетаются с чесночным соусом. Ваш постоянный клиент!",
+        "comment_en": "Chicken nuggets and fries are super crispy. Perfect pairing with the garlic sauce. A loyal customer!"
     },
     {
         "id": "rev_6",
@@ -622,17 +535,17 @@ CUSTOMER_REVIEWS = [
         "location_ru": "г. Бухара, Шарк-1",
         "location_en": "Bukhara, Sharq-1",
         "rating": 5,
-        "photo": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
-        "ordered": "Katta Aksiya: 2 ta Chizburger 🔥",
+        "photo": "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=600&q=80",
+        "ordered": "Roma Katta Bazm Kombo 🎉",
         "date": "5 kun oldin",
         "date_ru": "5 дней назад",
         "date_en": "5 days ago",
         "badge": "Tasdiqlangan xarid ✔️",
         "badge_ru": "Проверенная покупка ✔️",
         "badge_en": "Verified purchase ✔️",
-        "comment": "Katta aksiya orqali 2 ta burger oldik, ikkinchisi 50% chegirmada keldi. Ta'mi zo'r, do'stlarimga ham tavsiya qildim!",
-        "comment_ru": "Взяли 2 бургера по акции, второй со скидкой 50%. Вкус потрясающий, порекомендовала всем друзьям!",
-        "comment_en": "Got 2 burgers with the promo deal, second one at 50% off. Tastes fantastic, recommended to all my friends!"
+        "comment": "Dugonalarim bilan 3 ta katta pitssa kombosini oldik, issiq va tezkor yetkazib berishdi. Hammaga tavsiya qilaman!",
+        "comment_ru": "Взяли с подругами большое комбо из 3 пицц, доставили горячим и очень быстро. Всем рекомендую!",
+        "comment_en": "Ordered the 3-pizza party combo with friends, delivered hot and fast. Recommended to everyone!"
     }
 ]
 
@@ -652,9 +565,9 @@ def _save_to_file():
         os.makedirs(os.path.dirname(STORIES_DATA_PATH), exist_ok=True)
         with open(STORIES_DATA_PATH, "w", encoding="utf-8") as f:
             json.dump({
-                "banners": _CACHE.get("banners") or FALLBACK_BANNERS,
-                "stories": _CACHE.get("stories") or FALLBACK_STORIES,
-                "reviews": _CACHE.get("reviews") or CUSTOMER_REVIEWS,
+                "banners": _CACHE["banners"],
+                "stories": _CACHE["stories"],
+                "reviews": _CACHE["reviews"],
                 "last_sync": int(time.time())
             }, f, ensure_ascii=False, indent=2)
     except Exception as e:
@@ -662,45 +575,56 @@ def _save_to_file():
 
 
 def _init_stories_data():
-    """Dastur ishga tushganda JSON fayldagi Stories va Bannerlarni keshga yuklash."""
-    global _CACHE
+    """Server ishga tushganda JSON fayldan yoki standart ro'yxatdan yuklash."""
     if os.path.exists(STORIES_DATA_PATH):
         try:
             with open(STORIES_DATA_PATH, "r", encoding="utf-8") as f:
-                d = json.load(f)
-                _CACHE["banners"] = d.get("banners") or list(FALLBACK_BANNERS)
-                _CACHE["stories"] = d.get("stories") or list(FALLBACK_STORIES)
-                _CACHE["reviews"] = d.get("reviews") or list(CUSTOMER_REVIEWS)
-                _CACHE["last_sync"] = d.get("last_sync") or int(time.time())
-                return
+                data = json.load(f)
+                if isinstance(data, dict):
+                    # Agar eski Darxan ma'lumotlari qolib ketgan bo'lsa, Roma Pizza bilan yangilaymiz
+                    raw_text = json.dumps(data, ensure_ascii=False).lower()
+                    if "darxan" in raw_text or "дархан" in raw_text:
+                        _CACHE["banners"] = list(FALLBACK_BANNERS)
+                        _CACHE["stories"] = list(FALLBACK_STORIES)
+                        _CACHE["reviews"] = list(CUSTOMER_REVIEWS)
+                        _CACHE["last_sync"] = int(time.time())
+                        _save_to_file()
+                        return
+                    if data.get("banners"):
+                        _CACHE["banners"] = data["banners"]
+                    if data.get("stories"):
+                        _CACHE["stories"] = data["stories"]
+                    if data.get("reviews"):
+                        _CACHE["reviews"] = data["reviews"]
+                    _CACHE["last_sync"] = data.get("last_sync", int(time.time()))
+                    return
         except Exception as e:
-            log.warning(f"stories_data.json o'qishda ogohlantirish: {e}")
-    # Agar fayl hali yo'q bo'lsa, zaxiradagini saqlaymiz
+            log.warning(f"stories_data.json o'qishda xato (fallback ishlatiladi): {e}")
+
+    _CACHE["banners"] = list(FALLBACK_BANNERS)
+    _CACHE["stories"] = list(FALLBACK_STORIES)
+    _CACHE["reviews"] = list(CUSTOMER_REVIEWS)
+    _CACHE["last_sync"] = int(time.time())
     _save_to_file()
 
 
 def get_all_stories() -> List[Dict[str, Any]]:
-    """Barcha Stories va Reels ro'yxatini qaytaradi."""
     return list(_CACHE.get("stories") or FALLBACK_STORIES)
 
 
-def get_story_by_id(story_id: str) -> Any:
-    """ID bo'yicha bitta Story/Reels topadi."""
-    for s in _CACHE.get("stories") or []:
+def get_story_by_id(story_id: str) -> Dict[str, Any]:
+    for s in get_all_stories():
         if str(s.get("id")) == str(story_id):
-            return dict(s)
+            return s
     return None
 
 
 def add_story(story_data: Dict[str, Any]) -> Dict[str, Any]:
-    """Yangi Story yoki Video (Reels) qo'shadi va saqlaydi."""
     stories = list(_CACHE.get("stories") or FALLBACK_STORIES)
     if not story_data.get("id"):
         story_data["id"] = f"st_{int(time.time())}"
-    if not story_data.get("author"):
-        story_data["author"] = INSTAGRAM_USERNAME
-    if not story_data.get("avatar"):
-        story_data["avatar"] = "/webapp/logo.jpg"
+    story_data.setdefault("author", INSTAGRAM_USERNAME)
+    story_data.setdefault("avatar", "/webapp/logo.jpg")
     stories.insert(0, story_data)
     _CACHE["stories"] = stories
     _CACHE["last_sync"] = int(time.time())
@@ -708,24 +632,22 @@ def add_story(story_data: Dict[str, Any]) -> Dict[str, Any]:
     return story_data
 
 
-def update_story(story_id: str, updates: Dict[str, Any]) -> Any:
-    """Mavjud Story yoki Video ma'lumotlarini tahrirlaydi."""
+def update_story(story_id: str, updates: Dict[str, Any]) -> Dict[str, Any]:
     stories = list(_CACHE.get("stories") or FALLBACK_STORIES)
-    found = None
-    for i, s in enumerate(stories):
+    updated = None
+    for s in stories:
         if str(s.get("id")) == str(story_id):
-            stories[i].update(updates)
-            found = stories[i]
+            s.update(updates)
+            updated = s
             break
-    if found:
+    if updated:
         _CACHE["stories"] = stories
         _CACHE["last_sync"] = int(time.time())
         _save_to_file()
-    return found
+    return updated
 
 
 def delete_story(story_id: str) -> bool:
-    """Story yoki Videoni o'chiradi."""
     stories = list(_CACHE.get("stories") or FALLBACK_STORIES)
     initial_len = len(stories)
     stories = [s for s in stories if str(s.get("id")) != str(story_id)]
@@ -738,20 +660,17 @@ def delete_story(story_id: str) -> bool:
 
 
 def get_all_banners() -> List[Dict[str, Any]]:
-    """Barcha Aksiya bannerlarini qaytaradi."""
     return list(_CACHE.get("banners") or FALLBACK_BANNERS)
 
 
-def get_banner_by_id(banner_id: int) -> Any:
-    """ID bo'yicha Aksiya bannerini topadi."""
-    for b in _CACHE.get("banners") or []:
+def get_banner_by_id(banner_id: int) -> Dict[str, Any]:
+    for b in get_all_banners():
         if str(b.get("id")) == str(banner_id):
-            return dict(b)
+            return b
     return None
 
 
 def add_banner(banner_data: Dict[str, Any]) -> Dict[str, Any]:
-    """Yangi Aksiya banneri qo'shadi."""
     banners = list(_CACHE.get("banners") or FALLBACK_BANNERS)
     if not banner_data.get("id"):
         banner_data["id"] = int(time.time())
@@ -763,7 +682,6 @@ def add_banner(banner_data: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def delete_banner(banner_id: int) -> bool:
-    """Aksiya bannerini o'chiradi."""
     banners = list(_CACHE.get("banners") or FALLBACK_BANNERS)
     initial_len = len(banners)
     banners = [b for b in banners if str(b.get("id")) != str(banner_id)]
@@ -776,7 +694,6 @@ def delete_banner(banner_id: int) -> bool:
 
 
 def reset_stories_data() -> None:
-    """Barcha Stories va Bannerlarni standart (default) holatiga qaytaradi."""
     _CACHE["banners"] = list(FALLBACK_BANNERS)
     _CACHE["stories"] = list(FALLBACK_STORIES)
     _CACHE["reviews"] = list(CUSTOMER_REVIEWS)
@@ -784,18 +701,11 @@ def reset_stories_data() -> None:
     _save_to_file()
 
 
-# Dastlabki ma'lumotlarni yuklash
 _init_stories_data()
 
 
 async def _fetch_instagram_data_scraper() -> Dict[str, Any]:
-    """
-    Instagram @darxan_burger profilidan so'nggi Stories / Reels media ma'lumotlarini
-    xavfsiz va bloklanmaydigan usulda olishga urinadi.
-    Agar Instagram kirishni cheklasa, kesh/fallback qaytariladi.
-    """
     try:
-        # 1. Instagram Graph API (agar token berilgan bo'lsa)
         token = os.getenv("INSTAGRAM_ACCESS_TOKEN", "").strip()
         if token:
             async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=15)) as session:
@@ -813,28 +723,16 @@ async def _fetch_instagram_data_scraper() -> Dict[str, Any]:
                                 parsed_stories.append({
                                     "id": f"ig_{item.get('id', idx)}",
                                     "type": "video" if is_video else "image",
-                                    "title": (item.get("caption") or "Darxan Burger")[:35],
+                                    "title": (item.get("caption") or "Roma Pizza")[:35],
                                     "author": INSTAGRAM_USERNAME,
                                     "avatar": "/webapp/logo.jpg",
                                     "thumbnail": thumb,
                                     "media_url": m_url,
                                     "duration": 7 if is_video else 5,
-                                    "caption": (item.get("caption") or "Darxan Burger mazali lahzalari")[:150]
+                                    "caption": (item.get("caption") or "Roma Pizza mazali lahzalari")[:150]
                                 })
                             if parsed_stories:
                                 return {"stories": parsed_stories, "banners": FALLBACK_BANNERS}
-
-        # 2. Xavfsiz profil tekshiruvi (Public endpoint)
-        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=10)) as session:
-            headers = {
-                "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
-                "Accept-Language": "uz,ru;q=0.9,en;q=0.8"
-            }
-            # Instagram public headers
-            url = f"https://www.instagram.com/{INSTAGRAM_USERNAME}/"
-            async with session.get(url, headers=headers) as resp:
-                if resp.status == 200:
-                    log.info(f"✅ Instagram @{INSTAGRAM_USERNAME} sahifasiga muvaffaqiyatli ulandi.")
     except Exception as e:
         log.warning(f"⚠️ Instagram sinxronizatsiyasi ogohlantirish (fallback ishlatiladi): {e}")
 
@@ -845,8 +743,7 @@ async def _fetch_instagram_data_scraper() -> Dict[str, Any]:
 
 
 async def sync_instagram_loop():
-    """Fon rejimida har 30 daqiqada Instagram stories va bannerlarni sinxronlash."""
-    await asyncio.sleep(5)  # Dastur ishga tushishini kutish
+    await asyncio.sleep(5)
     while True:
         try:
             token = os.getenv("INSTAGRAM_ACCESS_TOKEN", "").strip()
@@ -863,7 +760,6 @@ async def sync_instagram_loop():
 
 
 def get_cached_promo_stories() -> Dict[str, Any]:
-    """FastAPI/aiohttp endpoint uchun tezkor keshdan ma'lumot beradi."""
     return {
         "success": True,
         "account": f"@{INSTAGRAM_USERNAME}",

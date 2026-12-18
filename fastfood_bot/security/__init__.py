@@ -1,7 +1,7 @@
 """
 security/__init__.py
 ====================
-Darxan Burger Bot & Mini App Kiberxavfsizlik Paketi.
+Roma Pizza Bot & Mini App Kiberxavfsizlik Paketi.
 """
 
 from .webapp_auth import (

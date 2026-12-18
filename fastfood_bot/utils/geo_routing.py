@@ -1,7 +1,7 @@
 """
 utils/geo_routing.py
 ====================
-Darxan Burger — Geosamoviy (Geospatial) Hisob-kitoblar va
+Roma Pizza (Buxoro) — Geosamoviy (Geospatial) Hisob-kitoblar va
 "Eng Yaqin Filialni Avtomatik Aniqlash" (Nearest Branch Routing) moduli.
 
 Arxitektura va imkoniyatlar:
@@ -55,11 +55,11 @@ OSRM_ROUTE_URL = (
     "{lon1},{lat1};{lon2},{lat2}?overview=false"
 )
 
-# Darxan Burger Buxoro shahridagi 2 ta haqiqiy filiali (2GIS ma'lumotlari asosida)
+# Roma Pizza Buxoro shahridagi 2 ta filiali
 DEFAULT_FALLBACK_BRANCHES: List[Dict[str, Any]] = [
     {
         "id": 1,
-        "name": "Darxan Burger - Abu Ali ibn Sino",
+        "name": "Roma Pizza - Buxoro Markaz",
         "address": "Buxoro sh., Abu Ali ibn Sino ko'chasi",
         "latitude": 39.783420,
         "longitude": 64.422526,
@@ -70,7 +70,7 @@ DEFAULT_FALLBACK_BRANCHES: List[Dict[str, Any]] = [
     },
     {
         "id": 2,
-        "name": "Darxan Burger - 5-mikrorayon",
+        "name": "Roma Pizza - 5-mikrorayon",
         "address": "Buxoro sh., 5-mikrorayon",
         "latitude": 39.748796,
         "longitude": 64.414346,
